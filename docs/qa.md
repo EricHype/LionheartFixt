@@ -6172,6 +6172,20 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+Found by the Gate 2 audit (`docs/qa-gate2-save-audit.md`) and the guards' XP question. Dialogue rows: every save. XP rows: guards and knights spawned after installing.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| BQ1 | Montaillou, Brother Michel, Advice, after questioning the assassin at Montserrat | Look at the replies | *"I know who attacked Montserrat. Assassins, out of the East..."* is offered and *"Do you know who attacked Montserrat..."* is not; it leads to `141 out of the east` (`tools/build_michel_restore.py`) |
+| BQ2 | Same, sent north by Sahar with her ring | *"I did not fight my way out of Montserrat. Their captain sent me north with this."* | *"<He does not touch it.> A snake eating its tail..."* |
+| EK1 | Kill Esteban for the goblin patrol, collect the pay | Check the save afterwards | `Esteban Dead` is set (`tools/build_patrol_payout_order.py`) |
+| EK2 | A save that killed Esteban for the patrol before this, without `Esteban Dead` (the maintainer's) | Ask Lord Javier to join the Templars | He refuses (*"Sir Esteban is dead."*), as for any Esteban killer (`tools/build_templar_killer_evidence.py`) |
+| EK3 | Never touched the contract, Esteban alive | Javier's initiation | Offered as normal |
+| XP1 | Kill an Inquisition guard (Chambers or Foyer) | The combat log | 85 XP, not 18 (`tools/build_guard_xp.py`) |
+| XP2 | Kill a Cathedral knight | The combat log | 180 XP, not 36 |
+
 ## 0.99.48 - only the Holy Office
 
 `tools/build_inquisition_quiet.py`, after Raphael's fight. UV1-UV5: town maps and the Inquisition's house not entered since installing. UV6: every save.
