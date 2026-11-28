@@ -154,6 +154,9 @@ plan character A around them or the two checks that need them cannot be tested.
 
 ## Gate 2 - the feature checklist
 
+*Marked against one playthrough in [qa-gate2-save-audit.md](qa-gate2-save-audit.md): 46 rows shown by the save, 38 stale, 11 unsure, the rest not reached.*
+
+
 Each row: what to do, and what "pass" looks like. Run all of these on **character A**
 unless the row says otherwise.
 
