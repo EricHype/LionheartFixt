@@ -9,6 +9,8 @@ Every row of `qa.md`'s *Gate 2 - the feature checklist* (0.1.0 through 0.10.0, 6
 | STALE | a later release changed the behaviour the row describes; rewrite before testing | 38 |
 | UNSURE | the save shows the outcome but not which branch produced it, or lacks the data | 11 |
 
+**Update, 2026-11-28:** the 36 STALE rows were rewritten in `qa.md` against the current game (marked REWRITTEN below), three of them split (H10b, G10b, Q11b), and MS17 and PM17 are correct again since 0.99.49 restored Brother Michel's nodes (marked RESTORED). No row is stale now.
+
 Strict by design: when in doubt a row is NOT REACHED, because a false SAVE hides a real test.
 
 ## Findings beyond the marks
@@ -45,7 +47,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | H7 | NOT REACHED | Stat or reply variant; PE and reply choice not in the save. |
 | H8 | SAVE | Spy for Hrubjub the Goblin Compleated. |
 | H9 | SAVE | Completion line is unavoidable on the reply that completes Spy for Hrubjub (Compleated). |
-| H10 | STALE | Tier bonuses now go only to a character sworn to no order (build_goblin_standing_by_title, 0.99.37); this sworn Wielder gets the title only. |
+| H10 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Tier bonuses now go only to a character sworn to no order (build_goblin_standing_by_title, 0.99.37); this sworn Wielder gets the title only. |
 
 ## Extend - the faction gates
 
@@ -56,14 +58,14 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | G3 | NOT REACHED | Which camp-entry reply was used is not recorded. |
 | G4 | NOT REACHED | Which camp-entry reply was used is not recorded. |
 | G5 | NOT REACHED | Which camp-entry reply was used is not recorded. |
-| G6 | STALE | Numeric rank and tier bonuses replaced by title perks; bonuses only if unsworn (build_goblin_standing_by_title, 0.99.37). |
+| G6 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Numeric rank and tier bonuses replaced by title perks; bonuses only if unsworn (build_goblin_standing_by_title, 0.99.37). |
 | G7 | NOT REACHED | Spy quest also counts as a service; order of services not recorded. |
-| G7b | STALE | Checks numeric Goblin Rank 1->2->3; the ladder now reads title perks, no rank for sworn characters (build_goblin_standing_by_title). |
+| G7b | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Checks numeric Goblin Rank 1->2->3; the ladder now reads title perks, no rank for sworn characters (build_goblin_standing_by_title). |
 | G7c | UNSURE | Perk list holds Goblin Chum twice and Goblin Champion twice; cannot tell if a late service duplicated a title. |
-| G7d | STALE | Everlasting rewards now dispatch Name Goblin Champion, not one rank step (build_goblin_standing_by_title, 0.99.37). |
-| G8 | STALE | 'Rank 3' gone: Everlasting names Champion directly, faction only if unsworn (build_goblin_standing_by_title). Save does hold two Champion perks. |
-| G9 | STALE | rank==2 guard replaced by perk-based Name Goblin Champion dispatch (build_goblin_standing_by_title, 0.99.37). |
-| G10 | STALE | Sums tier bonuses by rank; bonuses now only for an unsworn character (build_goblin_standing_by_title). This character is a sworn Wielder. |
+| G7d | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Everlasting rewards now dispatch Name Goblin Champion, not one rank step (build_goblin_standing_by_title, 0.99.37). |
+| G8 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: 'Rank 3' gone: Everlasting names Champion directly, faction only if unsworn (build_goblin_standing_by_title). Save does hold two Champion perks. |
+| G9 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: rank==2 guard replaced by perk-based Name Goblin Champion dispatch (build_goblin_standing_by_title, 0.99.37). |
+| G10 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Sums tier bonuses by rank; bonuses now only for an unsworn character (build_goblin_standing_by_title). This character is a sworn Wielder. |
 | G11 | SAVE | Perks held: Goblin Chum, Goblin Blooded, Goblin Champion. |
 
 ## 0.1.2 - the camp reacts to standing
@@ -73,7 +75,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | T1 | NOT REACHED | Greeting line, not required for any recorded outcome. |
 | T2 | NOT REACHED | Greeting line, not required for any recorded outcome. |
 | T3 | NOT REACHED | Greeting line, not required for any recorded outcome. |
-| T4 | STALE | Quote changed: Rakeb now says 'The frogs have been saying so', reworded in 0.99.1. |
+| T4 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Quote changed: Rakeb now says 'The frogs have been saying so', reworded in 0.99.1. |
 | T5 | NOT REACHED | Greeting line, not required for any recorded outcome. |
 | T6 | NOT REACHED | Greeting line, not required for any recorded outcome. |
 | T7 | NOT REACHED | Greeting line, not required for any recorded outcome. |
@@ -88,8 +90,8 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 
 | ID | Verdict | Evidence |
 |---|---|---|
-| F1 | STALE | Checks numeric rank 3; standing now read from title perks (build_goblin_standing_by_title). Save holds all three titles. |
-| F2 | STALE | Running-total tier bonuses apply only to an unsworn character now (build_goblin_standing_by_title, 0.99.37). |
+| F1 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Checks numeric rank 3; standing now read from title perks (build_goblin_standing_by_title). Save holds all three titles. |
+| F2 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Running-total tier bonuses apply only to an unsworn character now (build_goblin_standing_by_title, 0.99.37). |
 | F3 | NOT REACHED | Rakeb's mid-errand greetings are not recorded; selector also changed in 0.99.26 (build_woodcutter_fixes). |
 | F4 | NOT REACHED | Not recorded in the save. |
 | F5 | SAVE | Kill Guard Esteban for the Goblin Patrol Compleated; Seek out Guard Esteban Failed. |
@@ -122,10 +124,10 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | C19 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
 | C20 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
 | C21 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
-| C22 | STALE | ST 8+ route now reaches 71 in the goblin's own words, not 70 scared (MS20, 0.10.0). |
+| C22 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: ST 8+ route now reaches 71 in the goblin's own words, not 70 scared (MS20, 0.10.0). |
 | C23 | NOT REACHED | Child Killer perk suggests an evil Scar Ravine outcome; Horde reply not recorded. |
 | C24 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
-| C25 | STALE | Salt-pork trade now reaches 72, not 70 scared (MS20, 0.10.0). |
+| C25 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Salt-pork trade now reaches 72, not 70 scared (MS20, 0.10.0). |
 | C26 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
 | C27 | NOT REACHED | Stat-gated reply; the character's IN/CH/ST/Tribal and reply choice are not in the save. |
 
@@ -189,7 +191,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 
 | ID | Verdict | Evidence |
 |---|---|---|
-| B1 | STALE | Quoted reply no longer in Warning Troll tree; now 'I am looking for a human child...' (troll rewrite, 0.99.24). |
+| B1 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Quoted reply no longer in Warning Troll tree; now 'I am looking for a human child...' (troll rewrite, 0.99.24). |
 | B2 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
 | B3 | NOT REACHED | Price route not recorded. |
 | B4 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
@@ -200,7 +202,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | B9 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
 | B10 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
 | B11 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
-| B12 | STALE | Quoted parley line no longer in the tree; entrance troll text rewritten (build_troll_voice, 0.99.24). |
+| B12 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Quoted parley line no longer in the tree; entrance troll text rewritten (build_troll_voice, 0.99.24). |
 | B13 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
 | B14 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
 | B15 | NOT REACHED | How the debt or peace was settled is not recorded; no Tomas-debt variable. |
@@ -211,17 +213,17 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | ID | Verdict | Evidence |
 |---|---|---|
 | O1 | NOT REACHED | Not recorded; negative or alternative path. |
-| O2 | STALE | Old opener quoting node 96 replaced by 'Is there anything your people need from the city?' (AU3/TR6, 0.5; 0.99.24). |
+| O2 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Old opener quoting node 96 replaced by 'Is there anything your people need from the city?' (AU3/TR6, 0.5; 0.99.24). |
 | O3 | SAVE | The Red Ore Trade Compleated; hearing the terms is the only way to take it. |
 | O4 | SAVE | The Red Ore Trade Compleated with state 0 (TRD4K8ZM) activated. |
 | O5 | NOT REACHED | Absence of the repeat offer is not recorded. |
 | O6 | NOT REACHED | Reply proven on one opening (state 1 reached), not on every opening. |
 | O7 | UNSURE | Demokin reached state 1, but which of Eduardo's eight openings he used is not recorded. |
-| O8 | STALE | Tongs line present, but 'Fourteen years I have sent boys' no longer in Blacksmith tree (reworded 0.99.1). |
-| O9 | STALE | State part held (TRD7Q2NB), but Eduardo now names Mateo unless the player offers Tomas (AU7/AU8, 0.5). |
+| O8 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Tongs line present, but 'Fourteen years I have sent boys' no longer in Blacksmith tree (reworded 0.99.1). |
+| O9 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: State part held (TRD7Q2NB), but Eduardo now names Mateo unless the player offers Tomas (AU7/AU8, 0.5). |
 | O10 | NOT REACHED | Not recorded; negative or alternative path. |
-| O11 | STALE | Chief no longer hands the ore: 102 word carried sends you to the chest (0.11.0 ore chest, TP1). |
-| O12 | STALE | Ore now taken from the chest across the pit, not handed over (0.11.0 ore chest, TP1). |
+| O11 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Chief no longer hands the ore: 102 word carried sends you to the chest (0.11.0 ore chest, TP1). |
+| O12 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Ore now taken from the chest across the pit, not handed over (0.11.0 ore chest, TP1). |
 | O13 | NOT REACHED | Not recorded; negative or alternative path. |
 | O14 | NOT REACHED | Not recorded; negative or alternative path. |
 | O15 | NOT REACHED | Not recorded; negative or alternative path. |
@@ -242,10 +244,10 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | ID | Verdict | Evidence |
 |---|---|---|
 | AU1 | NOT REACHED | Not recorded; depends on order of meetings the save does not keep. |
-| AU2 | STALE | Entrance troll's wererat reply no longer tied to Quinn's hide or gives one; chief gives it (build_troll_choices, 0.99.24). |
+| AU2 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Entrance troll's wererat reply no longer tied to Quinn's hide or gives one; chief gives it (build_troll_choices, 0.99.24). |
 | AU3 | NOT REACHED | Not recorded; depends on order of meetings the save does not keep. |
 | AU4 | NOT REACHED | Not recorded; depends on order of meetings the save does not keep. |
-| AU5 | STALE | Node 110's 'You have seen it. Good' rewritten in the troll voice pass (build_troll_voice, 0.99.24). |
+| AU5 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Node 110's 'You have seen it. Good' rewritten in the troll voice pass (build_troll_voice, 0.99.24). |
 | AU6 | NOT REACHED | Not recorded; depends on order of meetings the save does not keep. |
 | AU7 | NOT REACHED | Not recorded; depends on order of meetings the save does not keep. |
 | AU8 | UNSURE | Tomas rescued and Eduardo state 1 passed, but whether the rescue came first and the reply was used is unknown. |
@@ -265,7 +267,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 
 | ID | Verdict | Evidence |
 |---|---|---|
-| CB1 | STALE | Quoted reply no longer in the tree; the rite offer was rewritten (build_troll_voice, 0.99.24). |
+| CB1 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Quoted reply no longer in the tree; the rite offer was rewritten (build_troll_voice, 0.99.24). |
 | CB2 | NOT REACHED | Not recorded. |
 | CB3 | SAVE | The Chief Before Compleated; state 0 activated at node 111. |
 | CB4 | NOT REACHED | Not recorded. |
@@ -292,7 +294,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 
 | ID | Verdict | Evidence |
 |---|---|---|
-| SF1 | STALE | Quoted reply no longer in the tree; chief's text rewritten (build_troll_voice, 0.99.24). |
+| SF1 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Quoted reply no longer in the tree; chief's text rewritten (build_troll_voice, 0.99.24). |
 | SF2 | SAVE | Speak for the Trolls active, state 0 (SPK2H7VL). |
 | SF3 | NOT REACHED | Speak for the Trolls only at state 0; Enrique is dead (Kill The Beggar Master completed), his node 701 never reached. |
 | SF4 | NOT REACHED | Speak for the Trolls only at state 0; Enrique is dead (Kill The Beggar Master completed), his node 701 never reached. |
@@ -312,7 +314,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 |---|---|---|
 | VR1 | NOT REACHED | Stat or race gated flavour line; not recorded. |
 | VR2 | NOT REACHED | Stat or race gated flavour line; not recorded. |
-| VR3 | STALE | Line now '<Thirteen. The big one fell too...>' (build_troll_voice, 0.99.24). |
+| VR3 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Line now '<Thirteen. The big one fell too...>' (build_troll_voice, 0.99.24). |
 | VR4 | NOT REACHED | Stat or race gated flavour line; not recorded. |
 | VR5 | NOT REACHED | Stat or race gated flavour line; not recorded. |
 | VR6 | NOT REACHED | Stat or race gated flavour line; not recorded. |
@@ -384,7 +386,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 |---|---|---|
 | T1 | NOT REACHED | Not recorded. |
 | T2 | NOT REACHED | Not recorded. |
-| T3 | STALE | Entrance troll no longer gives the hide; he sends you to the chief with the peace (build_troll_choices, 0.99.24). |
+| T3 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Entrance troll no longer gives the hide; he sends you to the chief with the peace (build_troll_choices, 0.99.24). |
 | T4 | NOT REACHED | Peace held long enough for the errands, but whether any spawn attacked is not recorded. |
 | T5 | NOT REACHED | Not recorded. |
 | T6 | SAVE | Chief conversations required: The Red Ore Trade and The Chief Before Compleated. |
@@ -417,9 +419,9 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | Q7 | SAVE | Wasp Stingers for Quinn Compleated; Quinn Reagents Delivered=2. |
 | Q8 | SAVE | Troll Hide for Quinn active, state 0. |
 | Q9 | NOT REACHED | Troll Hide for Quinn still at state 0: no hide obtained. |
-| Q10 | STALE | Warning Troll no longer gives a hide; the chief does (134 the hide owed) (build_troll_choices, 0.99.24). |
-| Q11 | STALE | The Warning Troll hide reply no longer exists, and killing is no longer the only route (build_troll_choices, 0.99.24). |
-| Q12 | STALE | Reserve reply removed: one shop window with earned tiers (MS25, 0.10.0). |
+| Q10 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Warning Troll no longer gives a hide; the chief does (134 the hide owed) (build_troll_choices, 0.99.24). |
+| Q11 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: The Warning Troll hide reply no longer exists, and killing is no longer the only route (build_troll_choices, 0.99.24). |
+| Q12 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Reserve reply removed: one shop window with earned tiers (MS25, 0.10.0). |
 | Q13 | NOT REACHED | Potion purchases not recorded. |
 
 ## 0.3 - the Knights of Saladin award the rank, not just the title
@@ -440,7 +442,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 
 | ID | Verdict | Evidence |
 |---|---|---|
-| S10 | STALE | Reply now 'You were weighing something just then...' (791f05e, the offer no longer assumes you met Eduardo). |
+| S10 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Reply now 'You were weighing something just then...' (791f05e, the offer no longer assumes you met Eduardo). |
 | S11 | NOT REACHED | No scimitar quest in the save; not a Saladin. |
 | S12 | NOT REACHED | No scimitar quest in the save; not a Saladin. |
 | S13 | NOT REACHED | No scimitar quest in the save; not a Saladin. |
@@ -522,8 +524,8 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | X8b | NOT REACHED | Not recorded. |
 | X9 | SAVE | Kill Guard Esteban for the Goblin Patrol Compleated (state 1). |
 | X10 | NOT REACHED | Not recorded. |
-| X11 | STALE | Javier now refuses outright and fails open initiation quests (build_templar_killer_refused, 0.99.39). |
-| X11b | STALE | Javier now refuses outright and fails open initiation quests (build_templar_killer_refused, 0.99.39). |
+| X11 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Javier now refuses outright and fails open initiation quests (build_templar_killer_refused, 0.99.39). |
+| X11b | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Javier now refuses outright and fails open initiation quests (build_templar_killer_refused, 0.99.39). |
 | X12 | NOT REACHED | Character took the contract; not the Character B route. |
 
 ## Extend - Hub'blub's two prices
@@ -592,7 +594,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | MS14 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | MS15 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | MS16 | NOT REACHED | Sir Tomas's Journal still active at state 0: never reported. |
-| MS17 | STALE | Michel's 'I know who attacked Montserrat' and 141 were dropped by commit 7a15e11 (0.16.0 tier 6); absent from the current tree. |
+| MS17 | RESTORED | 0.99.49 put Michel's nodes back (`tools/build_michel_restore.py`); the row is correct as written. Was: Michel's 'I know who attacked Montserrat' and 141 were dropped by commit 7a15e11 (0.16.0 tier 6); absent from the current tree. |
 | MS18 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | MS19 | SAVE | help distressed sailor Compleated via JUA1LIVE (Juan lives): draught branch only; leave-him branch untested. |
 | MS20 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
@@ -609,7 +611,7 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | MS31 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | MS32 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | MS33 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
-| MS34 | STALE | Javier now refuses an Esteban killer instead of giving the Auric step (build_templar_killer_refused, 0.99.39). |
+| MS34 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: Javier now refuses an Esteban killer instead of giving the Auric step (build_templar_killer_refused, 0.99.39). |
 | MS35 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM1 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM2 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
@@ -620,18 +622,18 @@ One verdict per Gate 2 row of docs/qa.md. SAVE: the save proves it. NOT REACHED:
 | PM7 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM8 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM9 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
-| PM10 | STALE | The drain now comes up in the passage by the stair, not Pau's cell (e06e176, 0.11.0); 'square of darkness' gone. |
-| PM10b | STALE | 'The same' as PM10, whose destination changed (e06e176, 0.11.0). |
+| PM10 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: The drain now comes up in the passage by the stair, not Pau's cell (e06e176, 0.11.0); 'square of darkness' gone. |
+| PM10b | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: 'The same' as PM10, whose destination changed (e06e176, 0.11.0). |
 | PM11 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM12 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM13 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM14 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | TP1 | SAVE | The Red Ore Trade Compleated; the chest after 102 word carried is the paid route. |
-| TP2 | STALE | First unpaid open now warns 'Not yours. You pay first.'; second is theft via 93, no desecration scene (build_troll_voice, 0.99.24). |
+| TP2 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: First unpaid open now warns 'Not yours. You pay first.'; second is theft via 93, no desecration scene (build_troll_voice, 0.99.24). |
 | TP3 | NOT REACHED | Not recorded. |
 | PM15 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
-| PM16 | STALE | 'Then send me north' now goes to 51 she refuses and a negotiation (0.82.0). Outcome proven: Sahar Parley=1, Travel to Montaillou active. |
-| PM17 | STALE | Michel's ring reply was dropped by commit 7a15e11 (0.16.0 tier 6); 'snake eating its tail' only in Sahar's tree now. |
+| PM16 | REWRITTEN | Rewritten 2026-11-28 to match the current game. Was: 'Then send me north' now goes to 51 she refuses and a negotiation (0.82.0). Outcome proven: Sahar Parley=1, Travel to Montaillou active. |
+| PM17 | RESTORED | 0.99.49 put Michel's nodes back (`tools/build_michel_restore.py`); the row is correct as written. Was: Michel's ring reply was dropped by commit 7a15e11 (0.16.0 tier 6); 'snake eating its tail' only in Sahar's tree now. |
 | PM18 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM19 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |
 | PM20 | NOT REACHED | Montserrat or Barcelona detail not recorded in the save. |

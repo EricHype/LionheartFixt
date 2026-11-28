@@ -154,7 +154,7 @@ plan character A around them or the two checks that need them cannot be tested.
 
 ## Gate 2 - the feature checklist
 
-*Marked against one playthrough in [qa-gate2-save-audit.md](qa-gate2-save-audit.md): 46 rows shown by the save, 38 stale, 11 unsure, the rest not reached.*
+*Marked against one playthrough in [qa-gate2-save-audit.md](qa-gate2-save-audit.md): 46 rows shown by the save, 11 unsure, the rest not reached; the 38 found stale were rewritten or restored on 2026-11-28.*
 
 
 Each row: what to do, and what "pass" looks like. Run all of these on **character A**
@@ -182,7 +182,8 @@ unless the row says otherwise.
 | H7 | Hrubjub, vanilla route | Ask *"Did you kill this town guard?"* then admire his handiwork | Still works exactly as vanilla |
 | H8 | Spy quest | Accept, scout the gate, return and report | Quest completes |
 | H9 | " | On completion, read his line | Names the warrens beyond the western wood and tells you to use his name |
-| H10 | " | Check character sheet after completion | Sneak +10, carry weight +10, Poison resistance +10 |
+| H10 | " | Check character sheet and perk list after completion, sworn to no order | `Goblin Chum` title perk; Sneak +10, carry weight +10, Poison resistance +10 |
+| H10b | " | Same, on a character already sworn to an order (Templar, Inquisition, Wielder or Saladin) | `Goblin Chum` title perk only: no goblin stat bonus, and the order's faction and rank are still on the sheet |
 
 ### Extend - the faction gates
 
@@ -193,14 +194,15 @@ unless the row says otherwise.
 | G3 | " | Character B, no Horde rank | That reply is **absent** |
 | G4 | " | Character A with CH 7+ | The `Schmooze` gate reply is visible and also reaches `30 khan` |
 | G5 | " | Vanilla Speech 40 route | Still present and still works |
-| G6 | Rakeb | Bring the woodcutter's eyes and liver; hand them over (either the Barter 35 route or the plain one) | **Rank 2, `Goblin Blooded`**: Sneak and Barter each +8, Poison and Disease resistance each +10 |
+| G6 | Rakeb | Holding `Goblin Chum`, sworn to no order: bring the woodcutter's eyes and liver; hand them over (either the Barter 35 route or the plain one) | `Goblin Blooded` title perk; Sneak and Barter each +8, Poison and Disease resistance each +10 over Chum |
 | G7 | " | Do the eyes quest as your **first** goblin service ever | You become **`Goblin Chum`**, not Blooded -- the cascade grants the next rank you lack, so no service is wasted |
-| G7b | Any two further services, in any order | e.g. the vodyanoi, then the Everlasting | Rank climbs 1 -> 2 -> 3 regardless of order, and **never past 3** |
+| G7b | Any two further services, in any order | The vodyanoi then the Everlasting; on another save the Everlasting then the vodyanoi | Vodyanoi first: `Goblin Blooded`, then `Goblin Champion`. Everlasting first: `Goblin Champion` at once, and the vodyanoi then adds no title. Neither order goes past Champion |
 | G7c | A fourth and fifth service after reaching rank 3 | Anything else pro-goblin | Nothing happens. No rank, no duplicate title perk |
-| G7d | The Khan's *"I'm glad we see eye-to-eye"* reply | Take it at rank 2 | Exactly **one** rank. That reply both completes the bounty quest and grants rank, and briefly advanced twice |
-| G8 | Goblin Khan | Hand over the Everlasting (any of the three price routes) at rank 2 | **Rank 3, `Goblin Champion`**, granted alongside the shipped `Goblin Champion` perk |
-| G9 | " | Try the other two Everlasting routes afterwards | Rank does **not** increment again -- the rank==2 guard makes it idempotent |
-| G10 | Character sheet at rank 3 | Sum the three tiers | Sneak +30, Barter +14, Poison res +35, Disease res +10, Agility +1, carry weight +30 |
+| G7d | The Khan's *"I'm glad we see eye-to-eye, great Khan. Here is the weapon."* reply | Take it holding `Goblin Blooded` | Exactly **one** `Goblin Champion` perk is added, and *Slay the Bounty Hunter for the Khan* completes. That reply both completes the bounty quest and names you Champion, and once advanced twice |
+| G8 | Goblin Khan | Hand over the Everlasting holding `Goblin Blooded`, sworn to no order, by any of the three paid routes (`170 Hard Bargaining`, `190 double-crossed`, `195 Charisma`) | `Goblin Champion` title perk and the Champion faction: the sheet now shows G10's totals. Sworn to an order, the title only |
+| G9 | " | Earn `Goblin Champion` by three other services (spy, dryad, eyes), then hand over the Everlasting | Sneak, Barter, both resistances, Agility and carry weight are unchanged afterwards: the Champion faction is assigned again, not added on top. Judge by the stats; a second `Goblin Champion` line in the perk list is the vanilla gift |
+| G10 | Character sheet with `Goblin Champion`, sworn to no order | Sum the three tiers | Sneak +30, Barter +14, Poison res +35, Disease res +10, Agility +1, carry weight +30 |
+| G10b | A character sworn to an order, holding `Goblin Champion` | Character sheet, then the goblin patrol leader at the Crossroads | No goblin bonuses on the sheet and the order's rank unchanged; the patrol leader still offers *"I am listening."* at `10 recognised`. Before 0.99.37 a sworn Champion read as no standing at all |
 | G11 | Character sheet after **each** rank | Check the perk list, not just the stats | A TITLE PERK appears at every rung: `Goblin Chum`, `Goblin Blooded`, `Goblin Champion` |
 
 ### 0.1.2 - the camp reacts to standing
@@ -210,7 +212,7 @@ unless the row says otherwise.
 | T1 | A goblin villager in the Warrens | Talk to one at **rank 0** | The vanilla threat, and only the Speech way out |
 | T2 | " | At **any rank** | *"Word travels, and your name has been in three mouths this week."* The spear comes down |
 | T3 | " | At **rank 3** | The goblin kneels. *"Forgive it, Champion."* |
-| T4 | Rakeb | At **rank 2** | *"Clan. Yes. The bones have been saying so for a while."* No tourist's price |
+| T4 | Rakeb | Holding `Goblin Blooded` | *"I have done the clan's work with my own hands. Speak to me as clan."* -> `5 clan business`: *"Clan. Yes. The frogs have been saying so for a while..."* No tourist's price |
 | T5 | " | At **rank 3** | He is not sure the clan should be glad -- *"a door left open, and doors are how weather gets in"* |
 | T6 | The Khan, entering his cave | At **rank 3** | A different greeting: *"Not 'morsel'. Not today."* <span>If he still opens with the morsel line, the map-side rank gate failed</span> |
 | T7 | " | At rank 3, when he demands entertainment | You can refuse: *"Ask the room whether the Khan's champion dances."* |
@@ -229,8 +231,8 @@ would be invisible to every static check the project has -- which is how each go
 
 | # | Where | Do | Expect |
 |---|---|---|---|
-| F1 | Anywhere | Perform three goblin services | Standing reaches **rank 3**. Every tier granted `+1` and replaced the last, so it never passed 1 and the Crossroads contract refused players who had earned it. **Confirmed in play** |
-| F2 | " | Compare each rank's bonuses to the one below | Each tier is the running total of everything beneath it. Champion used to cost you Blooded's disease resistance and drop Barter |
+| F1 | Anywhere | Perform three goblin services | All three title perks held (`Goblin Chum`, `Goblin Blooded`, `Goblin Champion`), and the Crossroads patrol leader's `10 recognised` offers *"I am listening."* -> `20 the offer`. Every tier once granted `+1` and replaced the last, so the contract refused players who had earned it. **Confirmed in play** on the old rank system |
+| F2 | " | Sworn to no order: compare the sheet after each title to the one before | Each tier is the running total of everything beneath it: Blooded keeps Chum's Sneak, Poison and carry weight; Champion keeps Blooded's Disease resistance and Barter |
 | F3 | Goblin Warrens | Rakeb, at three points in his errands | Eyes job taken, not delivered -> *"we do not see the eyes"*. Fish killed, second job untaken -> *"I have a job for you"*. All done -> *"the items have served you well"*. All three were unreachable. *"we do not see the eyes"* **confirmed in play**; the other two rungs are not. Needs a character new to the map |
 | F4 | " | Ask the girl for a pie twice; ask Rakeb for the fish job twice | Neither is given twice. Both were farmable |
 | F5 | Crossroads | Kill Esteban, return to the patrol leader | He pays, the quest completes, his own quests fail. A corpse still *exists*, so the check had to ask whether he was *alive* |
@@ -263,10 +265,10 @@ would be invisible to every static check the project has -- which is how each go
 | C19 | Bludjund (Barcelona wall), `10 brain` | ST 8+ | The wrist reply is visible; reaches `30 used speech` and he backs off |
 | C20 | Bludjund, `50 secret mission` | IN 7+ | The "what else are you not telling me" reply is visible; reaches `55 not telling`, which returns cleanly |
 | C21 | Bludjund, after the spy quest (`1 start likes you`) | CH 7+ | The full couplet reply is visible; reaches `1 he likes poem`. The vanilla `IN 4` reply is still there too |
-| C22 | Daughter's guard (Scar Ravine) | ST 8+ | The "Try." reply is visible; reaches `70 scared`, the child is freed, XP awarded |
+| C22 | Daughter's guard (Scar Ravine) | ST 8+ | The "Try." reply is visible on `21 Goblin cuts in`; reaches `71 backs down` (*"Take her. Take her! She is all bones anyway."*), the child is freed, XP awarded |
 | C23 | " | Horde rank | The Khan's-favour reply is visible; same outcome, no Speech needed |
 | C24 | " | Any character | *"What would you take for her?"* is visible and reaches `40 goblin offers trade` -- **unreachable in vanilla** |
-| C25 | " | From `40`, Barter 55+ | The salt-pork offer is visible; reaches `70 scared` and the child is freed |
+| C25 | " | From `40`, Barter 55+ | The salt-pork offer is visible; reaches `72 the trade` (*"Salt pork keeps. Children do not."*) and the child is freed |
 | C26 | " | From `40`, **Character B** | Only the fight and the walk-away replies; both still behave as vanilla |
 | C27 | " | **Character B**, whole scene | The Speech 55 route and every combat route work exactly as vanilla |
 
@@ -358,7 +360,7 @@ Tomas's own shipped line into a caught thief's account rather than testimony.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| B1 | Troll Pit, **on** the Tomas quest | Talk to the alpha | A new reply: *"There is a child of my kind shut in your rock"* |
+| B1 | Troll Pit, **on** the Tomas quest | Talk to the alpha | A new reply: *"I am looking for a human child. Small, and not from down here."*, leading to `96 the boy` |
 | B2 | " | Not on the quest | That reply is **absent** |
 | B3 | " | Ask his price | Two hundred gold -- *"Not for him. For the times we did not catch him."* (reworded 0.99.24) |
 | B4 | " | Pay it (needs 200) | 200 taken, the pit stands down, XP |
@@ -387,7 +389,7 @@ entrance to decide whether you go further. It buys safe passage, not the boy.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| B12 | Sewers entrance, **on** the Tomas quest | Talk to the Warning Troll | *"There is a child of my kind shut in your rock. Who do I speak to about it?"* on **both** `01 Greeting` and `20 no trust` |
+| B12 | Sewers entrance, **on** the Tomas quest | Talk to the Warning Troll | *"A boy came down here from the city and did not come back up. Small, human. Have your people seen him?"* on **both** `01 Greeting` and `20 no trust` |
 | B13 | " | Not on the quest, or debt already settled | Both are absent |
 | B14 | " | Take the parley | He points you deep, past the water. Peace comes on. `make troll mad` is switched off, so he does not re-aggro as you walk away |
 | B15 | " | Walk to the chief and negotiate | B1-B11 all reachable now |
@@ -426,17 +428,17 @@ offer reappearing and dragging the quest backwards.
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | O1 | Troll Pit, peace **not** made | Talk to the chief | The ore reply is **absent** -- it is gated on the peace being live |
-| O2 | " | Make peace (either route), talk to the chief | *"You said my city has eaten this rock for years..."* |
+| O2 | " | Make peace (either route), talk to the chief | *"Is there anything your people need from the city? I can carry word."* -> `100 the ore`, where the chief names the ore and *"the smith, Eduardo"* himself |
 | O3 | " | Hear him out | Node 100, then his four terms: dig and stack, one man in daylight, paid in **iron not coin**, the same face each time |
 | O4 | " | Accept | Quest **The Red Ore Trade** appears at state 1 |
 | O5 | " | Talk to the chief again | The offer is **gone**. If it reappears the marker gate failed and the quest can be walked backwards |
 | O6 | Gate District, Eduardo | Open the conversation, any greeting | The reply *"Their chief sends you terms"* is on **every** opening, not buried in a topic |
 | O7 | " | As a Demokin / Sylvant / Feralkin / wizard / after insulting him | Still present -- all eight openings carry it |
-| O8 | " | Give the terms | He sets down the tongs. *"Fourteen years I have sent boys down there in the dark"* |
-| O9 | " | Agree | Quest moves to state 2. He names **Tomas** as the runner |
+| O8 | " | Give the terms | `790 the troll terms`: he sets down the tongs. Then `791 terms weighed`: *"Years I have sent boys down there in the dark and told myself it was their business to come back."* |
+| O9 | " | Agree | `792 agreed`: he names no runner (*"I will find somebody who can be relied upon"*), and *"I will tell them."* moves the quest to state 2. With Tomas found, *"Send Tomas..."* is offered too, and `793 send the boy` names him and sets the same state |
 | O10 | " | **Barter 35+** | The second acceptance reply is present; absent below it |
-| O11 | Troll Pit | Return to the chief | New reply gated on state 2. Node 102 -- a younger troll hands you the ore himself |
-| O12 | " | Take it | **Red Ore** in inventory, quest state 3, **1509 XP** |
+| O11 | Troll Pit | Return to the chief at state 2 | *"The smith has agreed. He will deal with you directly, and no more runners in the dark."* -> `102 word carried`: he nods at a chest across the pit, *"Take one, with your own hands."* Its reply completes the quest and pays **1509 XP** |
+| O12 | " | Walk to the red ore chest and take what drops | One **Red Ore** by the chest, with the ore drop sound; it goes into inventory and the trolls do not move. Clicking the chest again drops no second ore |
 | O13 | " | Talk to him again | Nothing repeats. No second ore, no second grant |
 | O14 | " | Check Davinci's quest | The ore behaves exactly as looted ore does -- this adds an item, it does not touch `3KL9W1JQ` |
 | O15 | Any | Never talk to the trolls at all | All four vanilla routes unchanged. Eduardo's node count is vanilla + 3 |
@@ -518,10 +520,10 @@ before and after -- a reference checker cannot see that a sentence is false.
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | AU1 | Warning Troll, `20 no trust` | Character who has done **nothing** about the wererats | The *"wererats are finished"* reply is **absent**. Before this it was ungated -- see below |
-| AU2 | " | On Quinn's hide quest, wererats resolved, no hide held | It appears, exactly as on `01 Greeting` |
+| AU2 | " | Wererats resolved by any of the three routes, **not** on Quinn's hide errand | *"The wererats are finished. The beggars' guild is done."* appears, exactly as on `01 Greeting`, and reaches `30 troll trade`; no hide is given |
 | AU3 | Troll chief, ore offer | Never took Eduardo's or DaVinci's Red Ore quest | *"Is there anything your people need from the city?"* -- the player claims nothing. The **chief** names the ore and names Eduardo |
 | AU4 | " | Then hear the terms | *"The smith sends one man"* now has an antecedent |
-| AU5 | " | Rite offer | *"There is a dead troll out on the rock bigger than any I have seen standing. Who was he?"* -- an observation. Node 110's *"You have seen it. Good"* now answers something |
+| AU5 | " | Rite offer | *"There is a dead troll out on the rock bigger than any I have seen standing. Who was he?"* is an observation, and `110 the field of them` answers it: *"You saw. Good."* |
 | AU6 | " | Speak-for-us offer, **never having met Enrique** | The player asks who sent the bodies; the chief answers *"Enrique Garcia. The beggars' man."* (reworded 0.99.24) That is also how the player learns where to go |
 | AU7 | Eduardo, node 792 | Never took Marisol's quest | He does **not** name Tomas |
 | AU8 | " | Tomas rescued | A gated player reply offers him, and node 793 is Eduardo realising who he had been sending down there |
@@ -594,7 +596,7 @@ and it is why the bodies have lain untouched rather than the trolls simply not c
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| CB1 | Troll Pit, peace made | Talk to the chief | *"There are bodies at the far end of this rock, and none of them are being fetched"* |
+| CB1 | Troll Pit, peace made, The Red Ore Trade done | Talk to the chief | *"There is a dead troll out on the rock bigger than any I have seen standing. Who was he?"* -> `110 the field of them` |
 | CB2 | " | Peace **not** made | That reply is absent |
 | CB3 | " | Hear him out | Node 111: a chief is counted by one who was not there. Quest **The Chief Before** at state 1 |
 | CB4 | " | Talk to him again | The offer is gone -- marker-gated, cannot run backwards |
@@ -697,7 +699,7 @@ for a player who never took it.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| SF1 | Troll Pit, peace made | Talk to the chief | *"There is a man above who is paying to have you killed"* |
+| SF1 | Troll Pit, The Chief Before done | Talk to the chief | *"...thieves, and dogs off a beggar's leash. Who sent them?"* -> `130 the man above`: *"Enrique Garcia. The beggars' man."* |
 | SF2 | " | Hear him out | He gives you the exact words. Quest **Speak for the Trolls** at state 1 |
 | SF3 | Hall of Beggars, Enrique | Open the conversation, either greeting | The reply is on **both** openings, not buried in a topic |
 | SF4 | " | Deliver it | Node 701 -- he gets faster and less comfortable |
@@ -733,7 +735,7 @@ in vanilla *dialogue* rather than merely present on disk: `PE 7+` (6 uses), `IN 
 |---|---|---|---|
 | VR1 | The corpse field, node 120 | `PE 7+` | The four trolls are in a line, all facing his way -- they were still coming when it ended. A bow with no arrow nocked. The dogs are the only ones who ran |
 | VR2 | " | `IN 6+` | Wererats *and* thieves in one party -- two ends of a war that has run for years. Somebody bought both halves for the same night and told neither |
-| VR3 | " | `IN below 4` | *"Thirteen. That is a lot."* Short and flat, not comic |
+| VR3 | " | `IN below 4` | *"<Count them.>"* -> `124 a lot of them`: *"Thirteen. The big one fell too. Whatever came, it was worse than him."* Short and flat, not comic |
 | VR4 | " | PE 6 or less / IN 4-5 | VR1 and VR2 absent. The plain description is all you get |
 | VR5 | " | After any of VR1-VR3 | Returns to node 120. The rite is still available |
 | VR6 | Troll chief, node 95 | `ST 8+` | He looks away first, and makes it a courtesy. *"Big is common down here"* |
@@ -960,7 +962,7 @@ become completely uninteractable.
 |---|---|---|---|
 | T1 | Troll Pit, wererats **not** settled | Walk in | Vanilla: the Warning Troll confronts you, the pit is hostile |
 | T2 | " | Take a Fight-icon reply | Combat, exactly as vanilla |
-| T3 | Troll Pit, wererats **settled** | Talk to the Warning Troll, take the trade | He gives the hide **and the pit stands down** |
+| T3 | Troll Pit, wererats **settled** | Talk to the Warning Troll, take *"The wererats are finished. The beggars' guild is done."* | `30 troll trade`: *"You go to chief. My people not touch you."* **No hide** is given, and the pit stands down |
 | T4 | " | Walk the **whole** pit, southern path included | Trolls spawning ahead of you settle within a second or two. None of them attacks |
 | T5 | " | Click an ordinary troll | It **grumbles** -- one of three lines. It does not attack, and it is not inert |
 | T6 | " | Click the **alpha** (taller, different model) | A conversation, not a grumble |
@@ -1009,9 +1011,10 @@ is in the Gate District; the offers sit under *"I have other questions"*.
 | Q7 | Quinn | Turn in five | Accepted; the errand advances |
 | Q8 | " | Ask again | He asks for a **lava troll hide**, and mentions the trolls are not animals |
 | Q9 | Sewers, Troll Pit | Kill a **Lava Troll Boss** | It drops the hide. Ordinary trolls do not |
-| Q10 | " | **Or**: settle the wererats first (cure them, or destroy the Beggars either way), then talk to the Warning Troll | A new reply appears and he **gives** you a hide. The pit does not turn hostile |
-| Q11 | " | Same, wererats unresolved | That reply is absent. Killing remains the only route |
-| Q12 | Quinn, after each turn-in | Ask what he set aside | **Great** after one, **Great + Superior** after two, **all three** after three |
+| Q10 | " | **Or**: on the hide errand, settle the wererats first (cure them, or destroy the Beggars either way), then talk to the Warning Troll and go on to the chief | The Warning Troll sends you to the chief and gives nothing. The chief offers *"The herbalist in the city needs the hide of a lava troll. I am asking you for one."* -> `134 the hide owed`; **Lava Troll Hide** in inventory. The pit does not turn hostile |
+| Q11 | " | Same errand, wererats unresolved, peace made through the Tomas parley (B12) | At the chief, *"I am asking you for one"* is absent. Killing a Boss (Q9) is the only hide until Speak for the Trolls is done |
+| Q11b | " | Same, after Speak for the Trolls completes | *"The herbalist in the city needs the hide of a lava troll. I would rather not take one from a living one."* -> `133 the hide`; a hide given. Absent with a hide in hand |
+| Q12 | Quinn, fresh shop, after each turn-in | *"Can I see what you have for sale?"* | One shop window: **Great** after one, **Great + Superior** after two, **all three** after three. No *"What have you set aside for me?"* reply |
 | Q13 | " | Buy and drink each | Great heals more than Extra Healing; Superior more than Great; Supreme most |
 
 Q10 and Q11 are the pair that matters: the peaceful route must appear only once the
@@ -1060,7 +1063,7 @@ never assigned. Left alone.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| S10 | Amir, Gate District, at `202 make a scimitar` | Reach the second task **without** having taken the Shard | **Two** replies now: the Shard as before, and *"Eduardo the smith speaks of a sacred blade..."* |
+| S10 | Amir, Gate District, at `202 make a scimitar` | Reach the second task **without** having taken the Shard | **Two** replies: *"What is it?"* (the Shard) as before, and *"You were weighing something just then. Was there more than one task in your mind?"*, which reaches `210 give scimitar quest` where **Amir** names Eduardo |
 | S11 | " | Take the scimitar arm | The `Forge a Sacred Scimitar` quest starts -- **from Amir**, not from the dead trigger in the smithy |
 | S12 | " | Take the Shard arm instead, then return | The scimitar reply is **gone**. One arm or the other, never both |
 | S13 | Eduardo, then Amir | Forge the blade, return to Amir | *"I have forged the Sacred Scimitar"* now reaches `210 have scimitar` instead of dead-ending. He hands it **back** -- the Shard is surrendered, the scimitar is kept |
@@ -1191,8 +1194,8 @@ resolve, which is this project's top recurring failure mode.
 | X8b | " | If you find another way to kill him without the contract | Same consequences. Killing a Templar man-at-arms costs the same whoever asked |
 | X9 | Goblin Patrol Leader | Return after killing Esteban | He pays 450 gold, completes the quest, karma drops another 75 |
 | X10 | " | Talk again after payment | The `50 after` line, and **no second payment** |
-| X11 | `LordJavier`, Temple District | Attempt the initiation after killing Esteban | The rung is closed. He requires state `AIFBMSWX` and the death rewound it, so failing the quest status alone would not have been enough |
-| X11b | " | Do all Esteban's tasks, reach `AIFBMSWX`, **then** kill him | The rung still closes -- the rewind is unconditional. You keep the rewards you already earned |
+| X11 | `LordJavier`, Temple District | Attempt the initiation after killing Esteban for the goblin contract | No initiation reply on any greeting, only *"Sir Esteban is dead."*, which opens `1 Fixt refuses Esteban's killer` (*"Spare me your words. The goblins at the crossroads boast..."*). *"Then I will go."* fails every open initiation quest, and the reply does not return |
+| X11b | " | Do all Esteban's tasks, reach `AIFBMSWX`, **then** kill him for the contract | The same refusal as X11, however far the initiation had got. Quests already completed stay completed and their rewards are kept; only the open ones fail |
 | X12 | " | **Character B**, never took the contract | The whole Templar initiation still works exactly as vanilla |
 
 ### Extend - Hub'blub's two prices
@@ -1319,7 +1322,7 @@ whether they work; note any body, polygon or prop that is off the floor or in a 
 | MS31 | Same jailor, as a Templar or with Speech 30, not an Inquisitor | *"I'm here on important business from the Knights Templar"* | Keys given; the reply is gone on the next greeting, and *"How do you get inside these cells?"* is not offered |
 | MS32 | Montserrat Level 1 needle trap, Find Traps below 35, fresh map | Walk the strip before the inner door | Poison, the generic trap message, and *"<Something gives under your foot...>"* over the character |
 | MS33 | Knights Templar armory, fresh map | Attack Auric, wake in the cell, walk back to the armory | About a second after entering, *"Save your belligerence..."* (voiced) over Auric, logged; not again on the next entry; he talks normally after |
-| MS34 | Javier, after Esteban has died with the Esteban step given and not done | Any greeting | *"Sir Esteban is dead."* -> the weighs-heavy line -> the Auric step given; the reply gone once Seek out Sir Auric exists |
+| MS34 | Javier, after Esteban has died with the Esteban step given and not done, killed by the patrol with no goblin contract and no Enemy of the Knights Templar title | Any greeting | *"Sir Esteban is dead."* -> `400 Esteban Slain` (*"This news weighs heavy on my heart..."*) -> the Auric step given; the reply gone once Seek out Sir Auric exists. With the contract or the title, X11 applies instead |
 | MS35 | Cathedral, fresh map | Attack Javier, wake in the cell, walk back in | About a second after entering, *"If you blaspheme this cathedral again..."* over Javier once; an extra guard beside him on this and every later visit |
 | PM1 | Grove, fresh Montserrat, walk to the gate | Enter the gate area | The sentry appears passive and *"Far enough..."* opens on him; no pack attacks during the talk |
 | PM2 | PM1, *"I am not. <Draw.>"* or Escape | - | He draws, *"The Scion! To me!"*, both reinforcement packs come (Tier 4 unchanged) |
@@ -1330,17 +1333,17 @@ whether they work; note any body, polygon or prop that is off the floor or in a 
 | PM7 | In the cell | Click the door | Locked; with Lockpick 35 it opens; the guard room, the stair, Level 1's south-west room |
 | PM8 | In the cell, ST 8 | Click the floor by the door's pins | *"The lower pin shears..."*, the door opens, the handler attacks; with ST below 8, *"Old iron, old stone"* |
 | PM9 | In the cell, Speech 40 or CH 7 | Talk to the handler through the bars | *"...Fine. Ahead of me, and slow"*, the door opens, *"Up the stair"* over him; the monks and the old man questions answer |
-| PM10 | In the cell | Talk to Brother Pau through the bars, ask how to get out | The drain; click the straw -> *"a square of darkness"* and you are in his cell; his door opens on a click |
-| PM10b | In the cell, PE 7, without talking to him | Click the straw | The same, unaided; below PE 7 and untold, *"Straw, old and flat"* |
+| PM10 | In the cell | Talk to Brother Pau through the bars, ask how to get out | `20 drain`: it *"comes up in the passage by the stair, behind where that one sits"*. Click the straw: *"...an iron grate over darkness... The grate lifts."*, a fade, and you come up in the stair passage with the handler's back to you (`27 drain out`). Pau's door stays locked |
+| PM10b | In the cell, PE 7, without talking to him | Click the straw | The same as PM10, unaided: up in the stair passage behind the handler. Below PE 7 and untold, only *"<Straw, old and flat, over a floor that is older.>"* and nothing happens |
 | PM11 | In the cell, do nothing for five minutes | - | The door opens and *"The captain will see you now"* plays |
 | PM12 | Level 1, never delivered | Walk down the stair in the south-west room | The undercroft: two cells, doors closed and unlocked, no handler, no monk; the stair hover reads |
 | PM13 | Any of PM7-PM11, then walk back down | - | The pen state persists; no second setup; no timer restart |
 | PM14 | The Animal Den | Enter | Vanilla: three bears, no door |
 | TP1 | Troll Pit, at peace, the Red Ore Trade carried to the chief | *"I will see he keeps to it. <Go and take it.>"* | The chest across the pit opens with the ore sound; one Red Ore on it; the trolls do not move |
-| TP2 | Troll Pit, at peace, chief alive, ore not yet paid | Open the ore chest | *"That is ours"* over the chief, then the desecration scene and the trolls turn |
+| TP2 | Troll Pit, at peace, chief alive, ore not yet paid | Open the ore chest, then open it again | First open: the chest stays shut and *"Not yours. You pay first."* shows over the chief. Second: the chief, where he stands, speaks `93 theft` (*"That is ours. I told you."*); its reply turns every troll hostile and fails The Chief Before if active. The chief never vanishes |
 | TP3 | Troll Pit, fought in, no peace | Open the ore chest | Plain: animation, one ore, no reaction |
 | PM15 | Delivered, arrive at Sahar (escort or walk) | - | *"You walked in. Good. It saves rope"*; the offer reply present; a fighter who walked in gets *"You are late"* as before |
-| PM16 | PM15, *"Then send me north..."* -> *"<Take the ring.>"* | - | Sahar's Ring in inventory; nothing in the sanctum attacks; the Montaillou quest in the journal; walk out by the doors through a passive garrison |
+| PM16 | PM15, *"Then send me north..."*, win her over from `51 she refuses` (any of PQ3 to PQ6, e.g. Barter 50, then *"Agreed. A word for a road."*), then *"<Take the ring.>"* | - | Sahar's Ring in inventory; nothing in the sanctum attacks; the Montaillou quest in the journal; walk out by the doors through a passive garrison |
 | PM17 | PM16, Montaillou, Brother Michel, Advice | *"...Their captain sent me north with this"* | *"A snake eating its tail..."*; the reply absent without the ring |
 | PM18 | Kill Sahar by any route | - | *"...every one of them, everywhere, turning for the door"*; every pack on Level 2 runs for the Grove exit; on Level 1 and the Grove the same; nothing new spawns hostile |
 | PM19 | Delivered, quiet escape (lock + Sneak, or drain), walk Level 1 | - | Packs passive with the Keep-walking click |
@@ -6171,6 +6174,15 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH57 | Finish the game, HH51's, then an outsider who never reached him | - | `donated`, then `broken` |
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
+
+## unreleased
+
+`tools/build_davinci_inspect_once.py`. Every save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| LS1 | Leonardo's workshop, the gears quest completed | *"Your ring is on the shaft. I leaned on it, as instructed."* | *"Ah! You seated it yourself? Bravisimo!..."* |
+| LS2 | After LS1 | Talk to him again, both from the door and on return | The ring reply is not offered again |
 
 ## 0.99.49 - what the save remembered
 
