@@ -1,6 +1,6 @@
 # Lionheart Fixt - the mod, and its releases
 
-Status: **0.1.0 through 0.99.48 are published** -- 251 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
+Status: **0.1.0 through 0.99.49 are published** -- 252 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
 
 **The newest release is a candidate until someone plays it.** [`qa.md`](qa.md) is the authority on what each one had to pass, and a green Gate 0 only proves the files are well-formed. 0.83.0's thirteen `TK` rows, 0.83.1's nine `WS` rows and 0.83.2's two `QS` rows and 0.83.3's six `ID` rows and 0.83.4's five `WV` rows and 0.83.5's six `WR` rows are unplayed at the time of writing, as are 0.85.1's four `AQ` rows, 0.85.2's nine `VJ` rows, 0.86.0's sixteen `SD` rows, 0.87.1's nine `WP` rows and 0.88.1's fifteen `WE` rows and 0.88.2's five `WI` rows, and 0.89.0's ten `WM` rows -- of which **`WM1` and `WM5` are passed in play**, from five per-base copies rolled into `magicweapons.sav` across five base weapons; `WM2` through `WM8` cover meshes walked in the hand through the Playtest Kit; **`WM1`, `WM2`, `WM3`, `WM5` and `WM8` are passed in play** across three sessions, which between them reached eleven of the twenty-one meshes through real rolls and seven of the per-base pools; `WM4` rests on `BattleAxeBetter`, its rotated sibling, having rolled and rendered; and `WM6`, `WM7`, `WM9` and `WM10` are open -- `WM7` because nothing has rolled a Composite Long Bow, `WM6` and `WM9` because nobody has looked. 0.86.1's `SG4` is the one row in this document that has been walked in play, because it is the defect that drove the release. The same is true of 0.87.0's `WN1`.
 
@@ -141,6 +141,26 @@ Saladin member rather than an initiated one. The path is now corrected to
 `Dialog/Requirements/Faction/Saladin Favored`, which is both resolvable and the gate 0.9.0
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
+
+## 0.99.49 - what the save remembered
+
+The oldest QA checklist, marked against one real playthrough, and what that turned up. Four builders, each with its QA
+rows.
+
+- **Gate 2 marked against a save.** Each of its 615 rows (0.1.0 through 0.10.0) now carries a verdict against the
+  maintainer's save: 46 shown by the save, 520 not reached, 38 stale, 11 unsure. `docs/qa-gate2-save-audit.md`.
+- **Brother Michel's lost replies.** His *"I know who attacked Montserrat. Assassins, out of the East..."* and the reply
+  for a player Sahar sent north with her ring, added in 0.10.0 and 0.11.0, were dropped in 0.16.0 without a word. Both
+  are back, byte for byte. `tools/build_michel_restore.py`, `BQ1`-`BQ2`.
+- **Esteban's killers are known.** The goblin patrol's payout reply had its action after its icon, the only reply in Fixt
+  or vanilla written so, and the save that took it never recorded Esteban's death. It is reordered, and the Templars'
+  refusal of an Esteban killer also reads the patrol's contract and the failed initiation step, so a save already past
+  the payout is refused too. `tools/build_patrol_payout_order.py`, `tools/build_templar_killer_evidence.py`, `EK1`-`EK3`.
+- **Guards pay for what they are.** Inquisition guards paid 18 XP and Cathedral knights 36, vanilla figures for men nobody
+  was meant to fight. Now 85 and 180, matched to creatures of their toughness. `tools/build_guard_xp.py`, `XP1`-`XP2`.
+- **Reach.** The dialogue reaches every save; the XP reaches guards and knights spawned from now on.
+
+---
 
 ## 0.99.48 - only the Holy Office
 
