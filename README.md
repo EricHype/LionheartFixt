@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.49](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.49).
+-- currently [0.99.50](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.50).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.50** | said once | Leonardo hears about his ring once, and Gate 2's stale QA rows are rewritten to the current game. |
 | **0.99.49** | what the save remembered | Gate 2 marked against a real save; Brother Michel's lost replies restored; Esteban's killers known to the Templars; guards and knights pay fair XP. |
 | **0.99.48** | only the Holy Office | After Raphael's fight only Inquisitors turn, only in Barcelona, and his death stands the streets down; the troll chief can be told Enrique is dead. |
 | **0.99.47** | the play's the thing | The Inquisition's unwitnessed ending slide plays, Shakespeare's play gets an ending, and Travel to Montserrat, Obtain Darkwood and the road to Galileo can finish. |
@@ -130,7 +131,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.49 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.50 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).
