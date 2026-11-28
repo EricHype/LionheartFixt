@@ -1743,11 +1743,27 @@ Text=So good to see that you found my workshop! Per favore, be careful in this p
 Should Have Voiceover=1
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
 {
 Action=CIsQuestCompletedAction
 {
 Quest=Levels/1 Barcelona/Quests/Gate District/Create Mechanical Gears for DaVinci's Siege Tank
+}
+}
+Operator=
+Operand2=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
 }
 }
 Reply Text=Your ring is on the shaft. I leaned on it, as instructed.
@@ -1831,11 +1847,27 @@ Text=Always a pleasure to see you my friend. What can I do for you?
 Should Have Voiceover=1
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
 {
 Action=CIsQuestCompletedAction
 {
 Quest=Levels/1 Barcelona/Quests/Gate District/Create Mechanical Gears for DaVinci's Siege Tank
+}
+}
+Operator=
+Operand2=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
 }
 }
 Reply Text=Your ring is on the shaft. I leaned on it, as instructed.
@@ -3389,6 +3421,28 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Then find your spirit, Signor Leo.
 Go to node ID=
+Custom Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt DaVinci Inspected
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
