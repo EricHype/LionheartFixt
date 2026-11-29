@@ -6175,6 +6175,16 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_davinci_relican_voice.py`. Every save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| LV1 | Leonardo, a Dark Wielder on Relican's errand | *"I come carrying another man's words..."* | *"Relican! <He sets his tools down, slowly.> Ah. I know the name..."*: warm, no sermon |
+| LV2 | Same | Any of the three arguments (the pockets, what you have learned, the well) | *"...We knew, and we did nothing, because doing anything would have cost us something..."*; it reads as an answer to each |
+| LV3 | Same, a fresh try | *"Relican is offering you power..."* | His refusal ends *"Turn back while you still can, my friend. My door stays open."*, so your report to Relican (*"...he asked me to turn back"*) is true |
+
 ## 0.99.50 - said once
 
 `tools/build_davinci_inspect_once.py`. Every save.
