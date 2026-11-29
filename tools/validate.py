@@ -9,6 +9,7 @@ Fixt's own:
 
   probes            a `PROBE ` display name marks a deploy-only experiment (check_no_probes, below)
   link-rot          no dead reply outside the 23 nobody can choose (check_link_rot, below)
+  flag-records      no scripting flag set as permanent without accumulation, which never records (check_flag_records)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -108,12 +109,31 @@ def check_link_rot(ctx):
     return fails
 
 
+def check_flag_records(ctx):
+    """A scripting flag set as permanent without accumulation is never recorded (docs/engine-notes.md).
+
+    0.99.50 and 0.99.51 both shipped Leonardo's once-only ring line through that form, and so had nine other Fixt flags
+    since 0.10.3, every one passing this gate; only a save showed none of them was ever set. Use permanent=0. Repair:
+    tools/build_flags_record.py."""
+    from build_flags_record import broken_sets
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() not in (".can", ".dialogtree", ".zax"):
+            continue
+        n = len(broken_sets(f.read_bytes().decode("latin-1")))
+        if n:
+            fails.append("%s: %d scripting-flag set%s permanent=1 with Allow Accumulation=0, which the engine never "
+                         "records -- run tools/build_flags_record.py" % (f.name, n, " is" if n == 1 else "s are"))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
                                   extra=[("probes", check_no_probes, "self-reference"),
                                          ("title-version", check_title_version, "probes"),
-                                         ("link-rot", check_link_rot, "title-version")])
+                                         ("link-rot", check_link_rot, "title-version"),
+                                         ("flag-records", check_flag_records, "link-rot")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))

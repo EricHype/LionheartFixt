@@ -21,6 +21,11 @@ use shows whether a multi-entry perk array means any or all.
 
 A can edit, so it reaches every save the next time a goblin service completes. A rerun is a no-op.
 
+Until 0.99.52 the flag was written permanent=1 without accumulation, which the engine never records
+(tools/build_flags_record.py), so from 0.99.33 a character who earned Chum in their own game could climb no further.
+Decided 2026-11-28: new games climb normally; a save already holding a goblin title stays where it is, because nothing
+tells it from an import and the guard stays airtight.
+
     python tools/build_goblin_rank_guard.py
 """
 import sys
@@ -60,7 +65,7 @@ CONDITION = any_of([
         ("Character to get attributes from", "$Instigator")]),
 ])
 SET_FLAG = ("CAddCharacterModifierToCharacterAction", [
-    ("Modifier Description", ""), ("Modification is permanent", "1"), ("Character to modify", "$Instigator"),
+    ("Modifier Description", ""), ("Modification is permanent", "0"), ("Character to modify", "$Instigator"),
     ("Modifiers", ("Array", [("Item Count", "1"), ("Modifier", ("CCharacterModifierDerivedAttribute", [
         ("Modification Amount", ("CConstant", [("Constant Value", "1")])),
         ("Modification amount is a percent", "0"), ("Allow Accumulation", "0"),

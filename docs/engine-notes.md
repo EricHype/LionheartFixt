@@ -200,6 +200,16 @@ Measured in a 0.99.25 save: Ernesto killed the woodcutter, the eyes and liver gi
 conversation. lhcheck's `killer-grants` (A0.20) fails a death script that gives, records or reads on
 `$Instigator` outside one; 0.99.26 wrapped the 72 sites it found (`tools/build_killer_grants.py`, `tools/build_woodcutter_fixes.py`).
 
+**The second trap is `Modification is permanent=1` with `Allow Accumulation=0`: that write is never
+recorded.** Measured in the maintainer's QuickSave of 2026-11-28: none of the ten flags Fixt wrote that
+way was present, among them ones certainly fired (`Met the Goblin Khan`, `Fixt Shylocke Dead`, `Esteban
+Dead`, and `Fixt DaVinci Inspected` after its line was chosen three times on 0.99.51). Every other
+combination records. Permanent with accumulation (`Fixt Relican Came=4`, vanilla's `Vodyanoi Skulls
+Sold=38`) climbs on every write. Not permanent and not accumulating (`Fixt Inquisition Hostile=1`,
+`Fixt Raphael Dead=1`) records, stays at 1 however often it fires, and persists. Write a once-only flag
+that way. `set_var` and four other builder helpers wrote the dead form from 0.10.3 on. 0.99.52 flipped
+the 18 sites (`tools/build_flags_record.py`), and validate.py's `flag-records` check refuses the form.
+
 ## Shapes that crash
 
 Four ways to produce a file that loads in every tool here and kills the engine. All four are now

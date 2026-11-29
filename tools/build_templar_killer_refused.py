@@ -124,7 +124,7 @@ def grant(who="$Instigator"):
 
 
 SET_REFUSED = ("CAddCharacterModifierToCharacterAction", [
-    ("Modifier Description", REFUSED), ("Modification is permanent", "1"), ("Character to modify", "Player#1-9#"),
+    ("Modifier Description", REFUSED), ("Modification is permanent", "0"), ("Character to modify", "Player#1-9#"),
     ("Modifiers", ("Array", [("Item Count", "1"), ("Modifier", ("CCharacterModifierDerivedAttribute", [
         ("Modification Amount", ("CConstant", [("Constant Value", "1")])), ("Modification amount is a percent", "0"),
         ("Allow Accumulation", "0"),

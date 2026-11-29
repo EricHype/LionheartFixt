@@ -42,7 +42,7 @@ def var_is(cls, value, who):
 
 
 SET_PAID = ("CAddCharacterModifierToCharacterAction", [
-    ("Modifier Description", ""), ("Modification is permanent", "1"), ("Character to modify", "Player1"),
+    ("Modifier Description", ""), ("Modification is permanent", "0"), ("Character to modify", "Player1"),
     ("Modifiers", ("Array", [("Item Count", "1"), ("Modifier", ("CCharacterModifierDerivedAttribute", [
         ("Modification Amount", ("CConstant", [("Constant Value", "1")])), ("Modification amount is a percent", "0"),
         ("Allow Accumulation", "0"), ("Derived character attribute to modify", PAID)]))])),

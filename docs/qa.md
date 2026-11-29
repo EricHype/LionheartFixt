@@ -6175,6 +6175,19 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_flags_record.py`. Flags record from now on, in every save; a flag for an event already behind a save stays unset.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| FR1 | Leonardo's workshop, gears quest completed, on a save that already said the ring line | *"Your ring is on the shaft..."*, then talk to him again | The line is gone. QuickSave: `Fixt DaVinci Inspected=1` under Game Scripting Variables (`tools/build_flags_record.py`) |
+| FR2 | Kill Shylocke, then meet his goons on the Plains in the robbery case | Ask who sends them | They speak of him dead (`233`), and the save has `Fixt Shylocke Dead=1` |
+| FR3 | Goblin Warrens, meet the Khan | Then the Crossroads patrol leader | The save has `Met the Goblin Khan=1`, and the leader's lines for it are offered |
+| FR4 | A new game, earning Goblin Chum | Do a second goblin service | Goblin Blooded is granted; the save has `Fixt Goblin Ladder This Game=1`. A save that already held a goblin title before 0.99.52 stays at it, by decision |
+| FR5 | Esteban killed (any route) | Check the save, then ask Javier to join the Templars | `Esteban Dead=1`; Javier refuses |
+| FR6 | Each of Sahar's road question, Relican's Montserrat line, Javier's refusal, Machiavelli's Montaillou pay, the vault guard fight | Trigger it, then return | Said or paid once; the save has its flag at 1 |
+
 ## 0.99.51 - in his own voice
 
 `tools/build_davinci_relican_voice.py`. Every save.
