@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.52** | what holds | Ten scripting flags that never recorded now do; the goblin ladder climbs again in new games. |
 | **0.99.51** | in his own voice | Leonardo answers Relican's errand in his own voice, and the ring line is said once for real. |
 | **0.99.50** | said once | Leonardo hears about his ring once, and Gate 2's stale QA rows are rewritten to the current game. |
 | **0.99.49** | what the save remembered | Gate 2 marked against a real save; Brother Michel's lost replies restored; Esteban's killers known to the Templars; guards and knights pay fair XP. |
