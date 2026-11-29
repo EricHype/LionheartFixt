@@ -314,3 +314,55 @@ will not change a watch already running (the same trap as `Fixt Companion Growth
 companion (`Fixt Companion Health Watch v2 <name>`), and on the next run of the install, remove the old
 `CAIHealthPercentThresholdTrigger` and add the new one. Then nobody has to dismiss and re-invite anyone. Today the install
 runs on every join, so a save also needs a second caller that already runs during play.
+
+## The red crystals can be cleared
+
+From play on 0.99.52: *"the monsters don't stay actvie for long, when i was on the plains like 12 of them spawned,
+there's no way i can kill them all before they fade out"*.
+
+**What they are.** The four red crystals (Magic Nodes) are on the Plains, Barcelona Coast, the Lake and
+`2 Montserrat/01 Grove Exterior`. They are not the blue travel crystals or the five green Ways Crystals. Each one is
+`Magic Node bottom left corner`, a `CSeriesAction` of three clicks over seven inactive generators,
+`Node bottom left Undead generator1` to `7`. The third click strips the click and deletes `Bottom left Magic Node SFX`.
+On the Lake, 0.12.0's quest advance (`NDE2LRND`) sits on that same third click. The setup is vanilla and identical on all
+four maps (read 2026-11-28).
+
+**Why they cannot be cleared.** Each generator's `After Action` gives what it spawns a `CWaitAI`. When the wait ends, if
+any `Node Created Undead` is still alive, the spawn fades and is deleted. Kills fade too: a
+`CSetDestroyedScriptActionAction` deletes the corpse after 1.5 s. The waves grow with party mojo:
+
+| Click | Generators | Creatures, low mojo / above 6 / up to 20 | Wait |
+|---|---|---|---|
+| 1 | 1-2 | Skeleton before Crypt, 1 each (Tough, then Super) | 10 s |
+| 2 | 3-4 | Greater Skeleton before Crypt, 1 / 1-2 / 2 each | 15 s |
+| 3 | 5-7 | Soul Reaver before Crypt, 1 / 1-2 / 3 each | 25 s |
+
+A late party gets 2 + 4 + 9 = 15, and nine soul reavers cannot die in 25 seconds. Whatever survives takes its XP and
+drops with it. So the trial cannot be won, and nothing rewards it apart from the drops.
+
+### 1. Remove the timer (the fix)
+
+On all 28 generators, take the `CAddAIAction` of the `CWaitAI` out of the `After Action`. The spawns stay until they are
+killed. Keep the destroyed-script fade, which only clears corpses, and the generator self-delete. The wave sizes and the
+three-click order do not change. Cedric's quest is unaffected, because it advances on the click, not on the kills.
+
+- **Check first:** no Fixt relay or hover reads `Node Created Undead` being absent. The spent hover line keys on the SFX
+  part, so it should be fine.
+- **Balance:** nine soul reavers at once is now a real fight, which is the point. Judge it in play at both ends of the
+  mojo range before deciding whether wave 3 needs a cap.
+
+### 2. A payoff per crystal (optional)
+
+Clearing a crystal pays the same everywhere, apart from Cedric's quest on the Lake. Give each node an XP award when its
+last summon dies. It needs a marker part on each map (`lionheart_xp_award_needs_a_map_marker`) and a way to know the
+wave is gone: a `CIsAliveAction` on `Node Created Undead` with minimum count 1, polled by a `CWaitAI` on the node after the
+third click, the same shape vanilla uses for the timer. Then a closing hover line for a spent crystal. The line is new,
+so show it before building.
+
+### Reaching an existing save
+
+These are map edits, so they reach only crystal maps a character has not entered. A node already clicked keeps its spent
+state, and one already entered keeps the timed generators.
+
+QA when built: clear each node's three waves on a fresh map at low and at high mojo, and confirm every spawn stays until
+killed, the corpses still clear, and the Lake still advances Cedric's quest.
