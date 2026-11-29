@@ -1768,6 +1768,28 @@ Constant Value=0
 }
 Reply Text=Your ring is on the shaft. I leaned on it, as instructed.
 Go to node ID=907 Fixt he inspects the work
+Custom Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt DaVinci Inspected
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 Icon=Quest Icon
 
 Requirement=Fixt Tank Gear Carried
@@ -1872,6 +1894,28 @@ Constant Value=0
 }
 Reply Text=Your ring is on the shaft. I leaned on it, as instructed.
 Go to node ID=907 Fixt he inspects the work
+Custom Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt DaVinci Inspected
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 Icon=Quest Icon
 
 Requirement=Fixt Tank Gear Carried
@@ -3421,28 +3465,6 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Then find your spirit, Signor Leo.
 Go to node ID=
-Custom Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=Fixt DaVinci Inspected
-Modification is permanent=1
-Character to modify=Player#1-9#
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
-}
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt DaVinci Inspected
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
 Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------

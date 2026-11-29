@@ -6193,6 +6193,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 |---|---|---|---|
 | LS1 | Leonardo's workshop, the gears quest completed | *"Your ring is on the shaft. I leaned on it, as instructed."* | *"Ah! You seated it yourself? Bravisimo!..."* |
 | LS2 | After LS1 | Talk to him again, both from the door and on return | The ring reply is not offered again |
+| LS3 | A save with the ring line still offered | Say it, then leave his answer with Escape instead of *"Then find your spirit, Signor Leo."* | Talk again: the ring reply is gone. Before 0.99.51 only that closing reply marked it said |
 
 ## 0.99.49 - what the save remembered
 

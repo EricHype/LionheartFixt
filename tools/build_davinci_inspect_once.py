@@ -2,13 +2,17 @@
 
 0.57.8 gave his workshop greetings (`300 Enter Workshop`, `3 Return Dialogue Workshop`) *"Your ring is on the shaft. I leaned
 on it, as instructed."*, to `907 Fixt he inspects the work`, gated only on the gears quest being completed, which stays true.
-Nothing marked it said. Its one reply now sets `Fixt DaVinci Inspected`, and both copies need it unset. No reward rides on it,
+Nothing marked it said. Saying it now sets `Fixt DaVinci Inspected`, and both copies need it unset. No reward rides on it,
 so nothing is lost on a save that has already said it more than once.
+
+0.99.50 set the flag on 907's exit reply instead, and the user could still say it again: leaving his answer by Escape or by
+clicking away never takes that reply. The flag now rides on the ring line itself, so saying it is what marks it said.
 
 Dialogue and a new variable, so every save. A rerun is a no-op.
 
     python tools/build_davinci_inspect_once.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -24,7 +28,7 @@ DONE = "Fixt DaVinci Inspected"
 GEARS = "Levels/1 Barcelona/Quests/Gate District/Create Mechanical Gears for DaVinci's Siege Tank"
 OLD_GATE = ("Custom Requirement=CActionExpression" + CR + "{" + CR + "Action=CIsQuestCompletedAction" + CR + "{" + CR +
             "Quest=" + GEARS + CR + "}" + CR + "}" + CR + "Reply Text=Your ring is on the shaft. I leaned on it, as instructed." + CR)
-EXIT = "Reply Text=Then find your spirit, Signor Leo." + CR + "Go to node ID=" + CR
+GOTO = "Go to node ID=907 Fixt he inspects the work" + CR
 
 
 def main():
@@ -39,15 +43,12 @@ def main():
     if DONE not in t:
         assert t.count(OLD_GATE) == 2, t.count(OLD_GATE)
         quest = B("CActionExpression", [("Action", ("CIsQuestCompletedAction", [("Quest", GEARS)]))])
+        assert t.count(OLD_GATE + GOTO) == 2
         new_gate = ("Custom Requirement=" + cand(quest, var_is(DONE, "0")) +
-                    "Reply Text=Your ring is on the shaft. I leaned on it, as instructed." + CR)
-        t = t.replace(OLD_GATE, new_gate)
-        s = t.index("Node ID=907 Fixt he inspects the work" + CR)
-        e = t.find(DASH, s)
-        i = t.index(EXIT, s, e)
-        k = i + len(EXIT)
-        assert not t.startswith("Custom Action=", k), "the exit already has an action"
-        t = t[:k] + "Custom Action=" + B(*set_var(DONE)) + t[k:]
+                    "Reply Text=Your ring is on the shaft. I leaned on it, as instructed." + CR + GOTO +
+                    "Custom Action=" + B(*set_var(DONE)))
+        t = t.replace(OLD_GATE + GOTO, new_gate)
+        assert not re.search(r"Custom Action=\S+\r\nCustom Action=", t)
         assert t.count(CR) == t.count(chr(10))
         (lhbuild.FX / TREE).write_bytes(t.encode("latin-1"))
         done.append(TREE)
