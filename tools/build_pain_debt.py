@@ -85,6 +85,43 @@ def has(item):
     return ("CActionCheckForInventoryItem", [("Who to give check", "$Instigator"), ("Inventory Item To Check For", item)])
 
 
+SUMMON = "Spell Effects/Hits and Effects/Summoning/Monster Summoning"
+ARRIVES = "Fixt Daeva of Pain arrives"
+
+
+def appears():
+    """He came in with no effect at all ("the daeva of pain just pops in, can we have a teleport effect?"). The effect is
+    the one he left Barcelona's pit by (`Demon Teleports Away`), on `From Giants Cave`, the active spawn point at his generator's (280,260), since the generator is still off when it plays; he appears
+    0.3 s into it, and the barbs follow half a second after him, as before."""
+    fx = ("CSpawnEffectAction", [("Explosion Model", SUMMON), ("Location Entity", "From Giants Cave"),
+                                 ("Make effect a child of the location entity", "0"), ("X Offset", "0"), ("Y Offset", "0"),
+                                 ("Height Offset", "0"), ("Play Default Sound", "1"), ("Action to execute After Effect", "")])
+    def later(action, delay):
+        return ("CDelayAction", [("Next Action", action), ("Delay", delay), ("Plus or Minus", "0"), ("Forget Trigger", "0")])
+    return multi([fx, later(lhbuild.activate(ARRIVES), "0.3"),
+                  later(lhbuild.relay("Fixt Pain and Nanghaithya trade barbs"), "0.8")])
+
+
+def build_debt_relay(z):
+    """The relic-less route's arrival is the hamlet's `Fixt the debt is called in`: its activate and half-second barbs
+    become `appears()`, so both routes arrive the same way."""
+    m = re.search(r"\n\t*Name=Fixt the debt is called in\r\n", z)
+    k = z.rfind("Level Part=", 0, m.start())
+    e = lhbuild.balanced(z, k)
+    part = z[k:e]
+    if SUMMON in part:
+        return z, False
+    pat = re.compile(r"Succeed Action=CMultipleActionsAction\r\n\t*\{\r\n\t*Action=Array\r\n\t*\{\r\n\t*Item Count=2\r\n\t*"
+                     r"Action=CActivateAction\r\n\t*\{\r\n\t*Target Name=" + ARRIVES + r"\r\n")
+    h = pat.search(part)
+    assert h, "debt relay shape"
+    v = h.start() + len("Succeed Action=")
+    ve = lhbuild.balanced(part, v)
+    assert "Relay Name=Fixt Pain and Nanghaithya trade barbs" in part[v:ve]
+    part = part[:v] + B(*appears()).rstrip(CR) + part[ve:]
+    return z[:k] + part + z[e:], True
+
+
 def arrives(fight):
     """With a relic there is no loop to break and `Form Relay` never calls the debt in, so a lured Faust's ally came only
     to a relic-less player. He promised the debt either way: on the relic route he arrives as the fight starts, by the
@@ -102,11 +139,8 @@ def arrives(fight):
                             ("Early Exit", "0")])
     later = ("CDelayAction" + CR + "{" + CR + "Next Action=" + fight + CR + "Delay=13.5" + CR + "Plus or Minus=0" + CR +
              "Forget Trigger=0" + CR + "}" + CR)
-    go = ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=3" + CR +
-          "Action=" + B(*lhbuild.activate("Fixt Daeva of Pain arrives")) +
-          "Action=" + B("CDelayAction", [("Next Action", lhbuild.relay("Fixt Pain and Nanghaithya trade barbs")), ("Delay", "0.5"),
-                                         ("Plus or Minus", "0"), ("Forget Trigger", "0")]) +
-          "Action=" + later + "}" + CR + "}" + CR)
+    go = ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR +
+          "Action=" + B(*appears()) + "Action=" + later + "}" + CR + "}" + CR)
     return ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + go + "Else=" + fight + CR +
             "Return failure if the If failes=0" + CR + "}")
 
@@ -146,7 +180,11 @@ def build_trees(block):
 
 
 def build_hamlet(z, s, block):
+    z, relay = build_debt_relay(z)
     if re.search(r"\n\t*Name=" + re.escape(FAUST) + r"\r\n", z):
+        if relay:
+            lhbuild.write_map(HAMLET, z)
+            return [HAMLET]
         return []
     e = s + len(block)
     assert z[e:e + 2] == CR

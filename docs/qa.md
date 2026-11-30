@@ -6190,6 +6190,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | PD7 | Faust route, carrying the Amulet (or the Ring), `beforemontaillou` | Walk into the hamlet's north-west corner and start the fight from any reply | The relic scene, then the Daeva of Pain arrives at the cave mouth, the three barbs play on him and the true form with neither moving or attacking until they end (about 13 s), and then both fight; the true form dies and stays dead |
 | PD8 | PD7, then talk again or pick another fight reply | - | No second Daeva of Pain and no second barbs |
 | PD9 | Crosses broken yourself, or the demon killed, carrying a relic | Start the fight | No Daeva of Pain: the relic fight as vanilla |
+| PD10 | PD3 or PD7 | Watch the cave mouth (280,260) as he arrives | A summoning flash with its sound, and he appears in it a moment later, not out of nothing |
 
 ## 0.99.53 - what it costs
 
