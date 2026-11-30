@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.52](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.52).
+-- currently [0.99.53](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.53).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.53** | what it costs | Bernat's camp fixed, with a Divine and an evil way to treat Peire; the Ogre Tusk looks like a tusk; Raise Undead 15 s; the freed ogres talk; Montaillou's informing and two new blackmails cost karma. |
 | **0.99.52** | what holds | Ten scripting flags that never recorded now do; the goblin ladder climbs again in new games. |
 | **0.99.51** | in his own voice | Leonardo answers Relican's errand in his own voice, and the ring line is said once for real. |
 | **0.99.50** | said once | Leonardo hears about his ring once, and Gate 2's stale QA rows are rewritten to the current game. |
@@ -133,7 +134,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.52 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.53 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).

@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.53** | what it costs | Bernat's camp fixed, with a Divine and an evil way to treat Peire; the Ogre Tusk looks like a tusk; Raise Undead 15 s; the freed ogres talk; Montaillou's informing and two new blackmails cost karma. |
 | **0.99.52** | what holds | Ten scripting flags that never recorded now do; the goblin ladder climbs again in new games. |
 | **0.99.51** | in his own voice | Leonardo answers Relican's errand in his own voice, and the ring line is said once for real. |
 | **0.99.50** | said once | Leonardo hears about his ring once, and Gate 2's stale QA rows are rewritten to the current game. |
