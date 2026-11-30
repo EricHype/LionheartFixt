@@ -33,11 +33,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -106,7 +101,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -142,6 +137,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -149,7 +152,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -167,14 +170,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -225,6 +223,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -242,11 +304,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -315,7 +372,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -351,6 +408,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -358,7 +423,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -376,14 +441,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -434,6 +494,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -468,11 +592,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -541,7 +660,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -577,6 +696,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -584,7 +711,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -602,14 +729,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -660,6 +782,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -677,11 +863,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -750,7 +931,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -786,6 +967,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -793,7 +982,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -811,14 +1000,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -869,6 +1053,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -921,11 +1169,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -994,7 +1237,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -1030,6 +1273,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -1037,7 +1288,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -1055,14 +1306,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -1113,6 +1359,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -1130,11 +1440,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1203,7 +1508,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -1239,6 +1544,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -1246,7 +1559,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -1264,14 +1577,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -1322,6 +1630,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -1344,11 +1716,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1417,7 +1784,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -1453,6 +1820,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -1460,7 +1835,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -1478,14 +1853,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -1536,6 +1906,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -1584,11 +2018,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1657,7 +2086,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -1693,6 +2122,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -1700,7 +2137,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -1718,14 +2155,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -1776,6 +2208,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -1811,11 +2307,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1884,7 +2375,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -1920,6 +2411,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -1927,7 +2426,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -1945,14 +2444,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -2003,6 +2497,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -2030,11 +2588,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2103,7 +2656,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -2139,6 +2692,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -2146,7 +2707,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -2164,14 +2725,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -2222,6 +2778,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -2249,11 +2869,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2322,7 +2937,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -2358,6 +2973,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -2365,7 +2988,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -2383,14 +3006,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -2441,6 +3059,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -2463,11 +3145,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2536,7 +3213,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -2572,6 +3249,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -2579,7 +3264,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -2597,14 +3282,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -2655,6 +3335,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -2681,11 +3425,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2754,7 +3493,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -2790,6 +3529,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -2797,7 +3544,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -2815,14 +3562,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -2873,6 +3615,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -2890,11 +3696,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2963,7 +3764,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -2999,6 +3800,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -3006,7 +3815,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -3024,14 +3833,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -3082,6 +3886,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -3104,11 +3972,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3177,7 +4040,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -3213,6 +4076,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -3220,7 +4091,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -3238,14 +4109,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -3296,6 +4162,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -3323,11 +4253,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3396,7 +4321,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -3432,6 +4357,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -3439,7 +4372,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -3457,14 +4390,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -3515,6 +4443,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -3573,11 +4565,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3646,7 +4633,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -3682,6 +4669,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -3689,7 +4684,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -3707,14 +4702,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -3765,6 +4755,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -3782,11 +4836,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3855,7 +4904,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -3891,6 +4940,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -3898,7 +4955,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -3916,14 +4973,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -3974,6 +5026,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -4017,11 +5133,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4090,7 +5201,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -4126,6 +5237,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -4133,7 +5252,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -4151,14 +5270,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -4209,6 +5323,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -4226,11 +5404,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4299,7 +5472,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -4335,6 +5508,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -4342,7 +5523,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -4360,14 +5541,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -4418,6 +5594,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -4448,11 +5688,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4521,7 +5756,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -4557,6 +5792,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -4564,7 +5807,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -4582,14 +5825,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -4640,6 +5878,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -4657,11 +5959,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4730,7 +6027,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -4766,6 +6063,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -4773,7 +6078,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -4791,14 +6096,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -4849,6 +6149,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -4892,11 +6256,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4965,7 +6324,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -5001,6 +6360,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -5008,7 +6375,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -5026,14 +6393,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -5084,6 +6446,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -5101,11 +6527,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -5174,7 +6595,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -5210,6 +6631,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -5217,7 +6646,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -5235,14 +6664,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -5293,6 +6717,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -5315,11 +6803,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -5388,7 +6871,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -5424,6 +6907,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -5431,7 +6922,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -5449,14 +6940,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -5507,6 +6993,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -5529,11 +7079,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -5602,7 +7147,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -5638,6 +7183,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -5645,7 +7198,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -5663,14 +7216,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -5721,6 +7269,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -5769,11 +7381,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -5842,7 +7449,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -5878,6 +7485,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -5885,7 +7500,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -5903,14 +7518,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -5961,6 +7571,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -5978,11 +7652,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -6051,7 +7720,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -6087,6 +7756,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -6094,7 +7771,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -6112,14 +7789,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -6170,6 +7842,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -6197,11 +7933,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -6270,7 +8001,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -6306,6 +8037,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -6313,7 +8052,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -6331,14 +8070,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -6389,6 +8123,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }
@@ -6406,11 +8204,6 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -6479,7 +8272,7 @@ If=CAndAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=COrAction
 {
 Action=Array
@@ -6515,6 +8308,14 @@ Desired Minimum Count=1
 }
 Early Exit=0
 }
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Daeva of Pain
+Desired Minimum Count=1
+}
+}
 }
 Early Exit=0
 }
@@ -6522,7 +8323,7 @@ Then=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
 Action=CActivateAction
 {
 Target Name=Fixt Daeva of Pain arrives
@@ -6540,14 +8341,9 @@ Delay=0.5
 Plus or Minus=0
 Forget Trigger=0
 }
-}
-}
-Else=
-Return failure if the If failes=0
-}
-}
-}
-Action=CIfAction
+Action=CDelayAction
+{
+Next Action=CIfAction
 {
 If=COrAction
 {
@@ -6598,6 +8394,70 @@ Relay Name=First Form goes to combat
 Else=CGoToCombatAction
 {
 Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
+}
+Return failure if the If failes=0
+}
+Delay=13.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=CIfAction
+{
+If=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=True Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=True Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=true form
+}
+Return failure if the If failes=0
+}
+Else=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=First Form goes to combat
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=First Form goes to combat
+}
+Else=CGoToCombatAction
+{
+Enemy Name=shapeshifting daeva
+}
+Return failure if the If failes=0
 }
 Return failure if the If failes=0
 }

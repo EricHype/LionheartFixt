@@ -44,6 +44,7 @@ HAMLET_NAME = "3 Montaillou/01 Hamlet Exterior"
 PIT = "Levels/1 Barcelona/Inquisition Pit3.zax"
 FAUST = "Fixt Faust freed the Daeva of Pain"
 ALONE = "Fixt freed the Daeva of Pain alone"
+PAIN = "Daeva of Pain"
 OFFER = "Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer"
 AMULET = "Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet"
 RING = "Inventory/Specific Item Cans/Misc Items/Ring of the Prophet"
@@ -76,31 +77,38 @@ def creates_faust(block):
              ("Action", ("CNotAction", [("Action", ("CCheckExistenceAction", [("Name To Check For", FAUST),
                                                                                 ("Desired Minimum Count", "1")]))]))])),
                            ("Early Exit", "0")])
-    record = ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + create + "Else=" + CR +
-              "Return failure if the If failes=0" + CR + "}" + CR)
-    return ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR +
-            "Action=" + record + "Action=" + B(*arrives()) + "}" + CR + "}" + CR)
+    return ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + create + "Else=" + CR +
+            "Return failure if the If failes=0" + CR + "}" + CR)
 
 
 def has(item):
     return ("CActionCheckForInventoryItem", [("Who to give check", "$Instigator"), ("Inventory Item To Check For", item)])
 
 
-def arrives():
+def arrives(fight):
     """With a relic there is no loop to break and `Form Relay` never calls the debt in, so a lured Faust's ally came only
     to a relic-less player. He promised the debt either way: on the relic route he arrives as the fight starts, by the
-    same generator and the same barbs. The generator and the barbs are each one-shot, so a second reply does nothing."""
+    same generator and the same barbs. The reply's own fight (`fight`, which ends the scene and sets the true form on
+    `Player,Player Friend`) waits until the barbs are over at 13 s; played first, the true form went for him mid-scene and
+    the balloons collided. Once he is there, a second reply fights at once."""
     owed = ("COrAction", [("Action", ("Array", [("Item Count", "2"), ("Action", ("CIsQuestCompletedAction", [("Quest", OFFER)])),
                                                 ("Action", ("CCheckExistenceAction", [("Name To Check For", FAUST),
                                                                                       ("Desired Minimum Count", "1")]))])),
                           ("Early Exit", "0")])
     relic = ("COrAction", [("Action", ("Array", [("Item Count", "2"), ("Action", has(AMULET)), ("Action", has(RING))])),
                            ("Early Exit", "0")])
-    cond = ("CAndAction", [("Action", ("Array", [("Item Count", "2"), ("Action", relic), ("Action", owed)])), ("Early Exit", "0")])
-    go = multi([lhbuild.activate("Fixt Daeva of Pain arrives"),
-                ("CDelayAction", [("Next Action", lhbuild.relay("Fixt Pain and Nanghaithya trade barbs")), ("Delay", "0.5"),
-                                  ("Plus or Minus", "0"), ("Forget Trigger", "0")])])
-    return ("CIfAction", [("If", cond), ("Then", go), ("Else", ""), ("Return failure if the If failes", "0")])
+    absent = ("CNotAction", [("Action", ("CCheckExistenceAction", [("Name To Check For", PAIN), ("Desired Minimum Count", "1")]))])
+    cond = B("CAndAction", [("Action", ("Array", [("Item Count", "3"), ("Action", relic), ("Action", owed), ("Action", absent)])),
+                            ("Early Exit", "0")])
+    later = ("CDelayAction" + CR + "{" + CR + "Next Action=" + fight + CR + "Delay=13.5" + CR + "Plus or Minus=0" + CR +
+             "Forget Trigger=0" + CR + "}" + CR)
+    go = ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=3" + CR +
+          "Action=" + B(*lhbuild.activate("Fixt Daeva of Pain arrives")) +
+          "Action=" + B("CDelayAction", [("Next Action", lhbuild.relay("Fixt Pain and Nanghaithya trade barbs")), ("Delay", "0.5"),
+                                         ("Plus or Minus", "0"), ("Forget Trigger", "0")]) +
+          "Action=" + later + "}" + CR + "}" + CR)
+    return ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + go + "Else=" + fight + CR +
+            "Return failure if the If failes=0" + CR + "}")
 
 
 def build_trees(block):
@@ -125,7 +133,7 @@ def build_trees(block):
                 continue
             out.append(t[pos:v])
             out.append("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR +
-                       "Action=" + pre + "Action=" + val + CR + "}" + CR + "}")
+                       "Action=" + pre + "Action=" + arrives(val) + CR + "}" + CR + "}")
             pos = e
             n += 1
         out.append(t[pos:])
