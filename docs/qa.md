@@ -6195,6 +6195,9 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | PD10 | PD3 or PD7 | Watch the cave mouth (280,260) as he arrives | A summoning flash with its sound, and he appears in it a moment later, not out of nothing |
 | UD1 | A hamlet not yet entered (`beforemontaillou`) | Kill the shapeshifter's true form | It dies without a word: no *"...an excellent and unusual aperitif. Adieu."* (`tools/build_shapeshifter_farewell.py`) |
 | UD2 | Same, carrying a relic, Speech 110 | Talk it down to `2000 using speech 3`, *"we will wait another day"* | Then *"I would enjoy nothing more than staying to play with you longer... Adieu."* over it as it leaves |
+| PF1 | PD3 or PD7, the Daeva of Pain alive at the end | Kill the true form | About a second later, over him: *"She is done wearing a mask. My debt to you is paid. Pray we do not meet again."*, in the log too; five seconds on, the summoning flash plays on him and he fades out and is gone (`tools/build_pain_farewell.py`) |
+| PF2 | PD3 or PD7, the Daeva of Pain killed before the true form | Kill the true form | No line, no flash |
+| PF3 | The crosses route, him seated on the wall (PD5) | Kill the true form | He says nothing and stays on the wall |
 
 ## 0.99.53 - what it costs
 

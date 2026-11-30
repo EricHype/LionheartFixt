@@ -1389,7 +1389,7 @@ CCannedObject
 		{
 			Action=Array
 			{
-				Item Count=5
+				Item Count=6
 				Action=COtherMapAction
 				{
 					Action=CActivateAction
@@ -1437,6 +1437,104 @@ CCannedObject
 				Action=CTriggerRelayAction
 				{
 					Relay Name=shapeshifter deactivator
+				}
+				Action=CIfAction
+				{
+					If=CAndAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CIsAliveAction
+							{
+								Name To Check For=Daeva of Pain
+								Desired Minimum Count=1
+							}
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Faust freed the Daeva of Pain
+								Desired Minimum Count=1
+							}
+						}
+						Early Exit=0
+					}
+					Then=CDelayAction
+					{
+						Next Action=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=2
+								Action=CDisplayDialogBalloonAction
+								{
+									Dialog Tree File=Levels/3 Montaillou/Dialog/The Daeva of Pain
+									Node ID=13 debt paid
+									Name of Position=Daeva of Pain
+									Position Offset=0.000000,-80.000000
+									After Action=
+									Include In Log=1
+								}
+								Action=CDelayAction
+								{
+									Next Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSpawnEffectAction
+											{
+												Explosion Model=Spell Effects/Hits and Effects/Summoning/Monster Summoning
+												Location Entity=Daeva of Pain
+												Make effect a child of the location entity=0
+												X Offset=0
+												Y Offset=0
+												Height Offset=0
+												Play Default Sound=1
+												Action to execute After Effect=
+											}
+											Action=CDelayAction
+											{
+												Next Action=CMultipleActionsAction
+												{
+													Action=Array
+													{
+														Item Count=2
+														Action=CFadeToOpacityAction
+														{
+															Opacity To Fade To=0
+															Seconds To Fade=0.5
+															Part To Fade=Daeva of Pain
+														}
+														Action=CDelayAction
+														{
+															Next Action=CDeleteAction
+															{
+																Target Name=Daeva of Pain
+															}
+															Delay=0.6
+															Plus or Minus=0
+															Forget Trigger=0
+														}
+													}
+												}
+												Delay=0.3
+												Plus or Minus=0
+												Forget Trigger=0
+											}
+										}
+									}
+									Delay=5
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+							}
+						}
+						Delay=1
+						Plus or Minus=0
+						Forget Trigger=0
+					}
+					Else=
+					Return failure if the If failes=0
 				}
 			}
 		}
