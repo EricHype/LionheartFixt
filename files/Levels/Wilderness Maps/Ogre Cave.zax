@@ -186,7 +186,676 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=16
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckCategoryAction
+											{
+												Target Name=$Trigger
+												Category to check for=Enemy
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=5
+												Action=CSetTargetTypeAction
+												{
+													Entity Name=$Trigger
+													Name To Target=
+													Valid Targets=Player,Player Friend
+												}
+												Action=CAddCategoryAction
+												{
+													Target Name=$Trigger
+													Categories to add=Enemy
+												}
+												Action=CRemoveAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													Delay Between Removes=0
+												}
+												Action=CAddAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													{
+														Marked For Deletion=0
+														Publisher=
+														Trigger Only Once=0
+														Was Triggered=0
+														Auto-Flip Switch=1
+														Trigge Must Have HP=0
+														Triggered By Anything=0
+														Triggered By Players=1
+														Triggered By Player Friends=0
+														Triggered By Enemies=0
+														Triggered By Projectiles=0
+														Triggered By Name=
+														Interaction Description=
+														Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+														Action=
+														X Radius=50
+														Attacker Range Modifier=0
+														YX Ratio=0.712766
+														Highlight Self Time=0
+														Highlight Until Clicked=0
+														Is Locked=0
+														Allow Interact If Has Target=1
+														Lock Pick Adjustment=0
+														Inventory item to use as key=Inventory Items/!None
+														Is Bussy Talking=0
+													}
+													Delay Between Adds=0
+												}
+												Action=CGoToCombatAction
+												{
+													Enemy Name=$Trigger
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=Ogre
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Ogre
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Ogre
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CRandomAction
+									{
+										Action=Array
+										{
+											Item Count=10
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=1 freed 1
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=2 freed 2
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=3 freed 3
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=4 freed 4
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=5 freed 5
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=6 freed 6
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=7 freed 7
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=8 freed 8
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=9 freed 9
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=10 freed 10
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckCategoryAction
+											{
+												Target Name=$Trigger
+												Category to check for=Enemy
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=5
+												Action=CSetTargetTypeAction
+												{
+													Entity Name=$Trigger
+													Name To Target=
+													Valid Targets=Player,Player Friend
+												}
+												Action=CAddCategoryAction
+												{
+													Target Name=$Trigger
+													Categories to add=Enemy
+												}
+												Action=CRemoveAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													Delay Between Removes=0
+												}
+												Action=CAddAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													{
+														Marked For Deletion=0
+														Publisher=
+														Trigger Only Once=0
+														Was Triggered=0
+														Auto-Flip Switch=1
+														Trigge Must Have HP=0
+														Triggered By Anything=0
+														Triggered By Players=1
+														Triggered By Player Friends=0
+														Triggered By Enemies=0
+														Triggered By Projectiles=0
+														Triggered By Name=
+														Interaction Description=
+														Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+														Action=
+														X Radius=50
+														Attacker Range Modifier=0
+														YX Ratio=0.712766
+														Highlight Self Time=0
+														Highlight Until Clicked=0
+														Is Locked=0
+														Allow Interact If Has Target=1
+														Lock Pick Adjustment=0
+														Inventory item to use as key=Inventory Items/!None
+														Is Bussy Talking=0
+													}
+													Delay Between Adds=0
+												}
+												Action=CGoToCombatAction
+												{
+													Enemy Name=$Trigger
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=Brutish Ogre
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Brutish Ogre
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Brutish Ogre
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CRandomAction
+									{
+										Action=Array
+										{
+											Item Count=10
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=1 freed 1
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=2 freed 2
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=3 freed 3
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=4 freed 4
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=5 freed 5
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=6 freed 6
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=7 freed 7
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=8 freed 8
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=9 freed 9
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=10 freed 10
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckCategoryAction
+											{
+												Target Name=$Trigger
+												Category to check for=Enemy
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=5
+												Action=CSetTargetTypeAction
+												{
+													Entity Name=$Trigger
+													Name To Target=
+													Valid Targets=Player,Player Friend
+												}
+												Action=CAddCategoryAction
+												{
+													Target Name=$Trigger
+													Categories to add=Enemy
+												}
+												Action=CRemoveAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													Delay Between Removes=0
+												}
+												Action=CAddAIAction
+												{
+													Target Name=$Trigger
+													AI=CAIInteractionSpecifier
+													{
+														Marked For Deletion=0
+														Publisher=
+														Trigger Only Once=0
+														Was Triggered=0
+														Auto-Flip Switch=1
+														Trigge Must Have HP=0
+														Triggered By Anything=0
+														Triggered By Players=1
+														Triggered By Player Friends=0
+														Triggered By Enemies=0
+														Triggered By Projectiles=0
+														Triggered By Name=
+														Interaction Description=
+														Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+														Action=
+														X Radius=50
+														Attacker Range Modifier=0
+														YX Ratio=0.712766
+														Highlight Self Time=0
+														Highlight Until Clicked=0
+														Is Locked=0
+														Allow Interact If Has Target=1
+														Lock Pick Adjustment=0
+														Inventory item to use as key=Inventory Items/!None
+														Is Bussy Talking=0
+													}
+													Delay Between Adds=0
+												}
+												Action=CGoToCombatAction
+												{
+													Enemy Name=$Trigger
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=Ogre Hurler
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Ogre Hurler
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Ogre Hurler
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CRandomAction
+									{
+										Action=Array
+										{
+											Item Count=10
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=1 freed 1
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=2 freed 2
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=3 freed 3
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=4 freed 4
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=5 freed 5
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=6 freed 6
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=7 freed 7
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=8 freed 8
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=9 freed 9
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+												Node ID=10 freed 10
+												Name of Position=$trigger
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
 							Action=CSetTargetTypeAction
 							{
 								Entity Name=Ogre
@@ -3492,7 +4161,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -4245,7 +5137,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -5515,7 +6630,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -6505,7 +7843,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -7530,7 +9091,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -7767,7 +9551,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -8054,7 +10061,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -8381,7 +10611,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -8695,7 +11148,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -9370,7 +12046,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -11705,7 +14604,230 @@ CLayerSaveData
 													{
 														Action=Array
 														{
-															Item Count=2
+															Item Count=5
+															Action=CSetDamagedScriptActionAction
+															{
+																New Damaged Action=CIfAction
+																{
+																	If=CCheckCategoryAction
+																	{
+																		Target Name=$Instigator
+																		Category to check for=Player,Player Friend
+																	}
+																	Then=CIfAction
+																	{
+																		If=CNotAction
+																		{
+																			Action=CCheckCategoryAction
+																			{
+																				Target Name=$Trigger
+																				Category to check for=Enemy
+																			}
+																		}
+																		Then=CMultipleActionsAction
+																		{
+																			Action=Array
+																			{
+																				Item Count=5
+																				Action=CSetTargetTypeAction
+																				{
+																					Entity Name=$Trigger
+																					Name To Target=
+																					Valid Targets=Player,Player Friend
+																				}
+																				Action=CAddCategoryAction
+																				{
+																					Target Name=$Trigger
+																					Categories to add=Enemy
+																				}
+																				Action=CRemoveAIAction
+																				{
+																					Target Name=$Trigger
+																					AI=CAIInteractionSpecifier
+																					Delay Between Removes=0
+																				}
+																				Action=CAddAIAction
+																				{
+																					Target Name=$Trigger
+																					AI=CAIInteractionSpecifier
+																					{
+																						Marked For Deletion=0
+																						Publisher=
+																						Trigger Only Once=0
+																						Was Triggered=0
+																						Auto-Flip Switch=1
+																						Trigge Must Have HP=0
+																						Triggered By Anything=0
+																						Triggered By Players=1
+																						Triggered By Player Friends=0
+																						Triggered By Enemies=0
+																						Triggered By Projectiles=0
+																						Triggered By Name=
+																						Interaction Description=
+																						Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+																						Action=
+																						X Radius=50
+																						Attacker Range Modifier=0
+																						YX Ratio=0.712766
+																						Highlight Self Time=0
+																						Highlight Until Clicked=0
+																						Is Locked=0
+																						Allow Interact If Has Target=1
+																						Lock Pick Adjustment=0
+																						Inventory item to use as key=Inventory Items/!None
+																						Is Bussy Talking=0
+																					}
+																					Delay Between Adds=0
+																				}
+																				Action=CGoToCombatAction
+																				{
+																					Enemy Name=$Trigger
+																				}
+																			}
+																		}
+																		Else=
+																		Return failure if the If failes=0
+																	}
+																	Else=
+																	Return failure if the If failes=0
+																}
+																Target Name=$Instigator
+															}
+															Action=CRemoveAIAction
+															{
+																Target Name=$Instigator
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$Instigator
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=
+																	Interaction Type=Interaction Specifiers/GetCloseThenTalk
+																	Action=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=10
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=1 freed 1
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=2 freed 2
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=3 freed 3
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=4 freed 4
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=5 freed 5
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=6 freed 6
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=7 freed 7
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=8 freed 8
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=9 freed 9
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=10 freed 10
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	X Radius=50
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
 															Action=CSetTargetTypeAction
 															{
 																Entity Name=$Instigator
@@ -12037,7 +15159,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -12292,7 +15637,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -14528,7 +18096,230 @@ CLayerSaveData
 													{
 														Action=Array
 														{
-															Item Count=2
+															Item Count=5
+															Action=CSetDamagedScriptActionAction
+															{
+																New Damaged Action=CIfAction
+																{
+																	If=CCheckCategoryAction
+																	{
+																		Target Name=$Instigator
+																		Category to check for=Player,Player Friend
+																	}
+																	Then=CIfAction
+																	{
+																		If=CNotAction
+																		{
+																			Action=CCheckCategoryAction
+																			{
+																				Target Name=$Trigger
+																				Category to check for=Enemy
+																			}
+																		}
+																		Then=CMultipleActionsAction
+																		{
+																			Action=Array
+																			{
+																				Item Count=5
+																				Action=CSetTargetTypeAction
+																				{
+																					Entity Name=$Trigger
+																					Name To Target=
+																					Valid Targets=Player,Player Friend
+																				}
+																				Action=CAddCategoryAction
+																				{
+																					Target Name=$Trigger
+																					Categories to add=Enemy
+																				}
+																				Action=CRemoveAIAction
+																				{
+																					Target Name=$Trigger
+																					AI=CAIInteractionSpecifier
+																					Delay Between Removes=0
+																				}
+																				Action=CAddAIAction
+																				{
+																					Target Name=$Trigger
+																					AI=CAIInteractionSpecifier
+																					{
+																						Marked For Deletion=0
+																						Publisher=
+																						Trigger Only Once=0
+																						Was Triggered=0
+																						Auto-Flip Switch=1
+																						Trigge Must Have HP=0
+																						Triggered By Anything=0
+																						Triggered By Players=1
+																						Triggered By Player Friends=0
+																						Triggered By Enemies=0
+																						Triggered By Projectiles=0
+																						Triggered By Name=
+																						Interaction Description=
+																						Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+																						Action=
+																						X Radius=50
+																						Attacker Range Modifier=0
+																						YX Ratio=0.712766
+																						Highlight Self Time=0
+																						Highlight Until Clicked=0
+																						Is Locked=0
+																						Allow Interact If Has Target=1
+																						Lock Pick Adjustment=0
+																						Inventory item to use as key=Inventory Items/!None
+																						Is Bussy Talking=0
+																					}
+																					Delay Between Adds=0
+																				}
+																				Action=CGoToCombatAction
+																				{
+																					Enemy Name=$Trigger
+																				}
+																			}
+																		}
+																		Else=
+																		Return failure if the If failes=0
+																	}
+																	Else=
+																	Return failure if the If failes=0
+																}
+																Target Name=$Instigator
+															}
+															Action=CRemoveAIAction
+															{
+																Target Name=$Instigator
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$Instigator
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=
+																	Interaction Type=Interaction Specifiers/GetCloseThenTalk
+																	Action=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=10
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=1 freed 1
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=2 freed 2
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=3 freed 3
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=4 freed 4
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=5 freed 5
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=6 freed 6
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=7 freed 7
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=8 freed 8
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=9 freed 9
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+																				Node ID=10 freed 10
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-90.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	X Radius=50
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
 															Action=CSetTargetTypeAction
 															{
 																Entity Name=$Instigator
@@ -15100,7 +18891,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -15307,7 +19321,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -15876,7 +20113,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator
@@ -17228,7 +21688,230 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=2
+								Item Count=5
+								Action=CSetDamagedScriptActionAction
+								{
+									New Damaged Action=CIfAction
+									{
+										If=CCheckCategoryAction
+										{
+											Target Name=$Instigator
+											Category to check for=Player,Player Friend
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckCategoryAction
+												{
+													Target Name=$Trigger
+													Category to check for=Enemy
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=Player,Player Friend
+													}
+													Action=CAddCategoryAction
+													{
+														Target Name=$Trigger
+														Categories to add=Enemy
+													}
+													Action=CRemoveAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														Delay Between Removes=0
+													}
+													Action=CAddAIAction
+													{
+														Target Name=$Trigger
+														AI=CAIInteractionSpecifier
+														{
+															Marked For Deletion=0
+															Publisher=
+															Trigger Only Once=0
+															Was Triggered=0
+															Auto-Flip Switch=1
+															Trigge Must Have HP=0
+															Triggered By Anything=0
+															Triggered By Players=1
+															Triggered By Player Friends=0
+															Triggered By Enemies=0
+															Triggered By Projectiles=0
+															Triggered By Name=
+															Interaction Description=
+															Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+															Action=
+															X Radius=50
+															Attacker Range Modifier=0
+															YX Ratio=0.712766
+															Highlight Self Time=0
+															Highlight Until Clicked=0
+															Is Locked=0
+															Allow Interact If Has Target=1
+															Lock Pick Adjustment=0
+															Inventory item to use as key=Inventory Items/!None
+															Is Bussy Talking=0
+														}
+														Delay Between Adds=0
+													}
+													Action=CGoToCombatAction
+													{
+														Enemy Name=$Trigger
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Target Name=$Instigator
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=$Instigator
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTalk
+										Action=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=10
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=1 freed 1
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=2 freed 2
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=3 freed 3
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=4 freed 4
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=5 freed 5
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=6 freed 6
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=7 freed 7
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=8 freed 8
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=9 freed 9
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/Wilderness/Dialog/Fixt Freed Ogre
+													Node ID=10 freed 10
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
 								Action=CSetTargetTypeAction
 								{
 									Entity Name=$Instigator

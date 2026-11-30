@@ -6189,6 +6189,10 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | BC6 | Guilhem | Click him | *"Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on."* |
 | OT1 | Kill ogres until one drops an Ogre Tusk (1 in 3, `tools/build_ogre_tusk_ground.py`) | Look at it on the ground, then pick it up | A small ivory tusk with a dark root, not brown fur; the talisman's own ground model is unchanged. Tusks dropped before the install keep the troll hide |
 | NC1 | The Necromancer title, Summoning 80 | Raise, then cast again as soon as the button lights | The second raise is possible **15 s** after the first, not 30 (`tools/build_necromancer_dead.py`, `COOLDOWN`); ND2-ND6 now read 15 s |
+| FO1 | A character who has not entered the Mountain Pass, Ogre Sprawl or Ogre Cave, Aka Manah beaten or talked away | Walk up to an ogre and click it | A talk cursor, not attack; one of ten lines over that ogre (*"Head quiet now."* ... *"Ogre go home now. Long walk."*), a different one on later clicks (`tools/build_freed_ogre_talk.py`) |
+| FO2 | FO1 | Force attack an ogre | He fights back; other ogres stay calm; on leaving and re-entering the map he is calm and talks again |
+| FO3 | FO1, kill an ogre | - | XP as before; the Ogre Tusk still drops 1 in 3 |
+| FO4 | FO1, an ogre spawning after the charm is broken (Sprawl or Cave generators) | Click it | Talks, as FO1 |
 
 ## 0.99.52 - what holds
 
