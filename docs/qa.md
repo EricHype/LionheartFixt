@@ -6175,6 +6175,19 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_pain_debt.py`. The shapeshifter's trees reach every save; the hamlet's checkers only a hamlet not yet entered; the Pit3 relays only a Pit3 not yet entered.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| PD1 | Speech 95+, carrying neither relic, the shapeshifter in Montaillou | *"What are you?"* | `3 hungry` offers only *"You will not survive this battle, fiend."*; no *"I detect fear in your voice..."* |
+| PD2 | PD1 carrying the Amulet or the Ring | Same | The Speech reply is offered and leads to `2000 using speech` |
+| PD3 | Faust lured to the Daeva of Pain in Barcelona (`A Hell of An Offer` complete), no relic, a save from before Montaillou (`beforemontaillou`) | Fight the shapeshifter through its clones | When form 3 or 4 dies the clones stop, the bound true form comes up, and the Daeva of Pain arrives at the cave mouth (280,260), trades the three barbs and fights with you; the true form dies and stays dead |
+| PD4 | PD3, but the conversation is cancelled or the fight started without a reply | - | Note what happens: the checker is created only by a reply that starts the fight |
+| PD5 | A new game: break the crosses yourself, then reach the hamlet | Walk to where your spirit warns you something is ahead | The Daeva of Pain sits on the wall at (1377,1058) and talks (`1 the warning`), as DV9a |
+| PD6 | A new game on the Faust route | Same place | Nobody on the wall; the fight goes as PD3 |
+
 ## 0.99.53 - what it costs
 
 `tools/build_bernat_camp.py`. Bernat's tree reaches every save; Peire's position only an Abandoned Cave not yet entered.

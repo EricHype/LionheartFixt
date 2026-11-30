@@ -25674,12 +25674,30 @@ CLayerSaveData
 						Action=Array
 						{
 							Item Count=11
-							Action=CActivateAction
+							Action=CMultipleActionsAction
 							{
-								Target Name=Fixt Faust freed the Daeva of Pain
-								Play Activate Sound=0
-								Delay Between Activations=0
-								Warp Behavior=
+								Action=Array
+								{
+									Item Count=2
+									Action=CActivateAction
+									{
+										Target Name=Fixt Faust freed the Daeva of Pain
+										Play Activate Sound=0
+										Delay Between Activations=0
+										Warp Behavior=
+									}
+									Action=COtherMapAction
+									{
+										Action=CActivateAction
+										{
+											Target Name=Fixt Faust freed the Daeva of Pain
+											Play Activate Sound=0
+											Delay Between Activations=0
+											Warp Behavior=
+										}
+										Other Map Name=3 Montaillou/01 Hamlet Exterior
+									}
+								}
 							}
 							Action=CSetCurSequenceAction
 							{
@@ -26588,12 +26606,30 @@ CLayerSaveData
 								Action=Array
 								{
 									Item Count=3
-									Action=CActivateAction
+									Action=CMultipleActionsAction
 									{
-										Target Name=Fixt freed the Daeva of Pain alone
-										Play Activate Sound=0
-										Delay Between Activations=0
-										Warp Behavior=
+										Action=Array
+										{
+											Item Count=2
+											Action=CActivateAction
+											{
+												Target Name=Fixt freed the Daeva of Pain alone
+												Play Activate Sound=0
+												Delay Between Activations=0
+												Warp Behavior=
+											}
+											Action=COtherMapAction
+											{
+												Action=CActivateAction
+												{
+													Target Name=Fixt freed the Daeva of Pain alone
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Other Map Name=3 Montaillou/01 Hamlet Exterior
+											}
+										}
 									}
 									Action=CConditionalAction
 									{

@@ -1,0 +1,154 @@
+"""The Daeva of Pain's debt reaches Montaillou, and the shapeshifter stops seeing relics nobody carries. Reported on 0.99.53:
+"fighting the shapeshifter, it claims i have the relic that stops it from shifting - i do not. Second, the daeva of
+pain didn't show up to help me".
+
+**The debt never crossed the map.** 0.21's debt (docs/releases.md, "The Daeva of Pain collects on a debt the game already
+promised") records how he was freed on two checkers in `1 Barcelona/Inquisition Pit3`, and the hamlet's `Form Relay` and
+`Daeva Top scene relay` look for them by name in `3 Montaillou/01 Hamlet Exterior`, where they never existed. A name
+check sees only the current map, so neither route ever ran: the clone loop never broke, he never arrived, and he never
+sat on the wall. The user's save shows the Faust checker on in Pit3 and the loop running in the hamlet.
+
+- **The hamlet gets both checkers** (`Active=0`), and the two Pit3 relays switch them on there too, through
+  `COtherMapAction`. That serves a game that has not reached Pit3's freeing yet.
+- **A save already past it, on the Faust route.** `A Hell of An Offer` completes only in `Wielder released from cell`,
+  and only while the demon's offer stands, which is the lure; the teleport's later fail does not undo a completion (the
+  user's save: `Compleated`). So every shapeshifter reply that starts the fight (30 per tree) first creates the Faust
+  checker in the hamlet when that quest is complete and the checker is not there, with `CCreateCustomEntityAction`. The
+  fight's `Form Relay` then finds it. The crosses route has no such global record, so a save past Pit3 keeps the loop.
+
+**The relic that was not there** is vanilla's: `3 hungry`'s Speech 95 reply, *"The item I possess has revealed a weakness"*,
+tests for `Inventory Items/!None` twice, a placeholder that passes, and leads to *"Though you wield a relic of
+Zarathusthra"*. It now tests the Amulet and the Ring, as every other relic reply does.
+
+Trees reach every save; the hamlet's checkers only a hamlet not yet entered; the Pit3 relays only a Pit3 not yet
+entered. A rerun is a no-op.
+
+    python tools/build_pain_debt.py
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lhbuild
+from lhbuild import B, CR, multi
+from build_shrine_repairs import register
+
+TREES = ["Resources/Levels/3 Montaillou/Dialog/Shapeshifting Daeva.DialogTree",
+         "Resources/Levels/3 Montaillou/Dialog/Shapeshifting Daeva Trueform.DialogTree"]
+HAMLET = "Levels/3 Montaillou/01 Hamlet Exterior.zax"
+HAMLET_NAME = "3 Montaillou/01 Hamlet Exterior"
+PIT = "Levels/1 Barcelona/Inquisition Pit3.zax"
+FAUST = "Fixt Faust freed the Daeva of Pain"
+ALONE = "Fixt freed the Daeva of Pain alone"
+OFFER = "Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer"
+AMULET = "Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet"
+RING = "Inventory/Specific Item Cans/Misc Items/Ring of the Prophet"
+NONE = "Inventory Item To Check For=Inventory Items/!None" + CR
+TEMPLATE = "Fixt knows Nanghaithyas name"
+COMBAT = "Relay Name=First Form goes to combat" + CR
+
+
+def checker_block(z):
+    """The hamlet's own checker part, as `CEntityBase{...}` (no trailing CRLF)."""
+    m = re.search(r"Level Part=(CEntityBase\r\n\t*\{\r\n(?:\t*Object ID=[^\r]*\r\n)?\t*Name=" + re.escape(TEMPLATE) + r"\r\n)", z)
+    assert m, TEMPLATE
+    s = m.start(1)
+    return s, z[s:lhbuild.balanced(z, s)]
+
+
+def renamed(block, name, active):
+    b = block.replace("Name=" + TEMPLATE + CR, "Name=" + name + CR, 1)
+    assert re.search(r"\n\t*Active=0\r\n", b)
+    return re.sub(r"(\n\t*)Active=0\r\n", r"\g<1>Active=" + active + CR, b, count=1)
+
+
+def creates_faust(block):
+    entity = renamed(block, FAUST, "1")
+    entity = re.sub(r"\r\n\t+", CR, entity)
+    create = ("CCreateCustomEntityAction" + CR + "{" + CR + "New Location=Demon camera attractor" + CR + "Copy Height=0" + CR +
+              "Random Location Delta=0" + CR + "Warp Behavior=" + CR + "Entity=" + entity + CR + "}" + CR)
+    cond = B("CAndAction", [("Action", ("Array", [("Item Count", "2"),
+             ("Action", ("CIsQuestCompletedAction", [("Quest", OFFER)])),
+             ("Action", ("CNotAction", [("Action", ("CCheckExistenceAction", [("Name To Check For", FAUST),
+                                                                                ("Desired Minimum Count", "1")]))]))])),
+                           ("Early Exit", "0")])
+    return ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + create + "Else=" + CR +
+            "Return failure if the If failes=0" + CR + "}" + CR)
+
+
+def build_trees(block):
+    done = []
+    pre = creates_faust(block)
+    for rel in TREES:
+        t = lhbuild.read(rel)
+        if "Name To Check For=" + FAUST + CR in t:
+            continue
+        # the relic the reply speaks of
+        assert t.count(NONE) == 2, rel
+        t = t.replace(NONE, "Inventory Item To Check For=" + AMULET + CR, 1).replace(NONE, "Inventory Item To Check For=" + RING + CR, 1)
+        # every reply that starts the fight first records a lured Faust
+        out, pos, n = [], 0, 0
+        for m in re.finditer(r"Custom Action=", t):
+            v = m.end()
+            if v < pos:
+                continue
+            e = lhbuild.balanced(t, v)
+            val = t[v:e]
+            if COMBAT not in val + CR:
+                continue
+            out.append(t[pos:v])
+            out.append("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR +
+                       "Action=" + pre + "Action=" + val + CR + "}" + CR + "}")
+            pos = e
+            n += 1
+        out.append(t[pos:])
+        t = "".join(out)
+        assert n == 30, (rel, n)
+        assert t.count(CR) == t.count(chr(10)) and CR * 3 not in t
+        (lhbuild.FX / rel).write_bytes(t.encode("latin-1"))
+        done.append(rel)
+    return done
+
+
+def build_hamlet(z, s, block):
+    if re.search(r"\n\t*Name=" + re.escape(FAUST) + r"\r\n", z):
+        return []
+    e = s + len(block)
+    assert z[e:e + 2] == CR
+    indent = re.search(r"\n(\t*)Level Part=$", z[:s]).group(1)
+    add = "".join(CR + indent + "Level Part=" + renamed(block, name, "0") for name in (FAUST, ALONE))
+    z = z[:e] + add + z[e:]
+    lhbuild.write_map(HAMLET, z)
+    return [HAMLET]
+
+
+def build_pit():
+    z = lhbuild.read(PIT)
+    for name in (FAUST, ALONE):
+        pat = re.compile(r"(\n\t*Action=)(CActivateAction\r\n\t*\{\r\n\t*Target Name=" + re.escape(name) + r"\r\n)")
+        hits = list(pat.finditer(z))
+        assert len(hits) == 1, (name, len(hits))
+        v = hits[0].start(2)
+        e = lhbuild.balanced(z, v)
+        local = z[v:e]
+        there = B(*lhbuild.other_map(HAMLET_NAME, lhbuild.activate(name)))
+        z = z[:v] + "CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR + "Action=" + local + CR + \
+            "Action=" + there + "}" + CR + "}" + z[e:]
+    lhbuild.write_map(PIT, z)
+    return [PIT]
+
+
+def main():
+    z = lhbuild.read(HAMLET)
+    s, block = checker_block(z)
+    done = build_trees(block) + build_hamlet(z, s, block)
+    if "Other Map Name=" + HAMLET_NAME + CR not in lhbuild.read(PIT):
+        done += build_pit()
+    if done:
+        register(done)
+    print("pain debt:", done)
+
+
+if __name__ == "__main__":
+    main()
