@@ -6179,6 +6179,8 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 `tools/build_pain_debt.py`. The shapeshifter's trees reach every save; the hamlet's checkers only a hamlet not yet entered; the Pit3 relays only a Pit3 not yet entered.
 
+`tools/build_shapeshifter_farewell.py` (UD) is a hamlet map edit: only a hamlet not yet entered.
+
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | PD1 | Speech 95+, carrying neither relic, the shapeshifter in Montaillou | *"What are you?"* | `3 hungry` offers only *"You will not survive this battle, fiend."*; no *"I detect fear in your voice..."* |
@@ -6191,6 +6193,8 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | PD8 | PD7, then talk again or pick another fight reply | - | No second Daeva of Pain and no second barbs |
 | PD9 | Crosses broken yourself, or the demon killed, carrying a relic | Start the fight | No Daeva of Pain: the relic fight as vanilla |
 | PD10 | PD3 or PD7 | Watch the cave mouth (280,260) as he arrives | A summoning flash with its sound, and he appears in it a moment later, not out of nothing |
+| UD1 | A hamlet not yet entered (`beforemontaillou`) | Kill the shapeshifter's true form | It dies without a word: no *"...an excellent and unusual aperitif. Adieu."* (`tools/build_shapeshifter_farewell.py`) |
+| UD2 | Same, carrying a relic, Speech 110 | Talk it down to `2000 using speech 3`, *"we will wait another day"* | Then *"I would enjoy nothing more than staying to play with you longer... Adieu."* over it as it leaves |
 
 ## 0.99.53 - what it costs
 
