@@ -23,12 +23,13 @@ For a caster holding the title:
     `Summoned Undead` and renames it `Undead Energy target`. So each kind can be counted (`CIsAliveAction`), and a new
     raise never touches the standing ones. Mana still caps it: every summon drains 3 every 2 s and is released when the
     caster runs dry, as in vanilla.
-  * **A 30 s cooldown, per cast.** The cast's own 180 s lock is released 30 s after each raise (a `CDelayAction` before
+  * **A 15 s cooldown, per cast.** The cast's own 180 s lock is released 15 s after each raise (a `CDelayAction` before
     the timer reset vanilla's summons already use), not when the summon is gone. Vanilla frees every summoning spell
     when its summon dies, is released or turns hostile; the necromancer's copies still free the other three but not
-    Raise Undead, so a loss does not skip the wait. The "already standing" cast takes the same 30 s, so mashing the key
+    Raise Undead, so a loss does not skip the wait. The "already standing" cast takes the same 15 s, so mashing the key
     cannot waste mana over and over. Asked: "Why shouldn't we keep a longer recast charge?" A full army of three takes
-    about a minute; a fallen skeleton is a real loss mid-fight. A map change inside the 30 s may drop the delayed
+    about half a minute; a fallen skeleton is a real loss mid-fight. Halved from 30 s on 2026-11-29: "the spell cast
+    delay on undead summoning is too long to summon a second or third creature". A map change inside the wait may drop the delayed
     release, and then the lock simply runs its 180 s.
   * **Undead Energy** buffs `Undead Energy target`; it gains the same check and buff for each of the three names, so it
     still reaches a necromancer's dead.
@@ -56,7 +57,7 @@ ENERGY = "Resources/Skills/Magic Tribal/Defensive/Undead Energy.Skill"
 RAISE = "Skills/Magic Tribal/Offensive/Raise Undead"
 PERK = "Perks/!Event Title Perks/Necromancer"
 BONUS = 49  # the spell's own differential under Summoning
-COOLDOWN = 30  # seconds between a necromancer's raises: a full army of three in about a minute, a loss felt
+COOLDOWN = 15  # seconds between a necromancer's raises: a full army of three in about half a minute, a loss felt
 KINDS = [("Raised Reaver", 100), ("Raised Skeleton", 50), ("Raised Zombie", 0)]  # strongest first
 SHARED, VANILLA_FINAL = "Summoned Undead", "Undead Energy target"
 FULL = "Your dead already stand with you."

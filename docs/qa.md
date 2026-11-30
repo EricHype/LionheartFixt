@@ -6188,6 +6188,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | BC5 | Bernat's greeting, thanks and road line | Read them | No `<...>` stage directions; the thanks no longer offers stock at cost; the road still pays 400 gold, the Tome and 600 XP, the only XP in the camp |
 | BC6 | Guilhem | Click him | *"Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on."* |
 | OT1 | Kill ogres until one drops an Ogre Tusk (1 in 3, `tools/build_ogre_tusk_ground.py`) | Look at it on the ground, then pick it up | A small ivory tusk with a dark root, not brown fur; the talisman's own ground model is unchanged. Tusks dropped before the install keep the troll hide |
+| NC1 | The Necromancer title, Summoning 80 | Raise, then cast again as soon as the button lights | The second raise is possible **15 s** after the first, not 30 (`tools/build_necromancer_dead.py`, `COOLDOWN`); ND2-ND6 now read 15 s |
 
 ## 0.99.52 - what holds
 
@@ -6294,11 +6295,11 @@ Found by the Gate 2 audit (`docs/qa-gate2-save-audit.md`) and the guards' XP que
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | ND1 | `QuickSave` (Summoning 80, the Necromancer title), any fight | Cast Raise Undead | A **Greater Skeleton** rises, not a zombie |
-| ND2 | Same, the skeleton standing | Try to cast again at once, then after 30 s | Greyed out at first; after **30 s** it casts and a **Zombie** rises beside the skeleton. Both fight for you |
-| ND3 | Same, both standing, 30 s after the last raise | Cast again | *"Your dead already stand with you."*, nothing rises, and the spell is locked for another 30 s |
-| ND4 | Same | Let the skeleton die within 30 s of a raise, then cast | Still locked until 30 s after that raise (a death does not skip the wait); then a skeleton again, not a second zombie |
+| ND2 | Same, the skeleton standing | Try to cast again at once, then after 15 s | Greyed out at first; after **15 s** it casts and a **Zombie** rises beside the skeleton. Both fight for you |
+| ND3 | Same, both standing, 15 s after the last raise | Cast again | *"Your dead already stand with you."*, nothing rises, and the spell is locked for another 15 s |
+| ND4 | Same | Let the skeleton die within 15 s of a raise, then cast | Still locked until 15 s after that raise (a death does not skip the wait); then a skeleton again, not a second zombie |
 | ND5 | Same, both standing | Watch mana | It drains twice as fast as with one; when it runs out, they are released |
-| ND6 | Summoning 100 or more | Cast three times, 30 s apart | A Soul Reaver, then a skeleton, then a zombie |
+| ND6 | Summoning 100 or more | Cast three times, 15 s apart | A Soul Reaver, then a skeleton, then a zombie |
 | ND7 | Two or three raised, with Fang and Fernand | Walk across a map edge, fight, order the party | Everyone follows and fights; note anything odd about several summons at once |
 | ND8 | Cast Undead Energy with your dead standing | - | Each of them takes the buff |
 | ND9 | Mountain Pass, a Rock Titan pack | Raise the skeleton and fight | The skeleton lands hits on a titan, some of the time |
