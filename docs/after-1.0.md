@@ -366,3 +366,44 @@ state, and one already entered keeps the timed generators.
 
 QA when built: clear each node's three waves on a fresh map at low and at high mojo, and confirm every spawn stays until
 killed, the corpses still clear, and the Lake still advances Cedric's quest.
+
+## Healing potions a script can ask for
+
+From building Bernat's camp on 0.99.52: *"i wish we could give him only a healing potion"*, then *"can we change how
+potions work after 1.0 to make this easier?"*
+
+**Why it cannot be done today** (Ghidra, 2026-11-29). `CActionRemoveInventoryItem` runs `0x00493ed0`, which asks
+`0x0042a7c0` for the item. That walks the inventory array from the start and returns the **first** entry whose field `+0x78`
+(the saved `Origonal Item`) equals the requested resource. Every potion in the game is the base `Inventory Items/Potion`
+plus an addition (`Healing`, `Secret Reveal` = Master Thievery, ...), so its `Origonal Item` is `Potion`, and the
+addition is never compared. The removal takes one from the oldest potion stack, whatever it is: the user's Bernat errand
+took a Potion of Master Thievery (ID 4249, the oldest stack). Counting by repeated checks (Quinn's stingers) counts potions
+of any kind. No script action reorders an inventory, and nothing reads an addition, so a loop cannot find a healing one either.
+
+**What does work is a named item.** A Fixt item with its own `.InventoryItem` file has its own `Origonal Item`, so a check
+finds exactly it. Fernand's Draught (`Potion Fernand Healing`) is the precedent: Potion Luck's envelope with the Extra
+Healing addition's drink behaviour copied verbatim.
+
+### The change
+
+1. **One item per healing tier.** Healing, Extra, Great, Superior, Supreme and Mass Healing each become an
+   `.InventoryItem` built the Fernand's Draught way: the base potion, the tier's drink behaviour, its icon, value and
+   description. A reply then asks for "a healing potion" with a `COr` of the six checks, and removes the first tier found.
+2. **The generators hand them out.** `Specific Item Cans/Misc Items/Healing Potion.can` and its siblings, `All Potions`,
+   `Potion selection MAGIC`, and every merchant stock and loot table that emits base `Potion` plus a healing addition,
+   give the named item instead. Sweep every `Inventory Additions/Miscellaneous/Potions/*Healing*` reference, not only the
+   six cans.
+3. **The checks that would break.** About 30 vanilla sites check or remove the base `Potion` (the Magic Machine's "any
+   potion will do", Quinn's reserve, `Player has a potion of healing.can`, Bernat). A named healing potion no longer
+   matches the base, so each must accept the six named tiers too, or a player carrying only healing potions fails them.
+
+### Costs
+
+- **Old potions stay generic.** Potions already in a save keep the base-plus-addition form, and a new Healing potion does
+  not stack with an old one: the player sees two stacks of the same name. Harmless, but visible.
+- **Broad.** Every potion source and every potion check changes; run the full potion-source sweep and play the shops,
+  loot and the 30 checks before shipping.
+- **Order still applies.** A healing check still takes the oldest healing stack, so a player loses a Healing potion, never
+  Master Thievery, but not necessarily the cheapest one.
+
+Then Bernat's errand, and any later healing ask, can name the right bottle.

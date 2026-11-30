@@ -81,6 +81,15 @@ case. The deactivation is permanent in vanilla too: nothing ever re-activates `d
 any of its **653** uses across vanilla's `.can`, `.zax` and `.dialogtree` files; N checks AND'd with N removes really does require N, confirmed in play with
 Quinn's wasp stingers.
 
+**A removal takes the first matching stack, and a potion is only `Potion`.** `CActionRemoveInventoryItem` runs
+`0x00493ed0`, which asks `0x0042a7c0` for the item: a walk of the inventory array from the start, returning the first
+entry whose `+0x78` (the saved `Origonal Item`) equals the requested resource. Every potion is base `Inventory
+Items/Potion` plus an addition, and the addition is never compared, so asking for a potion takes one from the oldest
+potion stack, whatever it holds: Bernat's errand took a Potion of Master Thievery (0.99.52, from play). Counting by
+repetition counts potions of every kind, nothing reorders an inventory, and no loop can find a healing one. Only an item
+with its own `.InventoryItem` file (Fernand's Draught) can be asked for exactly. The fix after 1.0 is in
+`docs/after-1.0.md`, "Healing potions a script can ask for".
+
 ---
 
 ### Relays cross maps, but only deliberately

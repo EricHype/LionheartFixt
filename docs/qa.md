@@ -5999,8 +5999,8 @@ character who has never entered Scar Ravine, the Port District, the Troll Pit or
 | RN17 | Fresh ogre maps, kill Aka Manah | Walk back out through the Cave, the Sprawl and the Pass | Every ogre stands down, once, with *"<The ogre stops mid-swing...>"*; rock titans and wolves still attack; ogres spawning near you afterwards are passive |
 | RN18 | RN17 by the Speech route instead (`160 tricked aka manah`) | - | The same stand-down; the XP and Alamut hook as before |
 | RN19 | Fresh Pass, walk the road south to north | - | The dead ground, the titans' quarry and the cairn, once each; after the charm breaks the cairn reads its quiet version |
-| RN20 | Fresh Abandoned Cave, walk west to the camp | Talk to Bernat | *"Hold -- hold! Guilhem, down."*; who/news/shop all answer; Guilhem and Peire have their own barks; no wolves spawn on top of the camp; a second visit opens `3 return dialogue` |
-| RN21 | RN20 carrying a healing potion | *"Your man by the fire is hurt..."* | The potion is taken, Peire's bark changes to *"The arm holds. My thanks."*, XP once; the reply gone afterwards |
+| RN20 | Fresh Abandoned Cave, walk west to the camp | Talk to Bernat | *"Hold! Hold, Guilhem, it is on two legs."* (0.99.53); who/news/shop all answer; Guilhem and Peire have their own barks; no wolves spawn on top of the camp; a second visit opens `3 return dialogue` |
+| RN21 | RN20 carrying a potion | *"Your man is hurt. He can have one of my potions."* | Rewritten 0.99.53, see BC2: one potion is taken, Peire's bark changes to *"The arm holds. My thanks."*, no XP; the reply gone afterwards |
 | RN22 | RN20 before beating Aka Manah | - | The "road south is open" reply is absent |
 | RN23 | RN20 after the charm breaks | *"The road south is open."* | 400 gold, the Tome of Geomancy, 600 XP; Bernat, Guilhem and Peire and the camp props are gone; the cold-camp hover plays where they were |
 | RN24 | Fresh Abandoned Cave, the camp | Walk to the bodies north-west of the fire; ask Bernat *"There are bodies in here."* | The hover once; his answer on every greeting; the fire is lit and his opening line matches it |
@@ -6174,6 +6174,19 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH57 | Finish the game, HH51's, then an outsider who never reached him | - | `donated`, then `broken` |
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
+
+## unreleased
+
+`tools/build_bernat_camp.py`. Bernat's tree reaches every save; Peire's position only an Abandoned Cave not yet entered.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| BC1 | Fresh Abandoned Cave, the camp | Look at Peire, then talk to him | He stands clear of the stalagmites, north of the fire (2175,605), and can be clicked; *"Wolf. Second week. The arm is no use to me like this."* |
+| BC2 | Bernat, carrying a Healing potion and an older non-healing potion | *"Your man is hurt. He can have one of my potions."* | The OLDEST potion stack loses one (by design: the engine takes the first potion, docs/after-1.0.md); `30`: *"...That was decent of you, messire..."*; no XP; all three heal replies gone after |
+| BC3 | Bernat, Divine skill 50+, no potions | *"Let me see the arm. I can mend it."* | A healing effect on Peire; `30`; no item taken, no XP; at Divine 49 the reply is absent |
+| BC4 | Bernat, carrying a potion | *"I have a potion. It will cost you two hundred gold."* | One potion taken, +200 gold, karma -50; `31`: *"Two hundred. For one flask..."*; 31's replies work as 30's; Peire healed |
+| BC5 | Bernat's greeting, thanks and road line | Read them | No `<...>` stage directions; the thanks no longer offers stock at cost; the road still pays 400 gold, the Tome and 600 XP, the only XP in the camp |
+| BC6 | Guilhem | Click him | *"Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on."* |
 
 ## 0.99.52 - what holds
 

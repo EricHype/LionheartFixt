@@ -6,7 +6,7 @@ Should Have Voiceovers=0
 Default Canceled Node Action=
 ------------------------------------------------------------
 Node ID=1 conversation start
-Text=Hold -- hold! Guilhem, down. <A man in a good coat, gone at the elbows, behind two swords and a fire built small to last.> You are the first thing to come up that tunnel on two legs in six weeks. Bernat Sicre, of Toulouse. Cloth.
+Text=Hold! Hold, Guilhem, it is on two legs. You are the first thing up that tunnel in six weeks that was not a wolf. Bernat Sicre, of Toulouse. Cloth.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -55,13 +55,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -74,14 +74,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -152,13 +277,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -171,14 +296,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -249,13 +499,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -268,14 +518,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -346,13 +721,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -365,14 +740,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -443,13 +943,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -462,14 +962,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -540,13 +1165,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -559,14 +1184,139 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
-{
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
-}
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -598,7 +1348,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=30 peire
-Text=<He takes it without a word and goes to the fire.> ...His name is Peire. He took a wolf on his arm the second week and it has not closed since. That was decently done, and I have not got much in me to be decent about lately. Take something off my stock at what it cost me; I will still be ahead of where I was this morning.
+Text=...His name is Peire. A wolf had his arm the second week, and it has been no use to him since. That was decent of you, messire. We have had little cause to hope these last weeks.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -647,13 +1397,13 @@ Desired Minimum Count=1
 }
 }
 }
-Reply Text=Your man by the fire is hurt. I have a draught that will help him.
+Reply Text=Your man is hurt. He can have one of my potions.
 Go to node ID=30 peire
 Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=3
+Item Count=2
 Action=CActionRemoveInventoryItem
 {
 Who to remove from=$instigator
@@ -666,14 +1416,361 @@ Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
 }
-Action=CGiveExperiencePointsToAllPlayersAction
+}
+}
+Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
 {
-Get XP Frome=Bernat gets out XP
-Experience Points To Add=1
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
+
+Requirement=!None
+Custom Requirement=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=ogre charm broken
+Desired Minimum Count=1
+}
+}
+Reply Text=The road south is open. Whatever was fighting over it has stopped.
+Go to node ID=40 the road
+Icon=Quest Icon
+
+Requirement=!None
+Reply Text=Keep your watch, then.
+Go to node ID=
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=31 Fixt peire sold
+Text=Two hundred. For one flask, from a stranger who walked in out of the dark. ...Here. Give it to him, and do not ask me to call it decent.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Who are you?
+Go to node ID=10 who
+
+Requirement=!None
+Reply Text=What is the news out of Montaillou?
+Go to node ID=20 news
+
+Requirement=!None
+Reply Text=There are bodies in here.
+Go to node ID=23 the bodies
+
+Requirement=!None
+Reply Text=Show me what you are carrying.
+Go to node ID=
+Custom Action=CDisplayMerchantWindowAction
+{
+Merchant=Inventory for Bernat
+After Closed Action=
+}
+Icon=Barter Skill Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Your man is hurt. He can have one of my potions.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
 }
 }
 }
 Icon=Quest Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Divine
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Let me see the arm. I can mend it.
+Go to node ID=30 peire
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CSpawnEffectAction
+{
+Explosion Model=Spell Effects/Hits and Effects/Heal/Heal
+Location Entity=Peire
+Make effect a child of the location entity=1
+X Offset=0
+Y Offset=0
+Height Offset=0
+Play Default Sound=1
+Action to execute After Effect=
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory Items/Potion
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=peire has been treated
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I have a potion. It will cost you two hundred gold.
+Go to node ID=31 Fixt peire sold
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CActionRemoveInventoryItem
+{
+Who to remove from=$instigator
+Inventory Item To remove=Inventory Items/Potion
+}
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=200
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=peire has been treated
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Barter Skill Icon
 
 Requirement=!None
 Custom Requirement=CActionExpression
@@ -695,7 +1792,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=40 the road
-Text=Open. <He stands, and looks at you, and does not sit down again.> Guilhem! The road is open! ...I will not ask how you know. I have six weeks of paying two men and nothing to show any shepherd in the spring, and I am going before it shuts again. Here -- gold, and a book I took in trade in Foix that I cannot read and you will not sell for less than it is worth. Go carefully up there. I am going carefully down.
+Text=Open? Guilhem! The road is open! ...I will not ask how you know. Six weeks paying two men and nothing to show the shepherds in the spring, and I am going before it shuts again. Here: gold, and a book I took in trade at Foix. I cannot read it, and you should not sell it for less than it is worth. Go carefully up there. I am going carefully down.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -743,15 +1840,15 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=50 guilhem
-Text=Six weeks of wolves and one of you. Talk to him, not to me -- I am watching the tunnel.
+Text=Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on.
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=51 peire
-Text=<The second sword sits by the fire with his arm bound in a strip of good cloth. It has been bound a while.>
+Text=Wolf. Second week. The arm is no use to me like this.
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=52 peire healed
-Text=<He has the colour back in his face, and his sword is across his knees instead of on the ground.> The arm holds. My thanks.
+Text=The arm holds. My thanks.
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=60 camp cold
