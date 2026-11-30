@@ -6187,6 +6187,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | BC4 | Bernat, carrying a potion | *"I have a potion. It will cost you two hundred gold."* | One potion taken, +200 gold, karma -50; `31`: *"Two hundred. For one flask..."*; 31's replies work as 30's; Peire healed |
 | BC5 | Bernat's greeting, thanks and road line | Read them | No `<...>` stage directions; the thanks no longer offers stock at cost; the road still pays 400 gold, the Tome and 600 XP, the only XP in the camp |
 | BC6 | Guilhem | Click him | *"Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on."* |
+| OT1 | Kill ogres until one drops an Ogre Tusk (1 in 3, `tools/build_ogre_tusk_ground.py`) | Look at it on the ground, then pick it up | A small ivory tusk with a dark root, not brown fur; the talisman's own ground model is unchanged. Tusks dropped before the install keep the troll hide |
 
 ## 0.99.52 - what holds
 
