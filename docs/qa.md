@@ -6187,6 +6187,9 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | PD4 | PD3, but the conversation is cancelled or the fight started without a reply | - | Note what happens: the checker is created only by a reply that starts the fight |
 | PD5 | A new game: break the crosses yourself, then reach the hamlet | Walk to where your spirit warns you something is ahead | The Daeva of Pain sits on the wall at (1377,1058) and talks (`1 the warning`), as DV9a |
 | PD6 | A new game on the Faust route | Same place | Nobody on the wall; the fight goes as PD3 |
+| PD7 | Faust route, carrying the Amulet (or the Ring), `beforemontaillou` | Walk into the hamlet's north-west corner and start the fight from any reply | The relic scene, then the Daeva of Pain arrives at the cave mouth, the three barbs play on him and the true form, and he fights with you; the true form dies and stays dead |
+| PD8 | PD7, then talk again or pick another fight reply | - | No second Daeva of Pain and no second barbs |
+| PD9 | Crosses broken yourself, or the demon killed, carrying a relic | Start the fight | No Daeva of Pain: the relic fight as vanilla |
 
 ## 0.99.53 - what it costs
 

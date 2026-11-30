@@ -33,6 +33,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -94,6 +99,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -163,6 +242,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -224,6 +308,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -310,6 +468,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -371,6 +534,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -440,6 +677,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -501,6 +743,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -605,6 +921,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -666,6 +987,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -735,6 +1130,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -796,6 +1196,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -870,6 +1344,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -931,6 +1410,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1031,6 +1584,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1092,6 +1650,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1179,6 +1811,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1240,6 +1877,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1319,6 +2030,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1380,6 +2096,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1459,6 +2249,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1520,6 +2315,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1594,6 +2463,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1655,6 +2529,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1733,6 +2681,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1794,6 +2747,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1863,6 +2890,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -1924,6 +2956,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -1998,6 +3104,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2059,6 +3170,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2138,6 +3323,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2199,6 +3389,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2309,6 +3573,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2370,6 +3639,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2439,6 +3782,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2500,6 +3848,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2595,6 +4017,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2656,6 +4083,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2725,6 +4226,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2786,6 +4292,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2868,6 +4448,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -2929,6 +4514,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -2998,6 +4657,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3059,6 +4723,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3154,6 +4892,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3215,6 +4958,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3284,6 +5101,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3345,6 +5167,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3419,6 +5315,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3480,6 +5381,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3554,6 +5529,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3615,6 +5595,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3715,6 +5769,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3776,6 +5835,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3845,6 +5978,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -3906,6 +6044,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -3985,6 +6197,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4046,6 +6263,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {
@@ -4115,6 +6406,11 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CIfAction
 {
 If=CAndAction
@@ -4176,6 +6472,80 @@ Cur Sequence=Idle
 }
 Else=
 Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CAndAction
+{
+Action=Array
+{
+Item Count=2
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Amulet of the Prophet
+}
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$Instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Misc Items/Ring of the Prophet
+}
+}
+Early Exit=0
+}
+Action=COrAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/A Hell of An Offer
+}
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Faust freed the Daeva of Pain
+Desired Minimum Count=1
+}
+}
+Early Exit=0
+}
+}
+Early Exit=0
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Daeva of Pain arrives
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Pain and Nanghaithya trade barbs
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+}
 }
 Action=CIfAction
 {

@@ -15,6 +15,9 @@ sat on the wall. The user's save shows the Faust checker on in Pit3 and the loop
   user's save: `Compleated`). So every shapeshifter reply that starts the fight (30 per tree) first creates the Faust
   checker in the hamlet when that quest is complete and the checker is not there, with `CCreateCustomEntityAction`. The
   fight's `Form Relay` then finds it. The crosses route has no such global record, so a save past Pit3 keeps the loop.
+- **With a relic too.** Played on the fix: the user carried the Amulet (filed under Quest Items), so the Prophet Polygon
+  ran the relic fight, which has no loop and never calls the debt in. "Build option 2": on the Faust route, a fight
+  started while carrying a relic brings him in as it starts, by the same generator and barbs.
 
 **The relic that was not there** is vanilla's: `3 hungry`'s Speech 95 reply, *"The item I possess has revealed a weakness"*,
 tests for `Inventory Items/!None` twice, a placeholder that passes, and leads to *"Though you wield a relic of
@@ -73,8 +76,31 @@ def creates_faust(block):
              ("Action", ("CNotAction", [("Action", ("CCheckExistenceAction", [("Name To Check For", FAUST),
                                                                                 ("Desired Minimum Count", "1")]))]))])),
                            ("Early Exit", "0")])
-    return ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + create + "Else=" + CR +
-            "Return failure if the If failes=0" + CR + "}" + CR)
+    record = ("CIfAction" + CR + "{" + CR + "If=" + cond + "Then=" + create + "Else=" + CR +
+              "Return failure if the If failes=0" + CR + "}" + CR)
+    return ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=2" + CR +
+            "Action=" + record + "Action=" + B(*arrives()) + "}" + CR + "}" + CR)
+
+
+def has(item):
+    return ("CActionCheckForInventoryItem", [("Who to give check", "$Instigator"), ("Inventory Item To Check For", item)])
+
+
+def arrives():
+    """With a relic there is no loop to break and `Form Relay` never calls the debt in, so a lured Faust's ally came only
+    to a relic-less player. He promised the debt either way: on the relic route he arrives as the fight starts, by the
+    same generator and the same barbs. The generator and the barbs are each one-shot, so a second reply does nothing."""
+    owed = ("COrAction", [("Action", ("Array", [("Item Count", "2"), ("Action", ("CIsQuestCompletedAction", [("Quest", OFFER)])),
+                                                ("Action", ("CCheckExistenceAction", [("Name To Check For", FAUST),
+                                                                                      ("Desired Minimum Count", "1")]))])),
+                          ("Early Exit", "0")])
+    relic = ("COrAction", [("Action", ("Array", [("Item Count", "2"), ("Action", has(AMULET)), ("Action", has(RING))])),
+                           ("Early Exit", "0")])
+    cond = ("CAndAction", [("Action", ("Array", [("Item Count", "2"), ("Action", relic), ("Action", owed)])), ("Early Exit", "0")])
+    go = multi([lhbuild.activate("Fixt Daeva of Pain arrives"),
+                ("CDelayAction", [("Next Action", lhbuild.relay("Fixt Pain and Nanghaithya trade barbs")), ("Delay", "0.5"),
+                                  ("Plus or Minus", "0"), ("Forget Trigger", "0")])])
+    return ("CIfAction", [("If", cond), ("Then", go), ("Else", ""), ("Return failure if the If failes", "0")])
 
 
 def build_trees(block):
