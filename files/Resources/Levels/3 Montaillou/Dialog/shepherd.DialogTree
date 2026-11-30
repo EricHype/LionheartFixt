@@ -135,7 +135,29 @@ Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=2
+Item Count=3
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-50
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 Action=CGiveMoneyToAllPlayersAction
 {
 Value to give=1
@@ -310,6 +332,28 @@ Canned Expression=Dialog/Requirements/Attributes/PE 7+
 }
 Reply Text=You look at the church door every time you say the Bishop's name.
 Go to node ID=131 careful
+Custom Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Maury Confided
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Maury Confided
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 Icon=Attribute Icon
 
 Requirement=!None
@@ -523,6 +567,28 @@ Action work in progress=(Inquisitor small faction Bonus, once only)
 Requirement=!None
 Reply Text=Sounds like a wise doctrine.
 Go to node ID=250 Maury Confides
+Custom Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Maury Confided
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Maury Confided
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
 
 Requirement=!None
 Reply Text=I have other questions about the town.

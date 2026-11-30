@@ -1,0 +1,62 @@
+CDialogTree
+{
+Name=Henri
+Portrait=!None
+Should Have Voiceovers=1
+Default Canceled Node Action=
+------------------------------------------------------------
+Node ID=1 Conversation Start
+Text=M'aider! Help me! They're going to kill my father!
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=What's going on?
+Go to node ID=20 Father attacked
+
+Requirement=!None
+Reply Text=I don't have time for this. Goodbye.
+Go to node ID=10 Goodbye
+Action work in progress=(Karma Faction penalty for Templar)
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=1 Return
+Text=Merci! Merci, my father would be dead if not for you!
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=10 Goodbye
+Text=No, monsieur! Please save him!
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=20 Father attacked
+Text=The monsters! They're hurting my father! Please save him!
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Where is he? I'll help him.
+Go to node ID=30 Help Father
+Action work in progress=(Karma Faction bonus for Templar)
+
+Requirement=!None
+Reply Text=I don't have time for this. Goodbye.
+Go to node ID=10 Goodbye
+Action work in progress=(Karma Faction penalty for Templar)
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=30 Help Father
+Text=Merci! He is across the bridge - and so are the monsters! Please save him!
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=40 Ahhh!
+Text=Ahhh!
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=100 dad dead
+Text=
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=2 Fixt father taken
+Text=They took my father to the church. He only ever talked about sheep.
+Should Have Voiceover=0
+}

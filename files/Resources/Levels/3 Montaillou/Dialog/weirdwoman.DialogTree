@@ -355,12 +355,28 @@ Return failure if the If failes=0
 }
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
 {
 Action=CCheckExistenceAction
 {
 Name To Check For=have access to weird woman store
 Desired Minimum Count=1
+}
 }
 }
 Reply Text=I would like to see what magic you have.
@@ -502,6 +518,18 @@ Return failure if the If failes=0
 }
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
 Reply Text=I would like to see what magic you have.
 Go to node ID=
 Action work in progress=(Only available if the player has not helped the Inquisition, open magic vendor screen)
@@ -1370,6 +1398,18 @@ Text=The crypt is haunted by unnatural shells which should not walk this plane. 
 Should Have Voiceover=1
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
 Reply Text=I will accept your help. I would like to see what magic you have for sale.
 Go to node ID=
 Action work in progress=(Only available if the player has not helped the Inquisition, open magic vendor screen)
@@ -1519,6 +1559,111 @@ Go to node ID=300 confront the weird woman 4
 Icon=Speach Skill Icon
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Reply Text=Your flock thinks you a saint. I wonder what they would think of Druj.
+Go to node ID=300 Fixt druj blackmailed
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=5
+Action=CGenerateInventoryItemAction
+{
+Number of items to generate=1
+Level of item to generate=CUseCannedExpressionExpression
+{
+Canned Expression=Common Objects and Scripts/Generate Magic Item Level Cans/Shopkeeper Generation 1 to Mojo
+}
+Location=$Instigator
+Location Offset=0,0
+Generate Within Radius=32.5
+Aspect Ratio=0.712766
+Item List=CInventoryItemGeneratorMixedList
+{
+Items=Array
+{
+Array Count=1
+Array Item=CInventoryItemGeneratorMixedListItem
+{
+Weighting=1
+Item=CInventoryItemGeneratorCannedList
+{
+Canned Item List=Inventory/Creating Random Magic Items/All Miscellaneous Items
+}
+}
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-75
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Druj Blackmailed
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateAction
+{
+Target Name=witch hates you
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CDeactivateAction
+{
+Target Name=have access to weird woman store
+}
+}
+}
+
+Requirement=!None
 Reply Text=What is a perfecti?
 Go to node ID=300 perfecti
 
@@ -1618,6 +1763,18 @@ Text=You have helped me to find a courage I lacked. It might be possible now for
 Should Have Voiceover=1
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
 Reply Text=Over your long life, you must have accumulated many enchanted items. Perhaps you could sell me something useful?
 Go to node ID=
 Action work in progress=(Only available if the player has not helped the Inquisition, open magic vendor screen)
@@ -2001,12 +2158,28 @@ Return failure if the If failes=0
 }
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
 {
 Action=CCheckExistenceAction
 {
 Name To Check For=have access to weird woman store
 Desired Minimum Count=1
+}
 }
 }
 Reply Text=I would like to see what magic you have.
@@ -2440,6 +2613,18 @@ Text=Whether you be Inquisitor friend or bothersome fiend, I will not tolerate y
 Should Have Voiceover=1
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
 Reply Text=I apologize for my previous remarks, words spoken that I would take back if I could.
 Go to node ID=100 apology accepted
 Custom Action=CMultipleActionsAction
@@ -2544,12 +2729,28 @@ Reply Text=I have spoken to the seer. I seek information about your 'opposite tw
 Go to node ID=305 twin
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
 {
 Action=CCheckExistenceAction
 {
 Name To Check For=have access to weird woman store
 Desired Minimum Count=1
+}
 }
 }
 Reply Text=I would like to see what magic you have.
@@ -2753,7 +2954,22 @@ Reply Text=I have spoken to the seer. I seek information about your 'opposite tw
 Go to node ID=305 twin
 
 Requirement=Inquisitor NOT
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
 {
 Action=CAndAction
 {
@@ -2778,6 +2994,7 @@ Character to get attributes from=$Instigator
 }
 }
 Early Exit=0
+}
 }
 }
 Reply Text=Bodies all around you I see. Good to know you can defend yourself. Speaking of that, could I see what magic you have that would assist me in defending the city?
@@ -2806,7 +3023,22 @@ After Closed Action=
 }
 
 Requirement=Inquisitor NOT
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
 {
 Action=CAndAction
 {
@@ -2831,6 +3063,7 @@ Character to get attributes from=$Instigator
 }
 }
 Early Exit=0
+}
 }
 }
 Reply Text=Bodies all around you I see. Good to know your Heathen Magic can be used for something valuable. Let's put these differences of opinion behind us. I know you have magic for sale...I would like to see your wares to save this fare city from destruction.
@@ -2859,6 +3092,18 @@ After Closed Action=
 }
 
 Requirement=!None
+Custom Requirement=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Druj Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
 Reply Text=I would like to see what you have for sale.
 Go to node ID=
 Custom Action=CDisplayMerchantWindowAction
@@ -2957,4 +3202,8 @@ Warp Behavior=
 }
 }
 Is Default Reply=1
+------------------------------------------------------------
+Node ID=300 Fixt druj blackmailed
+Text=They would think what you told them, and you would tell it well. Very well. Take it, and do not come back to my fire.
+Should Have Voiceover=0
 }

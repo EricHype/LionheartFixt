@@ -6179,6 +6179,8 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 `tools/build_bernat_camp.py`. Bernat's tree reaches every save; Peire's position only an Abandoned Cave not yet entered.
 
+`tools/build_montaillou_karma.py` (MY) is dialogue only, so every save; Maury must confide after install.
+
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | BC1 | Fresh Abandoned Cave, the camp | Look at Peire, then talk to him | He stands clear of the stalagmites, north of the fire (2175,605), and can be clicked; *"Wolf. Second week. The arm is no use to me like this."* |
@@ -6193,6 +6195,18 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | FO2 | FO1 | Force attack an ogre | He fights back; other ogres stay calm; on leaving and re-entering the map he is calm and talks again |
 | FO3 | FO1, kill an ogre | - | XP as before; the Ogre Tusk still drops 1 in 3 |
 | FO4 | FO1, an ogre spawning after the charm is broken (Sprawl or Cave generators) | Click it | Talks, as FO1 |
+| MY1 | Save Maury from the Vodyanoi, check karma on the character sheet | *"What little coin you have..."*, then *"Just give me the gold and spare me the sob story."* | +1 gold, karma -50, his hostile greeting after (`tools/build_montaillou_karma.py`) |
+| MY2 | Fournier's witch task taken, the hut found | Report the witch, check karma before and after | Karma -50 and the quest completes with its XP; no reply can charge it a second time |
+| MY3 | Fournier's mayor task taken, the mayor heard | Report the mayor | Karma -50 once, quest and XP as before; taking the task alone costs nothing |
+| MY4 | Not having heard Maury confide | Fournier's audience | No reply naming the shepherd |
+| MY5 | Maury, *"Sounds like a wise doctrine."* (or, PE 7+, *"You look at the church door..."*), then Fournier | *"The shepherd, Pierre Maury..."* | `41 Fixt maury`; 250 XP, karma -100; the reply is gone afterwards on every hub (Inquisitor, Templar, tainted and plain openings) |
+| MY6 | MY5, walk out to the hamlet | Look for Maury, click his son Henri | Maury is gone; Henri says *"They took my father to the church. He only ever talked about sheep."* as a balloon, every click |
+| MY7 | Never name Maury | Talk to Maury and Henri after Fournier | Unchanged: Maury's hub, Henri's *"Merci! Merci..."* |
+| MY8 | The mayor's Beatrice story to `90 Task 6`, check gold and karma | *"Keep your magic. Pay me, or the Bishop hears this story before supper."* | `91 Fixt blackmail`, +300 gold, karma -75, then `100 Task 7` and the quest starts; the reply never appears again |
+| MY9 | MY8, then free Beatrice | Report to the mayor | His reward and shop as usual |
+| MY10 | Nostradamus has named Na Roqua as Druj, confront her to `300 confront the weird woman 3` | *"Your flock thinks you a saint..."* | `300 Fixt druj blackmailed`; one miscellaneous magic item at your feet, karma -75; on return the hostile greeting, with no apology reply and no shop |
+| MY11 | MY10, then the burned hamlet | Talk to her | No shop reply on `06 Return Destroyed Montaillou`; the twin and the nightshade root still work |
+| MY12 | MY10 before the shapeshifter is dealt with | - | Her daeva advice is gone with her goodwill; the Amulet of the Prophet (Jafar/Amir, hamlet and Titan Village containers) still kills it for good |
 
 ## 0.99.52 - what holds
 

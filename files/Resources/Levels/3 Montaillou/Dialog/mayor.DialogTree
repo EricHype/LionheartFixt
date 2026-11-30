@@ -1576,6 +1576,98 @@ State=SMSE08NH
 Icon=Quest Icon
 
 Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CIsEqualTo
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Mayor Blackmailed
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Beatrice checker
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Keep your magic. Pay me, or the Bishop hears this story before supper.
+Go to node ID=91 Fixt blackmail
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CGiveMoneyToAllPlayersAction
+{
+Value to give=300
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=
+Modification is permanent=0
+Character to modify=$Instigator
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-75
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Karma
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Mayor Blackmailed
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Mayor Blackmailed
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CActivateQuestStateAction
+{
+Quest=Levels/3 Montaillou/Quests/Help the Mayor restore his wife's soul
+State=SMSE08NH
+}
+}
+}
+Icon=Quest Icon
+
+Requirement=!None
 Custom Requirement=CUseCannedExpressionExpression
 {
 Canned Expression=Dialog/Requirements/Faction/Wielder NOT
@@ -2325,4 +2417,12 @@ Reply Text=Your secret is no use to me. Goodbye.
 Go to node ID=
 Icon=Exit Icon
 Is Default Reply=1
+------------------------------------------------------------
+Node ID=91 Fixt blackmail
+Text=Three hundred, and it is all I keep in the house. Take it, and for pity's sake find her anyway. You cannot sell my secret twice if the Inquisition burns her first.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=
+Go to node ID=100 Task 7
 }
