@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.54](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.54).
+-- currently [0.99.55](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.55).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.55** | all at once | Maury keeps his talk cursor when the Vodyanoi die together, and so does the burned hamlet's knight; a gate for the pattern; the Daeva of Pain can be hurt. |
 | **0.99.54** | the debt is paid | The Daeva of Pain's debt reaches Montaillou, with or without a relic, and he says it is paid; no phantom relic; the shapeshifter's escape line no longer plays on its death. |
 | **0.99.53** | what it costs | Bernat's camp fixed, with a Divine and an evil way to treat Peire; the Ogre Tusk looks like a tusk; Raise Undead 15 s; the freed ogres talk; Montaillou's informing and two new blackmails cost karma. |
 | **0.99.52** | what holds | Ten scripting flags that never recorded now do; the goblin ladder climbs again in new games. |
@@ -135,7 +136,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.54 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.55 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).

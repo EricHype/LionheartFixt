@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.55** | all at once | Maury keeps his talk cursor when the Vodyanoi die together, and so does the burned hamlet's knight; a gate for the pattern; the Daeva of Pain can be hurt. |
 | **0.99.54** | the debt is paid | The Daeva of Pain's debt reaches Montaillou, with or without a relic, and he says it is paid; no phantom relic; the shapeshifter's escape line no longer plays on its death. |
 | **0.99.53** | what it costs | Bernat's camp fixed, with a Divine and an evil way to treat Peire; the Ogre Tusk looks like a tusk; Raise Undead 15 s; the freed ogres talk; Montaillou's informing and two new blackmails cost karma. |
 | **0.99.52** | what holds | Ten scripting flags that never recorded now do; the goblin ladder climbs again in new games. |
