@@ -640,7 +640,7 @@ CLayerSaveData
 								Thing to Generate=CSpawnableCannedEntity
 								{
 									Weight=1
-									Entity=Monster Cans/Extraplanar Inquisition Jail
+									Entity=Monster Cans/Fixt Daeva of Pain Ally
 								}
 							}
 						}
@@ -47683,10 +47683,26 @@ CLayerSaveData
 							Then=
 							Else=CIfAction
 							{
-								If=CIsAliveAction
+								If=CAndAction
 								{
-									Name To Check For=Maury the Shepherd
-									Desired Minimum Count=1
+									Action=Array
+									{
+										Item Count=2
+										Action=CIsAliveAction
+										{
+											Name To Check For=Maury the Shepherd
+											Desired Minimum Count=1
+										}
+										Action=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=alive
+												Desired Minimum Count=1
+											}
+										}
+									}
+									Early Exit=0
 								}
 								Then=CMultipleActionsAction
 								{

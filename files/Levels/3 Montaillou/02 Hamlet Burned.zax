@@ -56902,101 +56902,112 @@ CLayerSaveData
 							Desired Minimum Count=1
 						}
 						Then=
-						Else=CAssignTemporaryTaskAction
+						Else=CMultipleActionsAction
 						{
-							Target=knight near portal
-							Temporary Task AI=CGoToAI
+							Action=Array
 							{
-								Marked For Deletion=0
-								Publisher=
-								Destination=knight goto1
-								Offset=0.000000,0.000000
-								Starting Action=
-								Finished=0
-								Move Finished=0
-								Failed Path=0
-								Target Was Set By Goto AI=0
-								Move Behavior=CEntityBehaviorMoveToPos
+								Item Count=2
+								Action=CAssignTemporaryTaskAction
 								{
-									Old Stationary Flag=0
-									Angle To Turn To=0
-									Facing Backwards=0
-									Idle Behavior=CEntityBehaviorIdle
+									Target=knight near portal
+									Temporary Task AI=CGoToAI
 									{
-										Num Seconds=1
-										Seconds Have Transitioned=0
-										Override Fidget Options=
-										Current Fidget Data=
-										Time Until Next Fidget=0
-										Fidgeting=0
-									}
-									Play Ratio=1
-									Smooth Turning=0
-									Do Path Finding=1
-									Finished=1
-									Failed Last Path=0
-									Idle Begin Called=0
-									Move To Rate=0
-									CurTargetNormalX=0
-									CurTargetNormalY=0
-									Path Finding Params=CWayPointPath
-									{
-										Start Point=0,0
-										End Point=0,0
-										Length=0
-										Max Dist To Travel=0
-										Num Failed Paths=0
-										Max Failed Paths=0
-										Pos To Move Index=0
-										Dist So Far=0
-										Path=
-									}
-									Pos Moving From=0.000000,0.000000
-									Final Dest=0.000000,0.000000
-									Dest Radius=0
-									Cur Dest Move To=0.000000,0.000000
-									Last Neg Dist=0
-									NumTimesLostGound=0
-									Sequence=
-									Planed Path For=
-								}
-								Done action=CMultipleActionsAction
-								{
-									Action=Array
-									{
-										Item Count=2
-										Action=CSendAIDoneMessage
+										Marked For Deletion=0
+										Publisher=
+										Destination=knight goto1
+										Offset=0.000000,0.000000
+										Starting Action=
+										Finished=0
+										Move Finished=0
+										Failed Path=0
+										Target Was Set By Goto AI=0
+										Move Behavior=CEntityBehaviorMoveToPos
 										{
-											Target=$Trigger
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
 										}
-										Action=CDisplayDialogBalloonAction
+										Done action=CMultipleActionsAction
 										{
-											Dialog Tree File=Levels/3 Montaillou/Dialog/Hamlet Burned Knight near portal
-											Node ID=10 Come
-											Name of Position=$trigger
-											Position Offset=0.000000,-75.000000
-											After Action=
-											Include In Log=1
+											Action=Array
+											{
+												Item Count=2
+												Action=CSendAIDoneMessage
+												{
+													Target=$Trigger
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/3 Montaillou/Dialog/Hamlet Burned Knight near portal
+													Node ID=10 Come
+													Name of Position=$trigger
+													Position Offset=0.000000,-75.000000
+													After Action=
+													Include In Log=1
+												}
+											}
 										}
+										Run=0
+										Make New Home=0
+										Play Ratio=0
+										Time To Try To Move=0
+										Set Facing Angle=0
+										Turn Sequence Name=Idle
+										Facing Angle=CEntityBehaviorTurnToAngle
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+										}
+										Need to Call Start=1
 									}
+									Original AI Type=CSkeletonAI
+									Completion Message to wait for=AI Done
+									Suppress can't assign error=0
 								}
-								Run=0
-								Make New Home=0
-								Play Ratio=0
-								Time To Try To Move=0
-								Set Facing Angle=0
-								Turn Sequence Name=Idle
-								Facing Angle=CEntityBehaviorTurnToAngle
+								Action=CDeactivateAction
 								{
-									Old Stationary Flag=0
-									Angle To Turn To=0
-									Facing Backwards=0
+									Target Name=knight shows portal trigger
 								}
-								Need to Call Start=1
 							}
-							Original AI Type=CSkeletonAI
-							Completion Message to wait for=AI Done
-							Suppress can't assign error=0
 						}
 						Return failure if the If failes=0
 					}

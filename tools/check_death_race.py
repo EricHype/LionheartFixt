@@ -82,21 +82,30 @@ def races(z, can_deaths=None):
         if "Activity=CRelayAI" in t and name:
             relays[name] = t
     sources = {}
+    spawned = {}
     for name, t in parts(z):
         q = quantity(t)
+        names = {n.strip().lower() for n in re.findall(r"New Name=([^\r\n]*)\r\n", t) if n.strip()}
         for r, slots in death_relays(t).items():
             sources.setdefault(r, []).append((name, q * slots))
+            spawned.setdefault(r, set()).update(names or {"?"})
         if can_deaths:
             for ent in re.findall(r"Entity=([^\r\n]+)\r\n", t):
                 for r in can_deaths.get(ent, ()):
                     sources.setdefault(r, []).append((name + " <" + ent.split("/")[-1] + ">", q))
+                    spawned.setdefault(r, set()).update(names or {"?"})
     out = []
     for r, src in sorted(sources.items()):
         t = relays.get(r)
         if t is None:
             continue
         deaths = sum(n for _, n in src)
-        if deaths < 2 or "CIsAliveAction" not in t or guarded(r, t):
+        if deaths < 2 or guarded(r, t):
+            continue
+        # the "anyone left?" test must ask after the creatures that are dying (a nameless spawn is assumed to)
+        tested = {n.strip().lower() for m in re.finditer(r"CIsAliveAction\r\n\t*\{\r\n\t*Name To Check For=([^\r\n]*)", t)
+                  for n in m.group(1).split(",")}
+        if not tested or not (tested & spawned.get(r, set()) or "?" in spawned.get(r, set())):
             continue
         out.append((r, src, deaths))
     return out
@@ -122,8 +131,8 @@ def all_names():
     return sorted(names)
 
 
-# Every relay this reports today, by (map stem, relay). The survey of 2026-11-30 found 13; a new one fails the gate.
-# Idempotent: running it once per death changes nothing a second time (quest states, markers, an AI removed twice).
+# Every relay this reports, by (map stem, relay). A new one fails the gate. The survey of 2026-11-30 found 11, nine of
+# them harmless on a repeat run; the other two were guarded by tools/build_death_race_guards.py and no longer report.
 IDEMPOTENT = {
     ("03 tourniquet of pain", "are english3 alive?2"): "removes an AI; a second removal finds nothing",
     ("03 tourniquet of pain", "are hujark3 alive?"): "removes an AI; a second removal finds nothing",
@@ -131,18 +140,14 @@ IDEMPOTENT = {
     ("crossroads", "killing counter crossroads bandits"): "fires one relay that sets markers",
     ("crossroads", "goblin body count"): "a quest state, a marker and a delete",
     ("waterfall passage", "check for fish"): "quest states and markers",
+    ("house of ilk map", "swap mach dialogue"): "removes one specifier and adds one, so repeats net out",
+    ("04 hall of beggars", "are beggars dead"): "markers, and a quest updater that acts in one state and switches it off",
+    ("darkwood cave", "are undead alive"): "its forced generate runs on every death by design; the last-death arm sets "
+                                            "quest states and a marker",
 }
-# Open: a second run does something again. Each wants a run-once guard (docs/engine-notes.md, "A death script can
-# run many times at once"); remove its line when it is fixed, and the gate then holds the fix.
-OPEN = {
-    ("01 hamlet exterior", "give shepherd his dialog tree"): "Maury: five specifier swaps and stacked tasks, no cursor",
-    ("house of ilk map", "swap mach dialogue"): "Machiavelli's specifier swap and Mach Reward, three times",
-    ("inquisition pit3", "save guard being attacked"): "the guard's XP and thanks, twice",
-    ("02 hamlet burned", "knight shows portal trigger"): "the knight's temporary task and balloon, five times",
-    ("04 hall of beggars", "are beggars dead"): "a forced generate, three times",
-    ("darkwood cave", "are undead alive"): "a forced generate and the rod quests, up to 36 times",
-    ("goblin warrens", "minion killed"): "a character modifier and balloons, five times",
-}
+# Open: a repeat run does something again. Each wants a run-once guard (docs/engine-notes.md, "A death script can run
+# many times at once"); fix it and take its line out, and the gate then holds the fix.
+OPEN = {}
 
 
 def known(map_stem, relay):

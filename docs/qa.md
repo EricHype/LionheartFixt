@@ -6175,6 +6175,18 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_death_race_guards.py` (DR) and `tools/build_pain_ally_can.py` (DA) are map edits: only a hamlet not yet entered. validate.py's `death-race` (`tools/check_death_race.py`) holds both guards.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| DR1 | A Montaillou hamlet not yet entered (`beforemontaillou`), Maury under attack | Kill all five Vodyanoi at once (a wand or an area spell), then talk to him | His thanks plays once; afterwards he shows a talk cursor and gives his return greeting, without a reload |
+| DR2 | Same, the Vodyanoi killed one at a time | Talk to him after | As before: thanks once, then his return greeting |
+| DR3 | The burned hamlet not yet entered, the attackers near the portal | Kill them all at once | The knight walks to the portal once and says *"Come"* once, not stacked |
+| DA1 | `beforemontaillou`, the Daeva of Pain fighting beside you (PD3 or PD7) | Watch his health bar as the true form hits him | It goes down; he can die, and then PF2 holds (no farewell) |
+| DA2 | Barcelona's Inquisition Pit, the jailed demon | Attack it | As before (its can is untouched) |
+
 ## 0.99.54 - the debt is paid
 
 `tools/build_pain_debt.py`. The shapeshifter's trees reach every save; the hamlet's checkers only a hamlet not yet entered; the Pit3 relays only a Pit3 not yet entered.
