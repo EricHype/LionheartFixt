@@ -6175,6 +6175,16 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_hamlet_guard_companions.py` (MG) is a hamlet map edit: only a Montaillou hamlet not yet entered (`beforemontaillou`).
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| MG1 | The War Golem in the party, take the hostile route with Fournier in the church, then walk out | Let the golem fight the Montaillou guards | He stays in the party: no "A companion has left your party" for him, and nobody attacks him |
+| MG2 | Same, with Fang and Fernand | Let each of them hit a Montaillou guard | Both stay in the party and on your side |
+| MG3 | Same | Attack a guard yourself | The guards still turn on you, and the reserves still come |
+
 ## 0.99.55 - all at once
 
 `tools/build_death_race_guards.py` (DR) and `tools/build_pain_ally_can.py` (DA) are map edits: only a hamlet not yet entered. validate.py's `death-race` (`tools/check_death_race.py`) holds both guards.

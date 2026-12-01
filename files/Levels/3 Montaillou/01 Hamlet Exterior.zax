@@ -42266,9 +42266,19 @@ CLayerSaveData
 				{
 					Marked For Deletion=0
 					Publisher=
-					Action=CGoToCombatAction
+					Action=CConditionalAction
 					{
-						Enemy Name=$Instigator
+						Try Action=CCheckCategoryAction
+						{
+							Target Name=$Instigator
+							Category to check for=Player Friend,Companion
+						}
+						Succeed Action=
+						Fail Action=CGoToCombatAction
+						{
+							Enemy Name=$Instigator
+						}
+						Return failure if the TryAction failes=0
 					}
 					Trigger Only Once=0
 					Was Triggered=0
