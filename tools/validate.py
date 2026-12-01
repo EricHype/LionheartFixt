@@ -10,6 +10,7 @@ Fixt's own:
   probes            a `PROBE ` display name marks a deploy-only experiment (check_no_probes, below)
   link-rot          no dead reply outside the 23 nobody can choose (check_link_rot, below)
   flag-records      no scripting flag set as permanent without accumulation, which never records (check_flag_records)
+  death-race        no new relay that simultaneous deaths run once each, acting on the last (check_death_race)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -127,13 +128,34 @@ def check_flag_records(ctx):
     return fails
 
 
+def check_death_race(ctx):
+    """No new relay that many simultaneous deaths fire, guarded only by "is anyone alive" (tools/check_death_race.py).
+
+    Maury lost his talk cursor when a wand killed all five Vodyanoi at once: each death saw none alive and the relay
+    ran five times. The 13 such relays found on 2026-11-30 are listed there, as idempotent or open; anything else fails.
+    Fix with a run-once guard, then take the relay off the open list."""
+    import lhbuild
+    from check_death_race import races, can_death_map, all_names, known
+    cans = can_death_map(lhbuild.read, all_names())
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() != ".zax":
+            continue
+        for r, src, deaths in races(f.read_bytes().decode("latin-1"), cans):
+            if not known(f.stem, r):
+                fails.append("%s: relay %r runs once per death, up to %d at once, and acts on the last -- give it a "
+                             "run-once guard (tools/check_death_race.py)" % (f.name, r, deaths))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
                                   extra=[("probes", check_no_probes, "self-reference"),
                                          ("title-version", check_title_version, "probes"),
                                          ("link-rot", check_link_rot, "title-version"),
-                                         ("flag-records", check_flag_records, "link-rot")])
+                                         ("flag-records", check_flag_records, "link-rot"),
+                                         ("death-race", check_death_race, "flag-records")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))
