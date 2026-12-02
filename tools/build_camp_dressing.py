@@ -8,7 +8,8 @@ skeletons), with its effects marker. In the knights' own camp, behind the line, 
 
 In their place, supplies and old bones, each a clone of a vanilla prop part carrying the same model (first one found
 with no activity, so it is plain scenery with the game's own settings), placed on ground the camp already proves
-walkable: the coffin's spot, and the inactive generator spots the copy inherited. Crates and barrels keep their
+walkable: the coffin's spot, and the inactive generator spots the copy inherited. The vanilla chest left behind the wall
+pieces moves to the coffin's spot. Crates and barrels keep their
 collision and sit against the corners; bedrolls and bones are flat and set `Collideable=0`, so nothing new can wall off
 a path. Bedrolls go by the fire where the knight sits; bones lie where the dead were kept.
 
@@ -29,7 +30,7 @@ MAP = "Levels/4 Crypt/10 Garrison Camp.zax"
 GONE = ["Crypt01", "Enemy to Create Crypt01", "position for effects opening Crypt01"]
 HB = "Environments/Hamlet/General/"
 PROPS = [  # (name, model, x, y, solid)
-    ("Fixt camp crate", HB + "Boxes/Box3/Box3 A", 1520, 1105, True),
+    ("Fixt camp crate", HB + "Boxes/Box3/Box3 A", 1645, 1128, True),
     ("Fixt camp crate small", HB + "Boxes/Box2/Box2 A", 1548, 1122, True),
     ("Fixt camp barrel", HB + "Boxes/Barrel1/Barrel1 A", 1600, 1120, True),
     ("Fixt camp barrel 2", HB + "Boxes/Barrel2/Barrel2 A", 1625, 1100, True),
@@ -77,6 +78,23 @@ def drop(z, name):
     return z[:k] + z[e:]
 
 
+CHEST = (1525, 1110)
+
+
+def move_chest(z):
+    """The camp's `chest` (a `Chest2`, copied unchanged from `3 Misc Crypt 1`) stood at (1747,943) behind the wall
+    pieces, where no one could reach it ("there's a chest behind pillars"). It moves to the coffin's old spot, which the
+    player reached to click the coffin open, and the big crate that would have stood there goes to the barrels' corner."""
+    m = re.search(r"\n\t{3}Name=chest\r\n", z)
+    k = z.rfind("\r\n\t\tLevel Part=", 0, m.start())
+    e = lhbuild.balanced(z, k + 2)
+    p = z[k:e]
+    old = "Position X=1747.25" + CR
+    assert p.count(old) == 1 and p.count("Position Y=943.25" + CR) == 1
+    p = p.replace(old, "Position X=%d" % CHEST[0] + CR).replace("Position Y=943.25" + CR, "Position Y=%d" % CHEST[1] + CR)
+    return z[:k] + p + z[e:]
+
+
 def main():
     z = lhbuild.read(MAP)
     if "Name=" + PROPS[0][0] + CR in z:
@@ -87,6 +105,7 @@ def main():
     for name in GONE:
         assert "Target Name=" + name + CR not in z, name
     z = lhbuild.add_parts(z, [prop(*p) for p in PROPS])
+    z = move_chest(z)
     lhbuild.write_map(MAP, z)
     register([MAP])
     print("camp dressing:", [MAP], len(PROPS), "props,", len(GONE), "parts removed")

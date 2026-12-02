@@ -6177,15 +6177,19 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 ## unreleased
 
-`tools/build_camp_stair_move.py` and `tools/build_camp_dressing.py` (CM) are map edits: only a Crypt Entrance and a camp not yet entered (`beforemontaillou` or any save before the Crypt).
+`tools/build_camp_stair_move.py`, `tools/build_camp_dressing.py` and `tools/build_camp_patrol.py` (CM) are map edits: only a Crypt Entrance and a camp not yet entered (`beforemontaillou` or any save before the Crypt).
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | CM1 | Arrive at the Crypt Entrance from the world map | Walk straight to the crypt door and click it | You enter `2 Retreat of Souls Entry` (once the seal is open), never the garrison's camp; no stairwell stands by the door |
-| CM2 | Same | Walk to the west of the plateau | A stairwell stands there; you can walk up to it, its hover reads *"Down to the garrison's camp"*, and clicking it takes you to the camp |
+| CM2 | Same | Walk to the west of the plateau | A stairwell stands there; you can walk up to it, it shows the green enter-area cursor like every other exit, its hover reads *"Down to the garrison's camp"*, and clicking it takes you to the camp |
 | CM3 | Same | Hover the crypt door | It reads *"Into the crypt"* |
 | CM4 | In the camp | Use its exit | You come back out beside the western stairwell, on open ground, not in a wall |
 | CM5 | In the camp | Look around | No coffin, and nothing wakes when you click about; crates and barrels in the corners, bedrolls by the fire where the knight sits, old bones about; you can walk freely between the fire, the sentry and the exit |
+| CM6 | In the camp | Find the chest | It stands where the coffin was, out in the open; you can walk to it and open it. Nothing is left behind the wall pieces in the east |
+| CM7 | In the camp | Watch for a while | Two more ghostly Templars walk about, one in the middle by where you arrive and one on the east side by the second fire; they wander and stop, and never leave the camp's floor (`tools/build_camp_patrol.py`) |
+| CM8 | Same | Hover each walking Templar, then click him | Hover shows one of the knights' lines (*"We are ever vigilant."* and the like) over him; clicking opens no conversation |
+| CM9 | Same | Hit a walking Templar | He turns on you, as the other camp knights do |
 
 ## 0.99.56 - on your side
 

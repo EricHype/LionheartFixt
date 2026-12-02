@@ -65,6 +65,15 @@ def describe(z):
         assert p.count("Interaction Description=" + CR) == 1, name
         z = z[:k] + p.replace("Interaction Description=" + CR, "Interaction Description=" + text + CR) + z[e:]
         changed = True
+    # The stair showed the generic interact cursor ("the stairs dont have the green 'you can enter here' icon that other
+    # transitions have"): it used GetCloseThenTrigger. Vanilla's map exits use GetCloseThen Enter Area.
+    k, e = part_span(z, "way down to the camp")
+    p = z[k:e]
+    old = "Interaction Type=Interaction Specifiers/GetCloseThenTrigger" + CR
+    if old in p:
+        assert p.count(old) == 1
+        z = z[:k] + p.replace(old, "Interaction Type=Interaction Specifiers/GetCloseThen Enter Area" + CR) + z[e:]
+        changed = True
     return z, changed
 
 

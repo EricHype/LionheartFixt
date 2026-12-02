@@ -87,6 +87,1216 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt camp patrol 1
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CSimpleGeneratorForCannedEntitiesAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Entity=Levels/4 Crypt/Character Templates/Undead Templar 1
+					New Name=Camp patrol 1
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/Hover Text Information
+									Action=CShuffledSeriesAction
+									{
+										Action=Array
+										{
+											Item Count=9
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=100 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=110 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=120 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=130 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=140 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=150 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=160 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=170 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=180 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+										When Done=Repeat Series
+										Require Success To Advance=1
+										Next Action Index=0
+									}
+									X Radius=75
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=$Instigator
+								Temporary Task AI=CSkeletonAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Patrol AI=CPatrolAreaAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										Radius=150
+										TimeOfLastChangeDirectionDueToCollide=0
+										Moving=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Retry New Point=0
+									}
+									Patrol Start Action=
+									Patrol End Action=
+									Respond to calls for reinforcements=1
+									Time Until Next Search For Target=0
+									Target shooter if hit=1
+									Never Unacquire=0
+									Time Since Acquiring Shooter=999
+									Sneak Adjustment=0
+									Target Type=CEntityBehaviorStateSetClosestTarget
+									{
+										Max Distance=800
+										Vision Cone=360
+										Name To Target=
+										Must Be Collideable=1
+										Must Have HPs=1
+										Valid Targets=Scripted Custom 1
+									}
+									Has Seen Target=0
+									Max dist from home=500
+									Pursue AI=CChasePursueAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										AFloat=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Play Ratio=0
+										Next Try To Move=0
+										Max Radius From Final Pos To Get Within=0
+										Max Radius Aspect Ratio From Final Pos To Get Within=0.712766
+									}
+									Pursue Start Action=
+									Pursue End Action=
+									Force Pursue Shooter=2
+									Max distance from home=500
+									Investigate End Action=
+									Investigate Start Action=
+									Investigate AI=CChaseInvestigateAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										AFloat=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Turn Behavior=CEntityBehaviorTurnToAngle
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+										}
+										Play Ratio=0
+										Next Try To Move=0
+										Time To Investigate=5
+										Count To Investigate=0
+										Radius to Investigate Point=0
+										Run To Investigate=1
+										State=Chasing
+										Investigate AI=CScanInvestigateAI
+										{
+											Marked For Deletion=0
+											Publisher=
+											AI=CScanAreaAI
+											{
+												Marked For Deletion=0
+												Publisher=
+												Play Ratio=0
+												Next Try To Move=0
+												State=Scanning
+												Go Home Range=300
+												Move To Behavior=CEntityBehaviorMoveToPos
+												{
+													Old Stationary Flag=0
+													Angle To Turn To=0
+													Facing Backwards=0
+													Idle Behavior=CEntityBehaviorIdle
+													{
+														Num Seconds=1
+														Seconds Have Transitioned=0
+														Override Fidget Options=
+														Current Fidget Data=
+														Time Until Next Fidget=0
+														Fidgeting=0
+													}
+													Play Ratio=1
+													Smooth Turning=0
+													Do Path Finding=1
+													Finished=1
+													Failed Last Path=0
+													Idle Begin Called=0
+													Move To Rate=0
+													CurTargetNormalX=0
+													CurTargetNormalY=0
+													Path Finding Params=CWayPointPath
+													{
+														Start Point=0,0
+														End Point=0,0
+														Length=0
+														Max Dist To Travel=0
+														Num Failed Paths=0
+														Max Failed Paths=0
+														Pos To Move Index=0
+														Dist So Far=0
+														Path=
+													}
+													Pos Moving From=0.000000,0.000000
+													Final Dest=0.000000,0.000000
+													Dest Radius=0
+													Cur Dest Move To=0.000000,0.000000
+													Last Neg Dist=0
+													NumTimesLostGound=0
+													Sequence=
+													Planed Path For=
+												}
+												Starting Angle=-45
+												Ending Angle=45
+												Turning Speed=10
+												Time Between Turning=0
+												Start Out Waiting=0
+												Start Counterclockwise=0
+												Turning Flag=0
+												Turn Sequence Name=Idle
+												End Turn Action=
+												Execute Each Turn=0
+												Reset Each Begin=1
+												Current Time To Wait=0
+												Current Start Angle=0
+												Current End Angle=0
+												Waiting=1
+												Starting Facing Angle=-999
+												Complete Turn Time=0
+												Current Turn Time=0
+												Idle Behavior=CEntityBehaviorIdle
+												{
+													Num Seconds=1
+													Seconds Have Transitioned=0
+													Override Fidget Options=
+													Current Fidget Data=
+													Time Until Next Fidget=0
+													Fidgeting=0
+												}
+											}
+										}
+									}
+									Max Dist=200
+									Attack AI=
+									Attack Start Action=
+									Attack End Action=
+									Check Range When Firing=0
+									Ignore line of sight if in range=0
+									Retreat when=40
+									Retreat Start Action=
+									Has Started Retreat=0
+									State=Any
+									Allowed To Roam Anywhere=0
+									Transition=Array
+									{
+										Array Count=1
+										Array Item=CSkeletonTransition
+										{
+											Trigger=Every Time
+											From State=Any
+											To State=Attack
+											Action=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=3
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=
+													}
+													Action=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/1 Barcelona/Dialog/Port District/Port Thugs
+														Node ID=10 not so fast male
+														Speaker=$trigger
+														Player Being Spoken To=$Instigator
+													}
+													Action=CSendAIDoneMessage
+													{
+														Target=$Trigger
+													}
+												}
+											}
+											IsDone=0
+										}
+									}
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=0
+							}
+							Action=CFadeToOpacityAction
+							{
+								Opacity To Fade To=0.1
+								Seconds To Fade=0
+								Part To Fade=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CFadeToOpacityAction
+								{
+									Opacity To Fade To=0.45
+									Seconds To Fade=1
+									Part To Fade=$Instigator
+								}
+								Delay=0.1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CConditionalAction
+								{
+									Try Action=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Succeed Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CGoToCombatAction
+											{
+												Enemy Name=Camp patrol 1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=20 monster
+												Name of Position=$Trigger
+												Position Offset=0.000000,-75.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+									}
+									Fail Action=
+									Return failure if the TryAction failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CHandleMessageAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Message To Handle=GoToCombat
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Joan is a companion
+											Desired Minimum Count=1
+										}
+										Then=
+										Else=
+										Return failure if the If failes=0
+									}
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=Scripted Custom 2
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=Scripted Custom 1
+							}
+						}
+					}
+					New Facing Angle=6.07375
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=1266
+			Position Y=910
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt camp patrol 2
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CSimpleGeneratorForCannedEntitiesAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Entity=Levels/4 Crypt/Character Templates/Undead Templar 1
+					New Name=Camp patrol 2
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/Hover Text Information
+									Action=CShuffledSeriesAction
+									{
+										Action=Array
+										{
+											Item Count=9
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=100 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=110 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=120 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=130 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=140 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=150 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=160 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=170 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=180 Random Knight
+												Name of Position=$trigger
+												Position Offset=0.000000,-80.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+										When Done=Repeat Series
+										Require Success To Advance=1
+										Next Action Index=0
+									}
+									X Radius=75
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=$Instigator
+								Temporary Task AI=CSkeletonAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Patrol AI=CPatrolAreaAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										Radius=150
+										TimeOfLastChangeDirectionDueToCollide=0
+										Moving=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Retry New Point=0
+									}
+									Patrol Start Action=
+									Patrol End Action=
+									Respond to calls for reinforcements=1
+									Time Until Next Search For Target=0
+									Target shooter if hit=1
+									Never Unacquire=0
+									Time Since Acquiring Shooter=999
+									Sneak Adjustment=0
+									Target Type=CEntityBehaviorStateSetClosestTarget
+									{
+										Max Distance=800
+										Vision Cone=360
+										Name To Target=
+										Must Be Collideable=1
+										Must Have HPs=1
+										Valid Targets=Scripted Custom 1
+									}
+									Has Seen Target=0
+									Max dist from home=500
+									Pursue AI=CChasePursueAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										AFloat=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Play Ratio=0
+										Next Try To Move=0
+										Max Radius From Final Pos To Get Within=0
+										Max Radius Aspect Ratio From Final Pos To Get Within=0.712766
+									}
+									Pursue Start Action=
+									Pursue End Action=
+									Force Pursue Shooter=2
+									Max distance from home=500
+									Investigate End Action=
+									Investigate Start Action=
+									Investigate AI=CChaseInvestigateAI
+									{
+										Marked For Deletion=0
+										Publisher=
+										AFloat=CEntityBehaviorMoveToPos
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+											Idle Behavior=CEntityBehaviorIdle
+											{
+												Num Seconds=1
+												Seconds Have Transitioned=0
+												Override Fidget Options=
+												Current Fidget Data=
+												Time Until Next Fidget=0
+												Fidgeting=0
+											}
+											Play Ratio=1
+											Smooth Turning=0
+											Do Path Finding=1
+											Finished=1
+											Failed Last Path=0
+											Idle Begin Called=0
+											Move To Rate=0
+											CurTargetNormalX=0
+											CurTargetNormalY=0
+											Path Finding Params=CWayPointPath
+											{
+												Start Point=0,0
+												End Point=0,0
+												Length=0
+												Max Dist To Travel=0
+												Num Failed Paths=0
+												Max Failed Paths=0
+												Pos To Move Index=0
+												Dist So Far=0
+												Path=
+											}
+											Pos Moving From=0.000000,0.000000
+											Final Dest=0.000000,0.000000
+											Dest Radius=0
+											Cur Dest Move To=0.000000,0.000000
+											Last Neg Dist=0
+											NumTimesLostGound=0
+											Sequence=
+											Planed Path For=
+										}
+										Turn Behavior=CEntityBehaviorTurnToAngle
+										{
+											Old Stationary Flag=0
+											Angle To Turn To=0
+											Facing Backwards=0
+										}
+										Play Ratio=0
+										Next Try To Move=0
+										Time To Investigate=5
+										Count To Investigate=0
+										Radius to Investigate Point=0
+										Run To Investigate=1
+										State=Chasing
+										Investigate AI=CScanInvestigateAI
+										{
+											Marked For Deletion=0
+											Publisher=
+											AI=CScanAreaAI
+											{
+												Marked For Deletion=0
+												Publisher=
+												Play Ratio=0
+												Next Try To Move=0
+												State=Scanning
+												Go Home Range=300
+												Move To Behavior=CEntityBehaviorMoveToPos
+												{
+													Old Stationary Flag=0
+													Angle To Turn To=0
+													Facing Backwards=0
+													Idle Behavior=CEntityBehaviorIdle
+													{
+														Num Seconds=1
+														Seconds Have Transitioned=0
+														Override Fidget Options=
+														Current Fidget Data=
+														Time Until Next Fidget=0
+														Fidgeting=0
+													}
+													Play Ratio=1
+													Smooth Turning=0
+													Do Path Finding=1
+													Finished=1
+													Failed Last Path=0
+													Idle Begin Called=0
+													Move To Rate=0
+													CurTargetNormalX=0
+													CurTargetNormalY=0
+													Path Finding Params=CWayPointPath
+													{
+														Start Point=0,0
+														End Point=0,0
+														Length=0
+														Max Dist To Travel=0
+														Num Failed Paths=0
+														Max Failed Paths=0
+														Pos To Move Index=0
+														Dist So Far=0
+														Path=
+													}
+													Pos Moving From=0.000000,0.000000
+													Final Dest=0.000000,0.000000
+													Dest Radius=0
+													Cur Dest Move To=0.000000,0.000000
+													Last Neg Dist=0
+													NumTimesLostGound=0
+													Sequence=
+													Planed Path For=
+												}
+												Starting Angle=-45
+												Ending Angle=45
+												Turning Speed=10
+												Time Between Turning=0
+												Start Out Waiting=0
+												Start Counterclockwise=0
+												Turning Flag=0
+												Turn Sequence Name=Idle
+												End Turn Action=
+												Execute Each Turn=0
+												Reset Each Begin=1
+												Current Time To Wait=0
+												Current Start Angle=0
+												Current End Angle=0
+												Waiting=1
+												Starting Facing Angle=-999
+												Complete Turn Time=0
+												Current Turn Time=0
+												Idle Behavior=CEntityBehaviorIdle
+												{
+													Num Seconds=1
+													Seconds Have Transitioned=0
+													Override Fidget Options=
+													Current Fidget Data=
+													Time Until Next Fidget=0
+													Fidgeting=0
+												}
+											}
+										}
+									}
+									Max Dist=200
+									Attack AI=
+									Attack Start Action=
+									Attack End Action=
+									Check Range When Firing=0
+									Ignore line of sight if in range=0
+									Retreat when=40
+									Retreat Start Action=
+									Has Started Retreat=0
+									State=Any
+									Allowed To Roam Anywhere=0
+									Transition=Array
+									{
+										Array Count=1
+										Array Item=CSkeletonTransition
+										{
+											Trigger=Every Time
+											From State=Any
+											To State=Attack
+											Action=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=3
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=$Trigger
+														Name To Target=
+														Valid Targets=
+													}
+													Action=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/1 Barcelona/Dialog/Port District/Port Thugs
+														Node ID=10 not so fast male
+														Speaker=$trigger
+														Player Being Spoken To=$Instigator
+													}
+													Action=CSendAIDoneMessage
+													{
+														Target=$Trigger
+													}
+												}
+											}
+											IsDone=0
+										}
+									}
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=0
+							}
+							Action=CFadeToOpacityAction
+							{
+								Opacity To Fade To=0.1
+								Seconds To Fade=0
+								Part To Fade=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CFadeToOpacityAction
+								{
+									Opacity To Fade To=0.45
+									Seconds To Fade=1
+									Part To Fade=$Instigator
+								}
+								Delay=0.1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CConditionalAction
+								{
+									Try Action=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Succeed Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CGoToCombatAction
+											{
+												Enemy Name=Camp patrol 2
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+												Node ID=20 monster
+												Name of Position=$Trigger
+												Position Offset=0.000000,-75.000000
+												After Action=
+												Include In Log=1
+											}
+										}
+									}
+									Fail Action=
+									Return failure if the TryAction failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CHandleMessageAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Message To Handle=GoToCombat
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Joan is a companion
+											Desired Minimum Count=1
+										}
+										Then=
+										Else=
+										Return failure if the If failes=0
+									}
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=Scripted Custom 2
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=Scripted Custom 1
+							}
+						}
+					}
+					New Facing Angle=6.07375
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=1533
+			Position Y=979
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt camp crate
 			Child List=
 			Visible=1
@@ -109,8 +1319,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Environments/Hamlet/General/Boxes/Box3/Box3 A
-			Position X=1520
-			Position Y=1105
+			Position X=1645
+			Position Y=1128
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -4107,8 +5317,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Environments/Crypt Of Vika/Chests/Chest2
-			Position X=1747.25
-			Position Y=943.25
+			Position X=1525
+			Position Y=1110
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Closed
