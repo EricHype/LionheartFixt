@@ -6179,6 +6179,8 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 `tools/build_camp_stair_move.py`, `tools/build_camp_dressing.py` and `tools/build_camp_patrol.py` (CM) are map edits: only a Crypt Entrance and a camp not yet entered (`beforemontaillou` or any save before the Crypt).
 
+`tools/build_garrison_openers.py` (GK) edits `UndeadTemplar` (every save) and three maps: only a Retreat of Souls, camp or Doomed Plateau not yet entered (`beforecrypt`).
+
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | CM1 | Arrive at the Crypt Entrance from the world map | Walk straight to the crypt door and click it | You enter `2 Retreat of Souls Entry` (once the seal is open), never the garrison's camp; no stairwell stands by the door |
@@ -6190,6 +6192,15 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | CM7 | In the camp | Watch for a while | Two more ghostly Templars walk about, one in the middle by where you arrive and one on the east side by the second fire; they wander and stop, and never leave the camp's floor (`tools/build_camp_patrol.py`) |
 | CM8 | Same | Hover each walking Templar, then click him | Hover shows one of the knights' lines (*"We are ever vigilant."* and the like) over him; clicking opens no conversation |
 | CM9 | Same | Hit a walking Templar | He turns on you, as the other camp knights do |
+| GK1 | `beforecrypt`, no oath given yet | Click the knight of the forward post, just inside Retreat of Souls | *"Halt there. Something comes down from the door on its own two feet..."*, not *"Another monster seeking to capture the holy relic?"*; the same four replies follow |
+| GK2 | Same | Protect the relic, swear in, take the Jehanne quest; click him again | *"Still walking? Good. Jehanne is below, on the plateau..."* with one reply, *I am going.* No challenge, no second quest offer |
+| GK3 | Same, then the camp | Click the camp sentry | *"You have your orders. Rest by the fire if you must..."*, not the challenge |
+| GK4 | `beforecrypt`, camp first | Click the camp sentry before meeting the forward post | *"No one comes to this camp who was not carried here. What are you?"*; swear in there, and the forward post then greets you with GK2's line |
+| GK5 | Sworn at either knight | Arrive on the Doomed Plateau | The arrival speaks *"Word came down the line of you. Jehanne is ahead, where the fighting is thickest."*; after *I will find her.* the plateau knights bark and stay on your side |
+| GK6 | **Negative.** Never sworn (refused or skipped both early knights) | Arrive on the Doomed Plateau | The vanilla challenge, *"Another monster seeking to capture the holy relic?"*, exactly as before |
+| GK7 | `beforecrypt` | At the forward post choose *I'll pry the relic from your cold, dead hands*; separately, at the camp | The forward-post knight attacks with *"Heretic, this will be your tomb."*; at the camp all five knights turn, the sentry with that line. Before this both replies did nothing |
+| GK8 | An Inquisitor, at the camp | Choose the writ of the Holy Office | The camp turns on you; on reaching the plateau its knights and the Lady are hostile, as if the writ had been read there |
+| GK9 | A Templar, at the camp or the forward post | Give the order's word, then go on to the plateau | The three reserve knights stand in front of the line when you arrive (before this, giving the word anywhere but the plateau lost them for good) |
 
 ## 0.99.56 - on your side
 

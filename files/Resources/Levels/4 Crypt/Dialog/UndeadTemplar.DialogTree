@@ -392,4 +392,138 @@ Should Have Voiceover=0
 Node ID=23 condemned
 Text=<His face does not change, because it cannot.> We were condemned once already, and here we are. To arms!
 Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=02 forward post
+Text=Halt there. Something comes down from the door on its own two feet. Speak before I take you for one of them.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I'm not here to steal the relic, I'm here to protect it.
+Go to node ID=10 relic
+
+Requirement=!None
+Reply Text=I'll pry the relic from your cold, dead hands, knight.
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Make Knights at Level Start attack
+}
+Icon=Fight Icon
+
+Requirement=Inquisitor IS
+Reply Text=By the writ of the Holy Office, every dead thing on this hill is condemned. That includes you.
+Go to node ID=23 condemned
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Inquisition writ
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt garrison takes up arms
+}
+}
+}
+Icon=Fight Icon
+
+Requirement=!None
+Reply Text=No, I'll be leaving now. Goodbye.
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=04 camp sentry
+Text=No one comes to this camp who was not carried here. What are you?
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I'm not here to steal the relic, I'm here to protect it.
+Go to node ID=10 relic
+
+Requirement=!None
+Reply Text=I'll pry the relic from your cold, dead hands, knight.
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Make Knights at Level Start attack
+}
+Icon=Fight Icon
+
+Requirement=Inquisitor IS
+Reply Text=By the writ of the Holy Office, every dead thing on this hill is condemned. That includes you.
+Go to node ID=23 condemned
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Inquisition writ
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt garrison takes up arms
+}
+}
+}
+Icon=Fight Icon
+
+Requirement=!None
+Reply Text=No, I'll be leaving now. Goodbye.
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=06 forward post again
+Text=Still walking? Good. Jehanne is below, on the plateau. Keep to the wall and do not stop.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I am going.
+Go to node ID=
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=07 camp sentry again
+Text=You have your orders. Rest by the fire if you must, then go down to the Lady.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will.
+Go to node ID=
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=08 plateau again
+Text=Word came down the line of you. Jehanne is ahead, where the fighting is thickest.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will find her.
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+Icon=Exit Icon
+Is Default Reply=1
 }

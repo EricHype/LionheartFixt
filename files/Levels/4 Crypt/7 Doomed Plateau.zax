@@ -125314,12 +125314,27 @@ CLayerSaveData
 								Action=Array
 								{
 									Item Count=2
-									Action=CDisplayDialogTreeAction
+									Action=CIfAction
 									{
-										Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
-										Node ID=01 Conversation Start
-										Speaker=$trigger
-										Player Being Spoken To=$Instigator
+										If=CWasQuestEverActivatedAction
+										{
+											Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+										}
+										Then=CDisplayDialogTreeAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+											Node ID=08 plateau again
+											Speaker=$trigger
+											Player Being Spoken To=$Instigator
+										}
+										Else=CDisplayDialogTreeAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+											Node ID=01 Conversation Start
+											Speaker=$trigger
+											Player Being Spoken To=$Instigator
+										}
+										Return failure if the If failes=0
 									}
 									Action=CSucceedAction
 									{
@@ -126296,12 +126311,27 @@ CLayerSaveData
 						Action=Array
 						{
 							Item Count=2
-							Action=CDisplayDialogTreeAction
+							Action=CIfAction
 							{
-								Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
-								Node ID=01 Conversation Start
-								Speaker=$trigger
-								Player Being Spoken To=$Instigator
+								If=CWasQuestEverActivatedAction
+								{
+									Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+								}
+								Then=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+									Node ID=08 plateau again
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+								Else=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+									Node ID=01 Conversation Start
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+								Return failure if the If failes=0
 							}
 							Action=CSucceedAction
 							{

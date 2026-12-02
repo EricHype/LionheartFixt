@@ -87,6 +87,218 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Make Knights at Level Start attack
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Knight of the forward post
+							}
+							Action=CDisplayDialogBalloonAction
+							{
+								Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+								Node ID=20 monster
+								Name of Position=Knight of the forward post
+								Position Offset=0.000000,-75.000000
+								After Action=
+								Include In Log=1
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=3060
+			Position Y=2180
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt garrison takes up arms
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=3
+							Action=CTriggerRelayAction
+							{
+								Relay Name=Make Knights at Level Start attack
+							}
+							Action=COtherMapAction
+							{
+								Action=CTriggerRelayAction
+								{
+									Relay Name=Fixt garrison takes up arms
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+							Action=COtherMapAction
+							{
+								Action=CActivateAction
+								{
+									Target Name=Fixt Inquisition writ
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=3080
+			Position Y=2180
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the line holds
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=4
+							Action=COtherMapAction
+							{
+								Action=CActivateAction
+								{
+									Target Name=Fixt line held
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+							Action=COtherMapAction
+							{
+								Action=CActivateAction
+								{
+									Target Name=Fixt reserve knights 1
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+							Action=COtherMapAction
+							{
+								Action=CActivateAction
+								{
+									Target Name=Fixt reserve knights 2
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+							Action=COtherMapAction
+							{
+								Action=CActivateAction
+								{
+									Target Name=Fixt reserve knights 3
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Other Map Name=4 Crypt/7 Doomed Plateau
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=3100
+			Position Y=2180
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=the broken coffin in the retreat
 			Child List=
 			Visible=0
@@ -234,12 +446,27 @@ CLayerSaveData
 							Triggered By Name=
 							Interaction Description=
 							Interaction Type=Interaction Specifiers/GetCloseThenTalk
-							Action=CDisplayDialogTreeAction
+							Action=CIfAction
 							{
-								Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
-								Node ID=01 Conversation Start
-								Speaker=$trigger
-								Player Being Spoken To=$Instigator
+								If=CWasQuestEverActivatedAction
+								{
+									Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+								}
+								Then=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+									Node ID=06 forward post again
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+								Else=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/4 Crypt/Dialog/UndeadTemplar
+									Node ID=02 forward post
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+								Return failure if the If failes=0
 							}
 							X Radius=100
 							Attacker Range Modifier=0
