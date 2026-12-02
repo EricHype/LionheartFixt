@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.57** | behind the line | The camp's stair no longer catches players on the way to the crypt, the camp is furnished, and the garrison's knights each greet you once, as themselves. |
 | **0.99.56** | on your side | A companion who hits a Montaillou guard no longer leaves the party and turns hostile. |
 | **0.99.55** | all at once | Maury keeps his talk cursor when the Vodyanoi die together, and so does the burned hamlet's knight; a gate for the pattern; the Daeva of Pain can be hurt. |
 | **0.99.54** | the debt is paid | The Daeva of Pain's debt reaches Montaillou, with or without a relic, and he says it is paid; no phantom relic; the shapeshifter's escape line no longer plays on its death. |
