@@ -6175,6 +6175,18 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_camp_stair_move.py` and `tools/build_camp_dressing.py` (CM) are map edits: only a Crypt Entrance and a camp not yet entered (`beforemontaillou` or any save before the Crypt).
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| CM1 | Arrive at the Crypt Entrance from the world map | Walk straight to the crypt door and click it | You enter `2 Retreat of Souls Entry` (once the seal is open), never the garrison's camp; no stairwell stands by the door |
+| CM2 | Same | Walk to the west of the plateau | A stairwell stands there; you can walk up to it, its hover reads *"Down to the garrison's camp"*, and clicking it takes you to the camp |
+| CM3 | Same | Hover the crypt door | It reads *"Into the crypt"* |
+| CM4 | In the camp | Use its exit | You come back out beside the western stairwell, on open ground, not in a wall |
+| CM5 | In the camp | Look around | No coffin, and nothing wakes when you click about; crates and barrels in the corners, bedrolls by the fire where the knight sits, old bones about; you can walk freely between the fire, the sentry and the exit |
+
 ## 0.99.56 - on your side
 
 `tools/build_hamlet_guard_companions.py` (MG) is a hamlet map edit: only a Montaillou hamlet not yet entered (`beforemontaillou`).
