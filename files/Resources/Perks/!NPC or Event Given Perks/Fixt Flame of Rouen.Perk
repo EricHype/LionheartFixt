@@ -1,0 +1,43 @@
+CCharacterPerk
+{
+	PlugIn Behaviors=Array
+	{
+		Item Count=1
+		PlugIn Behavior=CPlugInBehaviorModifyCharacterWhenSelected
+		{
+			Modifier Description=Flame of Rouen
+			Modification is permanent=1
+			Modifiers=Array
+			{
+				Item Count=2
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=5
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/Damage Related/Should Give Backlash Fire Damage To Attacker Percentage
+				}
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=2
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/Damage Related/Backlash Fire Damage To Give Attacker
+				}
+			}
+		}
+	}
+	Display Name=Flame of Rouen
+	Description=Whoever strikes her feels the fire she walked out of.
+	Requirements=Array
+	{
+		Item Count=0
+	}
+	Number of ranks=1
+}

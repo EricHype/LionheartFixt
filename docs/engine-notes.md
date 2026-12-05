@@ -1220,3 +1220,12 @@ Asked after 0.99.30, from play: *"with the quick status on i can't tell which li
 - **What data can add instead.** A marker on the character, not the bar. `CGenericParticleSystemAI` added with `CAddAIAction` and launched from a bone (`CGrannyBoneParticleStartPositionType`, `Bip01 Head`) follows a moving character. Vanilla does this for imbued Sylvant player heads (`Player Data/Canned Actions For Imbued Head Types`, `Particles/SylvantGreen`) and carries particle AIs on the Disedira, the Mana Reaver and the Invulnerable Chicken Companion. The particle models shipped are the four Sylvant colours, three tracers in two sizes, Dragon Fire and two monster shot trails.
 - **Companions already count as friends.** In the reporter's QuickSave, Fang, Ernesto (`Trapped Conquistador`) and Cervantes all carry `Category=Companion,Player Friend`, so their names hover green and their bars show before any fight. The category is not the gap; the bar's colour is.
 - **The options are in `after-1.0.md`.** A health-coloured marker on each companion, balloons and an alert on the health watch's crossings, and an opt-in exe patch for the bar.
+
+## A perk can be given to anyone
+
+`CGiveCharacterPerkAction` has no player test, so a companion can take a real perk. Its per-target worker (`0x50e4c0`, vtable slot `+0x84` of `0x6c8a48`) fetches the target's character profile, returns if there is none, checks the entity type, and calls `0x50dd50`, which appends the perk to that profile's perk list and calls the perk's own apply (vtable `+0x78`) on that character. What that means in practice:
+
+- **Ranks are not enforced.** The action passes 0 as the last argument, and only a 1 runs the "already at max rank" check, so granting a perk again stacks its effect. A script that gives perks has to keep to the ranks itself.
+- **The log line names no one.** Each grant prints `Received %s[PerkName] Perk`, the player's own wording, once per grant. Print who learned it first.
+- **New perk files work and stay off the perk screen** when they live in `Perks/!NPC or Event Given Perks` or `Perks/!Event Title Perks`, as Fixt's own did for many releases before `tools/build_companion_progression.py` added 45 companion perks there.
+- **Mojo is the character's level.** `Derived Character Attributes/Mojo` is `CVariableCharacterLevel`, so a generator group's `Max Party Mojo` is a player level: the Doomed Plateau's Super tier starts above 18 and some of its groups are Super at every level (inferred from the attribute; the engine's own party calculation was not traced).

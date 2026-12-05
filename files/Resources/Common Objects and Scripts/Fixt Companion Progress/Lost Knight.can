@@ -1,0 +1,3138 @@
+CCannedObject
+{
+	Object=CIfExpressionAction
+	{
+		If Expression=CIsEqualTo
+		{
+			Operand1=CVariableDerivedCharacterAttribute
+			{
+				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Lost Knight
+			}
+			Operator=
+			Operand2=CConstant
+			{
+				Constant Value=1
+			}
+		}
+		Character to get attributes from=Player1
+		Then=CIfAction
+		{
+			If=CCheckExistenceAction
+			{
+				Name To Check For=Lost Knight
+				Desired Minimum Count=1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=14
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=48
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=53
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=56
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=59
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=62
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=65
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=68
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=71
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=74
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=77
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=80
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=83
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=86
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=89
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=92
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=95
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=98
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=101
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=104
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=107
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=110
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=113
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=116
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=119
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=122
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=125
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=128
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=131
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=134
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=137
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=140
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=143
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=146
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=149
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=152
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=155
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=158
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=161
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=164
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=167
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=170
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=173
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=176
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=179
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=182
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=185
+										}
+									}
+									Character to get attributes from=Lost Knight
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Lost Knight
+									Modifiers=Array
+									{
+										Item Count=3
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=3
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=2
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=1
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableCharacterLevel
+										{
+										}
+										Operator=
+										Operand2=CAdd
+										{
+											Operand1=CConstant
+											{
+												Constant Value=5
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+											}
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CAdd
+												{
+													Operand1=CConstant
+													{
+														Constant Value=5
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Lost Knight
+													}
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CVariableCharacterLevel
+												{
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CConstant
+											{
+												Constant Value=1
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Lost Knight
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsGreaterThan
+						{
+							Operand1=CVariableCharacterLevel
+							{
+							}
+							Operator=
+							Operand2=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=3
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Lost Knight
+									Modifiers=Array
+									{
+										Item Count=7
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=12
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=4
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Crushing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Piercing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=0.02
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Melee Damage Percentage Gives Health To Attacker Zero To One
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CSubtract
+										{
+											Operand1=CVariableCharacterLevel
+											{
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+											}
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CDisplayDialogBalloonAction
+									{
+										Dialog Tree File=Levels/Fixt Companion Growth
+										Node ID=Lost Knight
+										Name of Position=Lost Knight
+										Position Offset=0.000000,-70.000000
+										After Action=
+										Include In Log=1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CSubtract
+											{
+												Operand1=CVariableCharacterLevel
+												{
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Lost Knight
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=3
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=3
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=6
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Hide of Scars.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Hide Of Scars
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=6
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=9
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Grave Patience. What he takes from the living keeps him standing.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Grave Patience
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=9
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=12
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Retribution.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Retribution
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=12
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=15
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Inherited Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Inherited Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=15
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=18
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=18
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=21
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Oath Beyond Death. He has died once already. He does not mean to do it twice.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Oath Beyond Death
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=21
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=24
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=24
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=27
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Fire Evasion.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Fire Evasion
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=27
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=30
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=30
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=33
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Hollow Vigil. He no longer tires, and he no longer bleeds the way a man does.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Hollow Vigil
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=33
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=36
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Lost Knight learns Gain Strength.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Lost Knight
+										Perk to give=Perks/Gain Strength
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Lost Knight
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+				}
+			}
+			Else=
+			Return failure if the If failes=0
+		}
+		Else=
+	}
+}

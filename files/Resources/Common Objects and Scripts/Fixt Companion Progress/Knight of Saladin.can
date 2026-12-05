@@ -1,0 +1,3163 @@
+CCannedObject
+{
+	Object=CIfExpressionAction
+	{
+		If Expression=CIsEqualTo
+		{
+			Operand1=CVariableDerivedCharacterAttribute
+			{
+				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Knight of Saladin
+			}
+			Operator=
+			Operand2=CConstant
+			{
+				Constant Value=1
+			}
+		}
+		Character to get attributes from=Player1
+		Then=CIfAction
+		{
+			If=CCheckExistenceAction
+			{
+				Name To Check For=Knight of Saladin
+				Desired Minimum Count=1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=14
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=48
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=201
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=202
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=203
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=204
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=205
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=206
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=207
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=208
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=209
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=210
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=211
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=212
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=213
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=214
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=215
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=216
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=217
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=218
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=219
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=220
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=221
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=222
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=223
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=224
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=225
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=226
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=227
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=228
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=229
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=230
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=231
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=232
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=233
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=234
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=235
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=236
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=237
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=238
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=239
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=240
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=241
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=242
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=243
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=244
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=245
+										}
+									}
+									Character to get attributes from=Knight of Saladin
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Knight of Saladin
+									Modifiers=Array
+									{
+										Item Count=3
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=3
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=3
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableCharacterLevel
+										{
+										}
+										Operator=
+										Operand2=CAdd
+										{
+											Operand1=CConstant
+											{
+												Constant Value=28
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+											}
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CAdd
+												{
+													Operand1=CConstant
+													{
+														Constant Value=28
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Knight of Saladin
+													}
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CVariableCharacterLevel
+												{
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CConstant
+											{
+												Constant Value=1
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Knight of Saladin
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsGreaterThan
+						{
+							Operand1=CVariableCharacterLevel
+							{
+							}
+							Operator=
+							Operand2=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=3
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Knight of Saladin
+									Modifiers=Array
+									{
+										Item Count=8
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=8
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=6
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=6
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Crushing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Piercing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=12
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/CriticalChance
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/PhysicalCriticalResult
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CSubtract
+										{
+											Operand1=CVariableCharacterLevel
+											{
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+											}
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CDisplayDialogBalloonAction
+									{
+										Dialog Tree File=Levels/Fixt Companion Growth
+										Node ID=Knight of Saladin
+										Name of Position=Knight of Saladin
+										Position Offset=0.000000,-70.000000
+										After Action=
+										Include In Log=1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CSubtract
+											{
+												Operand1=CVariableCharacterLevel
+												{
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Knight of Saladin
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=3
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Dervish of the Crescent.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/!NPC or Event Given Perks/Dervish of the Crescent
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=3
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=6
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Dodger.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Dodger
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=6
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=9
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Scimitar Dance. His blade moves the way a dervish turns.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Scimitar Dance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=9
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=12
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Blademaster.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Blademaster
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=12
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=15
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=15
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=18
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Gain Agility.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Gain Agility
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=18
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=21
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Faith of the Crescent. His faith is a wall, and he stands behind it.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Faith of the Crescent
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=21
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=24
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns More Criticals.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/More Criticals
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=24
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=27
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Hide of Scars.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Hide Of Scars
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=27
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=30
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=30
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=33
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns Sword of Saladin. Saladin's own knights never needed a second stroke.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Sword of Saladin
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=33
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=36
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The Knight of Saladin learns More Criticals.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Knight of Saladin
+										Perk to give=Perks/More Criticals
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Knight of Saladin
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+				}
+			}
+			Else=
+			Return failure if the If failes=0
+		}
+		Else=
+	}
+}

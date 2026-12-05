@@ -1,0 +1,3120 @@
+CCannedObject
+{
+	Object=CIfExpressionAction
+	{
+		If Expression=CIsEqualTo
+		{
+			Operand1=CVariableDerivedCharacterAttribute
+			{
+				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Fang
+			}
+			Operator=
+			Operand2=CConstant
+			{
+				Constant Value=1
+			}
+		}
+		Character to get attributes from=Player1
+		Then=CIfAction
+		{
+			If=CCheckExistenceAction
+			{
+				Name To Check For=Fang
+				Desired Minimum Count=1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=14
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=48
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=48
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=51
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=54
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=57
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=60
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=63
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=66
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=69
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=72
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=75
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=78
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=81
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=84
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=87
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=90
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=93
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=96
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=99
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=102
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=105
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=108
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=111
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=114
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=117
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=120
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=123
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=126
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=129
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=132
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=135
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=138
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=141
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=144
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=147
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=150
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=153
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=156
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=159
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=162
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=165
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=168
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=171
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=174
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=177
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=180
+										}
+									}
+									Character to get attributes from=Fang
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Fang
+									Modifiers=Array
+									{
+										Item Count=2
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=1
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=2
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableCharacterLevel
+										{
+										}
+										Operator=
+										Operand2=CAdd
+										{
+											Operand1=CConstant
+											{
+												Constant Value=5
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+											}
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CAdd
+												{
+													Operand1=CConstant
+													{
+														Constant Value=5
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Fang
+													}
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CVariableCharacterLevel
+												{
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CConstant
+											{
+												Constant Value=1
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Fang
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsGreaterThan
+						{
+							Operand1=CVariableCharacterLevel
+							{
+							}
+							Operator=
+							Operand2=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=3
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Fang
+									Modifiers=Array
+									{
+										Item Count=7
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=8
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Crushing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Piercing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=0.035
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Speed/Attack Animation Speed Multiplier
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CSubtract
+										{
+											Operand1=CVariableCharacterLevel
+											{
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+											}
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CDisplayDialogBalloonAction
+									{
+										Dialog Tree File=Levels/Fixt Companion Growth
+										Node ID=Fang
+										Name of Position=Fang
+										Position Offset=0.000000,-70.000000
+										After Action=
+										Include In Log=1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CSubtract
+											{
+												Operand1=CVariableCharacterLevel
+												{
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Fang
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=3
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Tough Hide.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Tough Hide
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=3
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=6
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Gain Endurance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Gain Endurance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=6
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=9
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Thickening Hide. He is no longer a cub you could carry.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Thickening Hide
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=9
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=12
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Retribution.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Retribution
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=12
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=15
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=15
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=18
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=18
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=21
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Maul. He has learned to go for the throat.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Maul
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=21
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=24
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Gain Strength.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Gain Strength
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=24
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=27
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Rejuvenation.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Rejuvenation
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=27
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=30
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=30
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=33
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns Old Bear. Nothing in the wild troubles him now.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Old Bear
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=33
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=36
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Fang learns More Criticals.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Fang
+										Perk to give=Perks/More Criticals
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Fang
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+				}
+			}
+			Else=
+			Return failure if the If failes=0
+		}
+		Else=
+	}
+}

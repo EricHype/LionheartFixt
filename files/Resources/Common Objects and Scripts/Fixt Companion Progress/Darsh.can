@@ -1,0 +1,3077 @@
+CCannedObject
+{
+	Object=CIfExpressionAction
+	{
+		If Expression=CIsEqualTo
+		{
+			Operand1=CVariableDerivedCharacterAttribute
+			{
+				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Darsh
+			}
+			Operator=
+			Operand2=CConstant
+			{
+				Constant Value=1
+			}
+		}
+		Character to get attributes from=Player1
+		Then=CIfAction
+		{
+			If=CCheckExistenceAction
+			{
+				Name To Check For=Darsh
+				Desired Minimum Count=1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=14
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=48
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=33
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=36
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=39
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=42
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=45
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=48
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=51
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=54
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=57
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=60
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=63
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=66
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=69
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=72
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=75
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=78
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=81
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=84
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=87
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=90
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=93
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=96
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=99
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=102
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=105
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=108
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=111
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=114
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=117
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=120
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=123
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=126
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=129
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=132
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=135
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=138
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=141
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=144
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=147
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=150
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=153
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=156
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=159
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=162
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=165
+										}
+									}
+									Character to get attributes from=Darsh
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Darsh
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=2
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableCharacterLevel
+										{
+										}
+										Operator=
+										Operand2=CAdd
+										{
+											Operand1=CConstant
+											{
+												Constant Value=10
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+											}
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CAdd
+												{
+													Operand1=CConstant
+													{
+														Constant Value=10
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Darsh
+													}
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CVariableCharacterLevel
+												{
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CConstant
+											{
+												Constant Value=1
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Darsh
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsGreaterThan
+						{
+							Operand1=CVariableCharacterLevel
+							{
+							}
+							Operator=
+							Operand2=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=3
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Darsh
+									Modifiers=Array
+									{
+										Item Count=6
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=7
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=6
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Magic Divine/Offensive/Celestial Smite
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Fire Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Electrical Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=12
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Fire Damage Percent
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CSubtract
+										{
+											Operand1=CVariableCharacterLevel
+											{
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+											}
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CDisplayDialogBalloonAction
+									{
+										Dialog Tree File=Levels/Fixt Companion Growth
+										Node ID=Darsh
+										Name of Position=Darsh
+										Position Offset=0.000000,-70.000000
+										After Action=
+										Include In Log=1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CSubtract
+											{
+												Operand1=CVariableCharacterLevel
+												{
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Darsh
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=3
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Mark of Fire.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Mark of Fire
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=3
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=6
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Fire Evasion.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Fire Evasion
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=6
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=9
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Pyre Sermon. He has burned heretics. He has not forgotten how.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Pyre Sermon
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=9
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=12
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Hide of Scars.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Hide Of Scars
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=12
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=15
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Power from Beyond.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Power from Beyond
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=15
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=18
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=18
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=21
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Ash and Iron. Old inquisitors do not fall easily.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Ash and Iron
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=21
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=24
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=24
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=27
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Rejuvenation.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Rejuvenation
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=27
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=30
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=30
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=33
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Auto da Fe. His judgment arrives as flame.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Auto da Fe
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=33
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=36
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=Darsh learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Darsh
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Darsh
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+				}
+			}
+			Else=
+			Return failure if the If failes=0
+		}
+		Else=
+	}
+}

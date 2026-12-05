@@ -1,0 +1,43 @@
+CCharacterPerk
+{
+	PlugIn Behaviors=Array
+	{
+		Item Count=1
+		PlugIn Behavior=CPlugInBehaviorModifyCharacterWhenSelected
+		{
+			Modifier Description=Gold Fever
+			Modification is permanent=1
+			Modifiers=Array
+			{
+				Item Count=2
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=15
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+				}
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=15
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/CriticalChance
+				}
+			}
+		}
+	}
+	Display Name=Gold Fever
+	Description=He fights as if every enemy were carrying treasure.
+	Requirements=Array
+	{
+		Item Count=0
+	}
+	Number of ranks=1
+}

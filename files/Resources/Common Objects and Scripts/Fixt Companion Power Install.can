@@ -1,65 +1,100 @@
 CCannedObject
 {
-	Object=CIfExpressionAction
+	Object=CMultipleActionsAction
 	{
-		If Expression=CIsEqualTo
+		Action=Array
 		{
-			Operand1=CVariableDerivedCharacterAttribute
+			Item Count=2
+			Action=CIfExpressionAction
 			{
-				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Power Watch
-			}
-			Operator=
-			Operand2=CConstant
-			{
-				Constant Value=0
-			}
-		}
-		Character to get attributes from=Player1
-		Then=CMultipleActionsAction
-		{
-			Action=Array
-			{
-				Item Count=2
-				Action=CAddAIAction
+				If Expression=CIsEqualTo
 				{
-					Target Name=Player1
-					AI=CXRPGAITriggerWhenLevelUp
+					Operand1=CVariableDerivedCharacterAttribute
 					{
-						Marked For Deletion=0
-						Publisher=
-						Action=CUseCannedActionAction
-						{
-							Canned Object=Common Objects and Scripts/Fixt Companion Power Growth
-						}
-						Last Level=0
-						Last Level Initialized=0
+						Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Progress Watch
 					}
-					Delay Between Adds=0
-				}
-				Action=CAddCharacterModifierToCharacterAction
-				{
-					Modifier Description=
-					Modification is permanent=0
-					Character to modify=Player1
-					Modifiers=Array
+					Operator=
+					Operand2=CConstant
 					{
-						Item Count=1
-						Modifier=CCharacterModifierDerivedAttribute
+						Constant Value=0
+					}
+				}
+				Character to get attributes from=Player1
+				Then=CMultipleActionsAction
+				{
+					Action=Array
+					{
+						Item Count=5
+						Action=CRemoveAIAction
 						{
-							Modification Amount=CConstant
+							Target Name=Player1
+							AI=CXRPGAITriggerWhenLevelUp
+							Delay Between Removes=0
+						}
+						Action=CRemoveAIAction
+						{
+							Target Name=Player1
+							AI=CXRPGAITriggerWhenLevelUp
+							Delay Between Removes=0
+						}
+						Action=CRemoveAIAction
+						{
+							Target Name=Player1
+							AI=CXRPGAITriggerWhenLevelUp
+							Delay Between Removes=0
+						}
+						Action=CDelayAction
+						{
+							Next Action=CAddAIAction
 							{
-								Constant Value=1
+								Target Name=Player1
+								AI=CXRPGAITriggerWhenLevelUp
+								{
+									Marked For Deletion=0
+									Publisher=
+									Action=CUseCannedActionAction
+									{
+										Canned Object=Common Objects and Scripts/Fixt Companion Progress/All
+									}
+									Last Level=0
+									Last Level Initialized=0
+								}
+								Delay Between Adds=0
 							}
-							Modification amount is a percent=0
-							Allow Accumulation=1
-							Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Companion Power Watch
+							Delay=1
+							Plus or Minus=0
+							Forget Trigger=0
+						}
+						Action=CAddCharacterModifierToCharacterAction
+						{
+							Modifier Description=
+							Modification is permanent=0
+							Character to modify=Player1
+							Modifiers=Array
+							{
+								Item Count=1
+								Modifier=CCharacterModifierDerivedAttribute
+								{
+									Modification Amount=CConstant
+									{
+										Constant Value=1
+									}
+									Modification amount is a percent=0
+									Allow Accumulation=1
+									Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Companion Progress Watch
+								}
+							}
+							OPTIONAL Duration=
+							Expression Context=Player1
 						}
 					}
-					OPTIONAL Duration=
-					Expression Context=$Instigator
 				}
+				Else=
+			}
+			Action=CUseCannedActionAction
+			{
+				Canned Object=Common Objects and Scripts/Fixt Companion Progress/All
 			}
 		}
-		Else=
 	}
 }

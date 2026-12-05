@@ -1,0 +1,3138 @@
+CCannedObject
+{
+	Object=CIfExpressionAction
+	{
+		If Expression=CIsEqualTo
+		{
+			Operand1=CVariableDerivedCharacterAttribute
+			{
+				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Golem
+			}
+			Operator=
+			Operand2=CConstant
+			{
+				Constant Value=1
+			}
+		}
+		Character to get attributes from=Player1
+		Then=CIfAction
+		{
+			If=CCheckExistenceAction
+			{
+				Name To Check For=Golem
+				Desired Minimum Count=1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=14
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=48
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=103
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=106
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=109
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=112
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=115
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=118
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=121
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=124
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=127
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=130
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=133
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=136
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=139
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=142
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=145
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=148
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=151
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=154
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=157
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=160
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=163
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=166
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=169
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=172
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=175
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=178
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=181
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=184
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=187
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=190
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=193
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=196
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=199
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=202
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=205
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=208
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=211
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=214
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=217
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=220
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=223
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=226
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=229
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=232
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableSkill
+										{
+											Skill=Skills/Fighting/OneHandedMelee
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=235
+										}
+									}
+									Character to get attributes from=Golem
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Golem
+									Modifiers=Array
+									{
+										Item Count=3
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=3
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=2
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=1
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableCharacterLevel
+										{
+										}
+										Operator=
+										Operand2=CAdd
+										{
+											Operand1=CConstant
+											{
+												Constant Value=12
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+											}
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CAdd
+												{
+													Operand1=CConstant
+													{
+														Constant Value=12
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Old Steps Golem
+													}
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+									Else=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CVariableCharacterLevel
+												{
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CConstant
+											{
+												Constant Value=1
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Started Golem
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsGreaterThan
+						{
+							Operand1=CVariableCharacterLevel
+							{
+							}
+							Operator=
+							Operand2=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=3
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=Fixt companion progression
+									Modification is permanent=1
+									Character to modify=Golem
+									Modifiers=Array
+									{
+										Item Count=7
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=12
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(HP) Hit Points
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=10
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/(AC) Armor Class
+										}
+										Modifier=CCharacterModifierSkill
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=4
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Skill to modify=Skills/Fighting/OneHandedMelee
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Crushing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=5
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Piercing Damage Percent
+										}
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CMultiply
+											{
+												Operand1=CConstant
+												{
+													Constant Value=12
+												}
+												Operator=
+												Operand2=CSubtract
+												{
+													Operand1=CVariableCharacterLevel
+													{
+													}
+													Operator=
+													Operand2=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+													}
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Electrical Damage Percent
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+								Action=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CSubtract
+										{
+											Operand1=CVariableCharacterLevel
+											{
+											}
+											Operator=
+											Operand2=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+											}
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CDisplayDialogBalloonAction
+									{
+										Dialog Tree File=Levels/Fixt Companion Growth
+										Node ID=Golem
+										Name of Position=Golem
+										Position Offset=0.000000,-70.000000
+										After Action=
+										Include In Log=1
+									}
+									Else=
+								}
+								Action=CAddCharacterModifierToCharacterAction
+								{
+									Modifier Description=
+									Modification is permanent=1
+									Character to modify=Player1
+									Modifiers=Array
+									{
+										Item Count=1
+										Modifier=CCharacterModifierDerivedAttribute
+										{
+											Modification Amount=CSubtract
+											{
+												Operand1=CVariableCharacterLevel
+												{
+												}
+												Operator=
+												Operand2=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+												}
+											}
+											Modification amount is a percent=0
+											Allow Accumulation=1
+											Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Progress Golem
+										}
+									}
+									OPTIONAL Duration=
+									Expression Context=Player1
+								}
+							}
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=0
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=3
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Lightning Rod.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Lightning Rod
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=3
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=6
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Tough Hide.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Tough Hide
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=6
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=9
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Grounded Plates. Its plates have learned to drink the lightning.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Grounded Plates
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=9
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=12
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Hide of Scars.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Hide Of Scars
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=12
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=15
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Gain Strength.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Gain Strength
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=15
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=18
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Damage Resistance.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Damage Resistance
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=18
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=21
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Overcharge. Its fists crackle when it moves.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Overcharge
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=21
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=24
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Fire Evasion.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Fire Evasion
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=24
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=27
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Retribution.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Retribution
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=27
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=30
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Lifegiver.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Lifegiver
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=30
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=33
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Reforged. Whatever breaks, it rebuilds.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/!NPC or Event Given Perks/Fixt Reforged
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+					Action=CIfExpressionAction
+					{
+						If Expression=CIsEqualTo
+						{
+							Operand1=CVariableDerivedCharacterAttribute
+							{
+								Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+							}
+							Operator=
+							Operand2=CConstant
+							{
+								Constant Value=33
+							}
+						}
+						Character to get attributes from=Player1
+						Then=CIfExpressionAction
+						{
+							If Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableCharacterLevel
+								{
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=36
+								}
+							}
+							Character to get attributes from=Player1
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=3
+									Action=CPrintCombatTextAction
+									{
+										Text to print=The War Golem learns Blademaster.
+										Character to show text to=Player1
+										Emphasize=1
+										Suppress Duplicates=0
+									}
+									Action=CGiveCharacterPerkAction
+									{
+										Character to give perk to=Golem
+										Perk to give=Perks/Blademaster
+									}
+									Action=CAddCharacterModifierToCharacterAction
+									{
+										Modifier Description=
+										Modification is permanent=1
+										Character to modify=Player1
+										Modifiers=Array
+										{
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=3
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Perk Level Golem
+											}
+										}
+										OPTIONAL Duration=
+										Expression Context=Player1
+									}
+								}
+							}
+							Else=
+						}
+						Else=
+					}
+				}
+			}
+			Else=
+			Return failure if the If failes=0
+		}
+		Else=
+	}
+}

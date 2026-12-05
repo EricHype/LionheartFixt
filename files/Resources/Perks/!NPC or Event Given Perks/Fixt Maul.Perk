@@ -1,0 +1,43 @@
+CCharacterPerk
+{
+	PlugIn Behaviors=Array
+	{
+		Item Count=1
+		PlugIn Behavior=CPlugInBehaviorModifyCharacterWhenSelected
+		{
+			Modifier Description=Maul
+			Modification is permanent=1
+			Modifiers=Array
+			{
+				Item Count=2
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=0.05
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/Speed/Attack Animation Speed Multiplier
+				}
+				Modifier=CCharacterModifierDerivedAttribute
+				{
+					Modification Amount=CConstant
+					{
+						Constant Value=10
+					}
+					Modification amount is a percent=0
+					Allow Accumulation=1
+					Derived character attribute to modify=Derived Character Attributes/Damage Related/Offensive/Slashing Damage Percent
+				}
+			}
+		}
+	}
+	Display Name=Maul
+	Description=He has learned to go for the throat.
+	Requirements=Array
+	{
+		Item Count=0
+	}
+	Number of ranks=1
+}

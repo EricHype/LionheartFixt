@@ -6175,6 +6175,22 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_companion_progression.py` (PG) changes cans, a tree and variables: it reaches every save the next time a companion joins or his orders are opened. The plans are the reviewed page (roles, rates, join levels, perk paths).
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| PG1 | The 0.99.57 QuickSave on the Doomed Plateau (level 19, Fang and Fernand) | Open Fang's orders | The log lists six perks for each of them, levels 3 to 18 in order: for Fang *Tough Hide*, *Gain Endurance*, *"Fang learns Thickening Hide. He is no longer a cub you could carry."*, *Retribution*, *Lifegiver*, *Damage Resistance*; for Fernand *Dodger*, *Retribution*, *"Fernand learns Sea Legs. ..."*, *More Criticals*, *Gain Agility*, *Dodger*. Each is followed by the game's own *Received ... Perk* |
+| PG2 | Same, then quicksave | - | **From the save:** Fang's one-handed skill 130 (96 plus 2 a level for his 17 old levels), Fernand's 131 (83 plus 3 for 16); `Fixt Progress Fang` and `Fixt Progress Distressed Sailor` 19, both `Fixt Perk Level` 18 |
+| PG3 | Same | Fight a Charred Terror and read the log | Fang and Fernand each land hits on a Super Charred Terror, roughly one swing in three; on a Tough one, most swings. Before this, Fang 2 of 7 and Fernand 0 of 5 |
+| PG4 | **Negative.** Same | Open Fang's orders again, and Fernand's | Nothing more is learned or granted; the skill values from PG2 do not change |
+| PG5 | Same | Gain a level | Each companion shows his growth balloon once, with the new numbers (Fang *+10 health, +8 armor, +5 fighting skill*, Fernand *+8, +6, +6*). At level 21, *"Fang learns Maul. He has learned to go for the throat."* and *"Fernand learns Boarding Cutlass. ..."* |
+| PG6 | An earlier save, before the War Golem joins, at level 13 or higher | Recruit him | He arrives caught up: his perks from level 3 up to yours appear in the log at once (*Lightning Rod*, *Tough Hide*, *"The War Golem learns Grounded Plates. ..."*, ...), and he grows from his join level (12), not from level 1 |
+| PG7 | **Negative.** Any save after PG1 | Open your own perk screen at a level-up | None of the companion perks (*Sea Legs*, *Maul*, *Grounded Plates* and the rest) is offered to you |
+| PG8 | **Negative.** Same | Gain a level | No balloon carries the old *+9 health, +8 armor, +3 fighting skill*, and no companion grows twice in one level-up (the old watches are gone) |
+| PG9 | **Negative.** A save before Ernesto joins | Recruit him, then gain a level | He grows once, by his new numbers (*+8 health, +6 armor, +6 fighting skill*), and his perks start; his old watch is not added again |
+
 ## 0.99.57 - behind the line
 
 `tools/build_camp_stair_move.py`, `tools/build_camp_dressing.py` and `tools/build_camp_patrol.py` (CM) are map edits: only a Crypt Entrance and a camp not yet entered (`beforemontaillou` or any save before the Crypt).
