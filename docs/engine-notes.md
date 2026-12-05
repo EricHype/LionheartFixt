@@ -1229,3 +1229,11 @@ Asked after 0.99.30, from play: *"with the quick status on i can't tell which li
 - **The log line names no one.** Each grant prints `Received %s[PerkName] Perk`, the player's own wording, once per grant. Print who learned it first.
 - **New perk files work and stay off the perk screen** when they live in `Perks/!NPC or Event Given Perks` or `Perks/!Event Title Perks`, as Fixt's own did for many releases before `tools/build_companion_progression.py` added 45 companion perks there.
 - **Mojo is the character's level.** `Derived Character Attributes/Mojo` is `CVariableCharacterLevel`, so a generator group's `Max Party Mojo` is a player level: the Doomed Plateau's Super tier starts above 18 and some of its groups are Super at every level (inferred from the attribute; the engine's own party calculation was not traced).
+
+## Open: Fang turned hostile in the crypt
+
+Seen once on 0.99.56 and never again in later play. Near an exploding Festering Undead in the crypt, Fang turned hostile: the cursor over him became an attack cursor and the other companions attacked him. The player was far away and not clicking, and the recording shows no "left the party" line. Unreproduced, so nothing is fixed.
+
+- **Two engine routes switch a companion's click specifier to a fight type:** go-to-combat (`0x447c40`), which also sends him a `GoToCombat` message, and a bare release (`0x5e77a0`), which sends none. Which one ran is not known.
+- **Not fixed by guesswork.** A guard that restores his companion status would hide the cause and could fight a legitimate departure.
+- **To capture it:** the playtest kit's turn probe (LionheartModTools `mods/playtest-kit/build_turn_probe.py`, the "[TEST KIT] Watch companions for turning hostile." reply on any companion's menu). Arm it, reload the save from just before the fight, replay it. It prints whether he was sent into combat, became an `Enemy`, or lost both `Companion` and `Player Friend`, and the save records it in `Fixt Probe GoToCombat`, `Fixt Probe Enemy` and `Fixt Probe Left` on Player1.
