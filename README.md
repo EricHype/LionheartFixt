@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.57](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.57).
+-- currently [0.99.58](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.58).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.58** | a path of their own | Each companion grows by his own plan, learns perks (three of them his own) and catches up to your level when he joins. |
 | **0.99.57** | behind the line | The camp's stair no longer catches players on the way to the crypt, the camp is furnished, and the garrison's knights each greet you once, as themselves. |
 | **0.99.56** | on your side | A companion who hits a Montaillou guard no longer leaves the party and turns hostile. |
 | **0.99.55** | all at once | Maury keeps his talk cursor when the Vodyanoi die together, and so does the burned hamlet's knight; a gate for the pattern; the Daeva of Pain can be hurt. |
@@ -138,7 +139,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.57 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.58 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).

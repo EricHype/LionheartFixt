@@ -1,6 +1,6 @@
 # Lionheart Fixt - the mod, and its releases
 
-Status: **0.1.0 through 0.99.57 are published** -- 260 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
+Status: **0.1.0 through 0.99.58 are published** -- 261 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
 
 **The newest release is a candidate until someone plays it.** [`qa.md`](qa.md) is the authority on what each one had to pass, and a green Gate 0 only proves the files are well-formed. 0.83.0's thirteen `TK` rows, 0.83.1's nine `WS` rows and 0.83.2's two `QS` rows and 0.83.3's six `ID` rows and 0.83.4's five `WV` rows and 0.83.5's six `WR` rows are unplayed at the time of writing, as are 0.85.1's four `AQ` rows, 0.85.2's nine `VJ` rows, 0.86.0's sixteen `SD` rows, 0.87.1's nine `WP` rows and 0.88.1's fifteen `WE` rows and 0.88.2's five `WI` rows, and 0.89.0's ten `WM` rows -- of which **`WM1` and `WM5` are passed in play**, from five per-base copies rolled into `magicweapons.sav` across five base weapons; `WM2` through `WM8` cover meshes walked in the hand through the Playtest Kit; **`WM1`, `WM2`, `WM3`, `WM5` and `WM8` are passed in play** across three sessions, which between them reached eleven of the twenty-one meshes through real rolls and seven of the per-base pools; `WM4` rests on `BattleAxeBetter`, its rotated sibling, having rolled and rendered; and `WM6`, `WM7`, `WM9` and `WM10` are open -- `WM7` because nothing has rolled a Composite Long Bow, `WM6` and `WM9` because nobody has looked. 0.86.1's `SG4` is the one row in this document that has been walked in play, because it is the defect that drove the release. The same is true of 0.87.0's `WN1`.
 
@@ -141,6 +141,29 @@ Saladin member rather than an initiated one. The path is now corrected to
 `Dialog/Requirements/Faction/Saladin Favored`, which is both resolvable and the gate 0.9.0
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
+
+## 0.99.58 - a path of their own
+
+One report from the Doomed Plateau, and a redesign behind it.
+
+- **Companions could not hit the plateau's undead.** At level 19 every plateau generator rolls the Super tier
+  (mojo is the character's level), and Super Terrors and Soul Reavers carry armor 255 to 282. Fang and Fernand,
+  grown +3 skill a level by Fixt's old growth, landed almost nothing. The old growth also saved its actions inline,
+  so no edit could reach a game that had armed it.
+- **Each companion now follows his own plan.** A role (tank, balanced, striker, caster) sets his health, armor and
+  skill per level; his damage floor and signature stay. Every third player level he learns a perk: nine real player
+  perks within their ranks, and three of his own at levels 9, 21 and 33, 45 new perks built on his signature's
+  effects. `CGiveCharacterPerkAction` has no player test (`0x50e4c0` -> `0x50dd50`), so companions take real perks.
+- **Catch-up.** A companion who joins late is paid from his join level to yours, with every perk he is owed.
+  Companions grown by the old watches are migrated: their skill above the race's preset counts their old levels,
+  which are paid only the difference to the new rate, never less than nothing. The old watches are removed and one
+  new watch runs every companion's routine at each level-up.
+- **In play** Fang and Fernand went from 96 and 83 skill to 130 and 131, took six perks each, and land about a
+  quarter to two fifths of their swings on a Brimstone Soul Reaver, counted by the game's own damaged script rather
+  than the lossy combat log. `tools/build_companion_progression.py`, `PG1`-`PG9`.
+- **Reach.** Cans, a tree and variables: every save, the next time a companion joins or his orders are opened.
+
+---
 
 ## 0.99.57 - behind the line
 
