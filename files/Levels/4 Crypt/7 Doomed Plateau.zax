@@ -177,2277 +177,6 @@ CLayerSaveData
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt herald ring 2 herald
-			Child List=
-			Visible=0
-			Collideable=1
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=0
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CGeneratorAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Already Generated=0
-					Area=COvalGeneratorArea
-					{
-						Radius=11
-					}
-					Has Started Generating=0
-					Groups=Array
-					{
-						Item Count=1
-						Group=CGeneratorAIGroup
-						{
-							Max Party Mojo=40
-							Quantity to generate min=1
-							Quantity to generate max=1
-							Things to Generate=Array
-							{
-								Item Count=1
-								Thing to Generate=CSpawnableCannedEntity
-								{
-									Weight=1
-									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
-								}
-							}
-						}
-					}
-					New Name=Bonecaller Herald
-					Remove Default AIs=0
-					AIs to Add=Array
-					{
-						Item Count=0
-					}
-					Canned AIs to Add=Array
-					{
-						Item Count=0
-					}
-					After Action=CMultipleActionsAction
-					{
-						Action=Array
-						{
-							Item Count=9
-							Action=CSetTargetTypeAction
-							{
-								Entity Name=$Instigator
-								Name To Target=
-								Valid Targets=
-							}
-							Action=CRemoveCategoryAction
-							{
-								Target Name=$Instigator
-								Categories To Remove=Enemy
-							}
-							Action=CRemoveAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								Delay Between Removes=0
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								{
-									Marked For Deletion=0
-									Publisher=
-									Trigger Only Once=1
-									Was Triggered=0
-									Auto-Flip Switch=1
-									Trigge Must Have HP=0
-									Triggered By Anything=0
-									Triggered By Players=1
-									Triggered By Player Friends=0
-									Triggered By Enemies=0
-									Triggered By Projectiles=0
-									Triggered By Companions=0
-									Triggered By Name=
-									Interaction Description=
-									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
-									Action=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=2
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									X Radius=120
-									Attacker Range Modifier=0
-									YX Ratio=0.712766
-									Highlight Self Time=0
-									Highlight Until Clicked=0
-									Is Locked=0
-									Allow Interact If Has Target=1
-									Lock Pick Adjustment=0
-									Inventory item to use as key=Inventory Items/!None
-									Is Bussy Talking=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAddCategoryAction
-							{
-								Target Name=$Instigator
-								Categories to add=NonInteractiveSequence Actor
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIAttractCamera
-								{
-									Marked For Deletion=0
-									Publisher=
-									Camera Arrived Action=
-									Disable Self When Camera Arrives=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAssignTemporaryTaskAction
-							{
-								Target=Bonecaller Herald
-								Temporary Task AI=CGoToAI
-								{
-									Marked For Deletion=0
-									Publisher=
-									Destination=Player1
-									Offset=0.000000,-90.000000
-									Starting Action=
-									Finished=0
-									Move Finished=0
-									Failed Path=0
-									Target Was Set By Goto AI=0
-									Move Behavior=CEntityBehaviorMoveToPos
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-										Idle Behavior=CEntityBehaviorIdle
-										{
-											Num Seconds=1
-											Seconds Have Transitioned=0
-											Override Fidget Options=
-											Current Fidget Data=
-											Time Until Next Fidget=0
-											Fidgeting=0
-										}
-										Play Ratio=1
-										Smooth Turning=0
-										Do Path Finding=1
-										Finished=1
-										Failed Last Path=0
-										Idle Begin Called=0
-										Move To Rate=0
-										CurTargetNormalX=0
-										CurTargetNormalY=0
-										Path Finding Params=CWayPointPath
-										{
-											Start Point=0,0
-											End Point=0,0
-											Length=0
-											Max Dist To Travel=0
-											Num Failed Paths=0
-											Max Failed Paths=0
-											Pos To Move Index=0
-											Dist So Far=0
-											Path=
-										}
-										Pos Moving From=0.000000,0.000000
-										Final Dest=0.000000,0.000000
-										Dest Radius=0
-										Cur Dest Move To=0.000000,0.000000
-										Last Neg Dist=0
-										NumTimesLostGound=0
-										Sequence=Walk
-										Planed Path For=
-									}
-									Done action=CMultipleActionsAction
-									{
-										Action=Array
-										{
-											Item Count=2
-											Action=CSendAIDoneMessage
-											{
-												Target=$Trigger
-											}
-											Action=CIfAction
-											{
-												If=CIsAliveAction
-												{
-													Name To Check For=Bonecaller Herald
-													Desired Minimum Count=1
-												}
-												Then=CIfAction
-												{
-													If=CNotAction
-													{
-														Action=CCheckExistenceAction
-														{
-															Name To Check For=Fixt herald spoke
-															Desired Minimum Count=1
-														}
-													}
-													Then=CMultipleActionsAction
-													{
-														Action=Array
-														{
-															Item Count=2
-															Action=CActivateAction
-															{
-																Target Name=Fixt herald spoke
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDisplayDialogTreeAction
-															{
-																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-																Node ID=203 the herald at the door
-																Speaker=Bonecaller Herald
-																Player Being Spoken To=Player1
-															}
-														}
-													}
-													Else=
-													Return failure if the If failes=0
-												}
-												Else=
-												Return failure if the If failes=0
-											}
-										}
-									}
-									Run=0
-									Make New Home=0
-									Play Ratio=0
-									Time To Try To Move=0
-									Set Facing Angle=0
-									Turn Sequence Name=Idle
-									Facing Angle=CEntityBehaviorTurnToAngle
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-									}
-									Need to Call Start=1
-								}
-								Original AI Type=CSkeletonAI
-								Completion Message to wait for=AI Done
-								Suppress can't assign error=1
-							}
-							Action=CSetDamagedScriptActionAction
-							{
-								New Damaged Action=CIfAction
-								{
-									If=CCheckCategoryAction
-									{
-										Target Name=$Instigator
-										Category to check for=Player,Player Friend,Player Shot
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald struck
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald struck
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CTriggerRelayAction
-												{
-													Relay Name=Fixt herald refused
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Target Name=$Instigator
-							}
-							Action=CDelayAction
-							{
-								Next Action=CIfAction
-								{
-									If=CIsAliveAction
-									{
-										Name To Check For=Bonecaller Herald
-										Desired Minimum Count=1
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CSendAIDoneMessage
-												{
-													Target=Bonecaller Herald
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Delay=12
-								Plus or Minus=0
-								Forget Trigger=0
-							}
-						}
-					}
-					New Facing Angle=Any Direction
-					Angle Variation=0.785398
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Enemy Generator Spot
-			Position X=7740
-			Position Y=4388
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 2
-			Child List=
-			Visible=0
-			Collideable=0
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=1
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CTouchingOvalTriggerAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Trigger Only Once=0
-					Was Triggered=0
-					Auto-Flip Switch=1
-					Trigge Must Have HP=0
-					Triggered By Anything=0
-					Triggered By Players=1
-					Triggered By Player Friends=0
-					Triggered By Enemies=0
-					Triggered By Projectiles=0
-					Triggered By Companions=0
-					Triggered By Name=
-					Enter Action=CIfAction
-					{
-						If=CNotAction
-						{
-							Action=CCheckExistenceAction
-							{
-								Name To Check For=Fixt Bonecaller has turned
-								Desired Minimum Count=1
-							}
-						}
-						Then=CIfAction
-						{
-							If=CNotAction
-							{
-								Action=CCheckExistenceAction
-								{
-									Name To Check For=Fixt Bonecaller fallen
-									Desired Minimum Count=1
-								}
-							}
-							Then=CIfAction
-							{
-								If=CNotAction
-								{
-									Action=CCheckExistenceAction
-									{
-										Name To Check For=Fixt hill quiet
-										Desired Minimum Count=1
-									}
-								}
-								Then=CIfAction
-								{
-									If=CNotAction
-									{
-										Action=CCheckExistenceAction
-										{
-											Name To Check For=Fixt sworn to the Bonecaller
-											Desired Minimum Count=1
-										}
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt Inquisition writ
-												Desired Minimum Count=1
-											}
-										}
-										Then=CIfAction
-										{
-											If=CNotAction
-											{
-												Action=CCheckExistenceAction
-												{
-													Name To Check For=Fixt herald met
-													Desired Minimum Count=1
-												}
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=5
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald met
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CBeginNonInteractiveSequenceAction
-													{
-														Options=CNonInteractiveSequence
-														{
-															Pause Characters=1
-															Disable Player Controls=1
-															Can Fast Forward=0
-														}
-													}
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald ring 2 herald
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CPrintCombatTextAction
-													{
-														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
-														Character to show text to=Player1
-														Emphasize=1
-														Suppress Duplicates=0
-													}
-													Action=CDelayAction
-													{
-														Next Action=CMultipleActionsAction
-														{
-															Action=Array
-															{
-																Item Count=3
-																Action=CRemoveAIAction
-																{
-																	Target Name=Bonecaller Herald
-																	AI=CAIAttractCamera
-																	Delay Between Removes=0
-																}
-																Action=CRemoveCategoryAction
-																{
-																	Target Name=Bonecaller Herald
-																	Categories To Remove=NonInteractiveSequence Actor
-																}
-																Action=CDelayAction
-																{
-																	Next Action=CEndNonInteractiveSequenceAction
-																	{
-																	}
-																	Delay=0.2
-																	Plus or Minus=0
-																	Forget Trigger=0
-																}
-															}
-														}
-														Delay=45
-														Plus or Minus=0
-														Forget Trigger=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Else=
-								Return failure if the If failes=0
-							}
-							Else=
-							Return failure if the If failes=0
-						}
-						Else=
-						Return failure if the If failes=0
-					}
-					Exit Action=
-					Repeat Action=
-					Repeat Every=0
-					Touching LayerPart=
-					Next Repeat Time=0
-					X Radius=400
-					YX Ratio=0.712766
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Trigger Icon, Proximity
-			Position X=7846
-			Position Y=4577
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 3 herald
-			Child List=
-			Visible=0
-			Collideable=1
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=0
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CGeneratorAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Already Generated=0
-					Area=COvalGeneratorArea
-					{
-						Radius=11
-					}
-					Has Started Generating=0
-					Groups=Array
-					{
-						Item Count=1
-						Group=CGeneratorAIGroup
-						{
-							Max Party Mojo=40
-							Quantity to generate min=1
-							Quantity to generate max=1
-							Things to Generate=Array
-							{
-								Item Count=1
-								Thing to Generate=CSpawnableCannedEntity
-								{
-									Weight=1
-									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
-								}
-							}
-						}
-					}
-					New Name=Bonecaller Herald
-					Remove Default AIs=0
-					AIs to Add=Array
-					{
-						Item Count=0
-					}
-					Canned AIs to Add=Array
-					{
-						Item Count=0
-					}
-					After Action=CMultipleActionsAction
-					{
-						Action=Array
-						{
-							Item Count=9
-							Action=CSetTargetTypeAction
-							{
-								Entity Name=$Instigator
-								Name To Target=
-								Valid Targets=
-							}
-							Action=CRemoveCategoryAction
-							{
-								Target Name=$Instigator
-								Categories To Remove=Enemy
-							}
-							Action=CRemoveAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								Delay Between Removes=0
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								{
-									Marked For Deletion=0
-									Publisher=
-									Trigger Only Once=1
-									Was Triggered=0
-									Auto-Flip Switch=1
-									Trigge Must Have HP=0
-									Triggered By Anything=0
-									Triggered By Players=1
-									Triggered By Player Friends=0
-									Triggered By Enemies=0
-									Triggered By Projectiles=0
-									Triggered By Companions=0
-									Triggered By Name=
-									Interaction Description=
-									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
-									Action=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=2
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									X Radius=120
-									Attacker Range Modifier=0
-									YX Ratio=0.712766
-									Highlight Self Time=0
-									Highlight Until Clicked=0
-									Is Locked=0
-									Allow Interact If Has Target=1
-									Lock Pick Adjustment=0
-									Inventory item to use as key=Inventory Items/!None
-									Is Bussy Talking=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAddCategoryAction
-							{
-								Target Name=$Instigator
-								Categories to add=NonInteractiveSequence Actor
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIAttractCamera
-								{
-									Marked For Deletion=0
-									Publisher=
-									Camera Arrived Action=
-									Disable Self When Camera Arrives=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAssignTemporaryTaskAction
-							{
-								Target=Bonecaller Herald
-								Temporary Task AI=CGoToAI
-								{
-									Marked For Deletion=0
-									Publisher=
-									Destination=Player1
-									Offset=0.000000,-90.000000
-									Starting Action=
-									Finished=0
-									Move Finished=0
-									Failed Path=0
-									Target Was Set By Goto AI=0
-									Move Behavior=CEntityBehaviorMoveToPos
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-										Idle Behavior=CEntityBehaviorIdle
-										{
-											Num Seconds=1
-											Seconds Have Transitioned=0
-											Override Fidget Options=
-											Current Fidget Data=
-											Time Until Next Fidget=0
-											Fidgeting=0
-										}
-										Play Ratio=1
-										Smooth Turning=0
-										Do Path Finding=1
-										Finished=1
-										Failed Last Path=0
-										Idle Begin Called=0
-										Move To Rate=0
-										CurTargetNormalX=0
-										CurTargetNormalY=0
-										Path Finding Params=CWayPointPath
-										{
-											Start Point=0,0
-											End Point=0,0
-											Length=0
-											Max Dist To Travel=0
-											Num Failed Paths=0
-											Max Failed Paths=0
-											Pos To Move Index=0
-											Dist So Far=0
-											Path=
-										}
-										Pos Moving From=0.000000,0.000000
-										Final Dest=0.000000,0.000000
-										Dest Radius=0
-										Cur Dest Move To=0.000000,0.000000
-										Last Neg Dist=0
-										NumTimesLostGound=0
-										Sequence=Walk
-										Planed Path For=
-									}
-									Done action=CMultipleActionsAction
-									{
-										Action=Array
-										{
-											Item Count=2
-											Action=CSendAIDoneMessage
-											{
-												Target=$Trigger
-											}
-											Action=CIfAction
-											{
-												If=CIsAliveAction
-												{
-													Name To Check For=Bonecaller Herald
-													Desired Minimum Count=1
-												}
-												Then=CIfAction
-												{
-													If=CNotAction
-													{
-														Action=CCheckExistenceAction
-														{
-															Name To Check For=Fixt herald spoke
-															Desired Minimum Count=1
-														}
-													}
-													Then=CMultipleActionsAction
-													{
-														Action=Array
-														{
-															Item Count=2
-															Action=CActivateAction
-															{
-																Target Name=Fixt herald spoke
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDisplayDialogTreeAction
-															{
-																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-																Node ID=203 the herald at the door
-																Speaker=Bonecaller Herald
-																Player Being Spoken To=Player1
-															}
-														}
-													}
-													Else=
-													Return failure if the If failes=0
-												}
-												Else=
-												Return failure if the If failes=0
-											}
-										}
-									}
-									Run=0
-									Make New Home=0
-									Play Ratio=0
-									Time To Try To Move=0
-									Set Facing Angle=0
-									Turn Sequence Name=Idle
-									Facing Angle=CEntityBehaviorTurnToAngle
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-									}
-									Need to Call Start=1
-								}
-								Original AI Type=CSkeletonAI
-								Completion Message to wait for=AI Done
-								Suppress can't assign error=1
-							}
-							Action=CSetDamagedScriptActionAction
-							{
-								New Damaged Action=CIfAction
-								{
-									If=CCheckCategoryAction
-									{
-										Target Name=$Instigator
-										Category to check for=Player,Player Friend,Player Shot
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald struck
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald struck
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CTriggerRelayAction
-												{
-													Relay Name=Fixt herald refused
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Target Name=$Instigator
-							}
-							Action=CDelayAction
-							{
-								Next Action=CIfAction
-								{
-									If=CIsAliveAction
-									{
-										Name To Check For=Bonecaller Herald
-										Desired Minimum Count=1
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CSendAIDoneMessage
-												{
-													Target=Bonecaller Herald
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Delay=12
-								Plus or Minus=0
-								Forget Trigger=0
-							}
-						}
-					}
-					New Facing Angle=Any Direction
-					Angle Variation=0.785398
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Enemy Generator Spot
-			Position X=7320
-			Position Y=4699
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 3
-			Child List=
-			Visible=0
-			Collideable=0
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=1
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CTouchingOvalTriggerAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Trigger Only Once=0
-					Was Triggered=0
-					Auto-Flip Switch=1
-					Trigge Must Have HP=0
-					Triggered By Anything=0
-					Triggered By Players=1
-					Triggered By Player Friends=0
-					Triggered By Enemies=0
-					Triggered By Projectiles=0
-					Triggered By Companions=0
-					Triggered By Name=
-					Enter Action=CIfAction
-					{
-						If=CNotAction
-						{
-							Action=CCheckExistenceAction
-							{
-								Name To Check For=Fixt Bonecaller has turned
-								Desired Minimum Count=1
-							}
-						}
-						Then=CIfAction
-						{
-							If=CNotAction
-							{
-								Action=CCheckExistenceAction
-								{
-									Name To Check For=Fixt Bonecaller fallen
-									Desired Minimum Count=1
-								}
-							}
-							Then=CIfAction
-							{
-								If=CNotAction
-								{
-									Action=CCheckExistenceAction
-									{
-										Name To Check For=Fixt hill quiet
-										Desired Minimum Count=1
-									}
-								}
-								Then=CIfAction
-								{
-									If=CNotAction
-									{
-										Action=CCheckExistenceAction
-										{
-											Name To Check For=Fixt sworn to the Bonecaller
-											Desired Minimum Count=1
-										}
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt Inquisition writ
-												Desired Minimum Count=1
-											}
-										}
-										Then=CIfAction
-										{
-											If=CNotAction
-											{
-												Action=CCheckExistenceAction
-												{
-													Name To Check For=Fixt herald met
-													Desired Minimum Count=1
-												}
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=5
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald met
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CBeginNonInteractiveSequenceAction
-													{
-														Options=CNonInteractiveSequence
-														{
-															Pause Characters=1
-															Disable Player Controls=1
-															Can Fast Forward=0
-														}
-													}
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald ring 3 herald
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CPrintCombatTextAction
-													{
-														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
-														Character to show text to=Player1
-														Emphasize=1
-														Suppress Duplicates=0
-													}
-													Action=CDelayAction
-													{
-														Next Action=CMultipleActionsAction
-														{
-															Action=Array
-															{
-																Item Count=3
-																Action=CRemoveAIAction
-																{
-																	Target Name=Bonecaller Herald
-																	AI=CAIAttractCamera
-																	Delay Between Removes=0
-																}
-																Action=CRemoveCategoryAction
-																{
-																	Target Name=Bonecaller Herald
-																	Categories To Remove=NonInteractiveSequence Actor
-																}
-																Action=CDelayAction
-																{
-																	Next Action=CEndNonInteractiveSequenceAction
-																	{
-																	}
-																	Delay=0.2
-																	Plus or Minus=0
-																	Forget Trigger=0
-																}
-															}
-														}
-														Delay=45
-														Plus or Minus=0
-														Forget Trigger=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Else=
-								Return failure if the If failes=0
-							}
-							Else=
-							Return failure if the If failes=0
-						}
-						Else=
-						Return failure if the If failes=0
-					}
-					Exit Action=
-					Repeat Action=
-					Repeat Every=0
-					Touching LayerPart=
-					Next Repeat Time=0
-					X Radius=400
-					YX Ratio=0.712766
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Trigger Icon, Proximity
-			Position X=7386
-			Position Y=4767
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 4 herald
-			Child List=
-			Visible=0
-			Collideable=1
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=0
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CGeneratorAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Already Generated=0
-					Area=COvalGeneratorArea
-					{
-						Radius=11
-					}
-					Has Started Generating=0
-					Groups=Array
-					{
-						Item Count=1
-						Group=CGeneratorAIGroup
-						{
-							Max Party Mojo=40
-							Quantity to generate min=1
-							Quantity to generate max=1
-							Things to Generate=Array
-							{
-								Item Count=1
-								Thing to Generate=CSpawnableCannedEntity
-								{
-									Weight=1
-									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
-								}
-							}
-						}
-					}
-					New Name=Bonecaller Herald
-					Remove Default AIs=0
-					AIs to Add=Array
-					{
-						Item Count=0
-					}
-					Canned AIs to Add=Array
-					{
-						Item Count=0
-					}
-					After Action=CMultipleActionsAction
-					{
-						Action=Array
-						{
-							Item Count=9
-							Action=CSetTargetTypeAction
-							{
-								Entity Name=$Instigator
-								Name To Target=
-								Valid Targets=
-							}
-							Action=CRemoveCategoryAction
-							{
-								Target Name=$Instigator
-								Categories To Remove=Enemy
-							}
-							Action=CRemoveAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								Delay Between Removes=0
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								{
-									Marked For Deletion=0
-									Publisher=
-									Trigger Only Once=1
-									Was Triggered=0
-									Auto-Flip Switch=1
-									Trigge Must Have HP=0
-									Triggered By Anything=0
-									Triggered By Players=1
-									Triggered By Player Friends=0
-									Triggered By Enemies=0
-									Triggered By Projectiles=0
-									Triggered By Companions=0
-									Triggered By Name=
-									Interaction Description=
-									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
-									Action=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=2
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									X Radius=120
-									Attacker Range Modifier=0
-									YX Ratio=0.712766
-									Highlight Self Time=0
-									Highlight Until Clicked=0
-									Is Locked=0
-									Allow Interact If Has Target=1
-									Lock Pick Adjustment=0
-									Inventory item to use as key=Inventory Items/!None
-									Is Bussy Talking=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAddCategoryAction
-							{
-								Target Name=$Instigator
-								Categories to add=NonInteractiveSequence Actor
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIAttractCamera
-								{
-									Marked For Deletion=0
-									Publisher=
-									Camera Arrived Action=
-									Disable Self When Camera Arrives=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAssignTemporaryTaskAction
-							{
-								Target=Bonecaller Herald
-								Temporary Task AI=CGoToAI
-								{
-									Marked For Deletion=0
-									Publisher=
-									Destination=Player1
-									Offset=0.000000,-90.000000
-									Starting Action=
-									Finished=0
-									Move Finished=0
-									Failed Path=0
-									Target Was Set By Goto AI=0
-									Move Behavior=CEntityBehaviorMoveToPos
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-										Idle Behavior=CEntityBehaviorIdle
-										{
-											Num Seconds=1
-											Seconds Have Transitioned=0
-											Override Fidget Options=
-											Current Fidget Data=
-											Time Until Next Fidget=0
-											Fidgeting=0
-										}
-										Play Ratio=1
-										Smooth Turning=0
-										Do Path Finding=1
-										Finished=1
-										Failed Last Path=0
-										Idle Begin Called=0
-										Move To Rate=0
-										CurTargetNormalX=0
-										CurTargetNormalY=0
-										Path Finding Params=CWayPointPath
-										{
-											Start Point=0,0
-											End Point=0,0
-											Length=0
-											Max Dist To Travel=0
-											Num Failed Paths=0
-											Max Failed Paths=0
-											Pos To Move Index=0
-											Dist So Far=0
-											Path=
-										}
-										Pos Moving From=0.000000,0.000000
-										Final Dest=0.000000,0.000000
-										Dest Radius=0
-										Cur Dest Move To=0.000000,0.000000
-										Last Neg Dist=0
-										NumTimesLostGound=0
-										Sequence=Walk
-										Planed Path For=
-									}
-									Done action=CMultipleActionsAction
-									{
-										Action=Array
-										{
-											Item Count=2
-											Action=CSendAIDoneMessage
-											{
-												Target=$Trigger
-											}
-											Action=CIfAction
-											{
-												If=CIsAliveAction
-												{
-													Name To Check For=Bonecaller Herald
-													Desired Minimum Count=1
-												}
-												Then=CIfAction
-												{
-													If=CNotAction
-													{
-														Action=CCheckExistenceAction
-														{
-															Name To Check For=Fixt herald spoke
-															Desired Minimum Count=1
-														}
-													}
-													Then=CMultipleActionsAction
-													{
-														Action=Array
-														{
-															Item Count=2
-															Action=CActivateAction
-															{
-																Target Name=Fixt herald spoke
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDisplayDialogTreeAction
-															{
-																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-																Node ID=203 the herald at the door
-																Speaker=Bonecaller Herald
-																Player Being Spoken To=Player1
-															}
-														}
-													}
-													Else=
-													Return failure if the If failes=0
-												}
-												Else=
-												Return failure if the If failes=0
-											}
-										}
-									}
-									Run=0
-									Make New Home=0
-									Play Ratio=0
-									Time To Try To Move=0
-									Set Facing Angle=0
-									Turn Sequence Name=Idle
-									Facing Angle=CEntityBehaviorTurnToAngle
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-									}
-									Need to Call Start=1
-								}
-								Original AI Type=CSkeletonAI
-								Completion Message to wait for=AI Done
-								Suppress can't assign error=1
-							}
-							Action=CSetDamagedScriptActionAction
-							{
-								New Damaged Action=CIfAction
-								{
-									If=CCheckCategoryAction
-									{
-										Target Name=$Instigator
-										Category to check for=Player,Player Friend,Player Shot
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald struck
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald struck
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CTriggerRelayAction
-												{
-													Relay Name=Fixt herald refused
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Target Name=$Instigator
-							}
-							Action=CDelayAction
-							{
-								Next Action=CIfAction
-								{
-									If=CIsAliveAction
-									{
-										Name To Check For=Bonecaller Herald
-										Desired Minimum Count=1
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CSendAIDoneMessage
-												{
-													Target=Bonecaller Herald
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Delay=12
-								Plus or Minus=0
-								Forget Trigger=0
-							}
-						}
-					}
-					New Facing Angle=Any Direction
-					Angle Variation=0.785398
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Enemy Generator Spot
-			Position X=6953
-			Position Y=4716
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 4
-			Child List=
-			Visible=0
-			Collideable=0
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=1
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CTouchingOvalTriggerAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Trigger Only Once=0
-					Was Triggered=0
-					Auto-Flip Switch=1
-					Trigge Must Have HP=0
-					Triggered By Anything=0
-					Triggered By Players=1
-					Triggered By Player Friends=0
-					Triggered By Enemies=0
-					Triggered By Projectiles=0
-					Triggered By Companions=0
-					Triggered By Name=
-					Enter Action=CIfAction
-					{
-						If=CNotAction
-						{
-							Action=CCheckExistenceAction
-							{
-								Name To Check For=Fixt Bonecaller has turned
-								Desired Minimum Count=1
-							}
-						}
-						Then=CIfAction
-						{
-							If=CNotAction
-							{
-								Action=CCheckExistenceAction
-								{
-									Name To Check For=Fixt Bonecaller fallen
-									Desired Minimum Count=1
-								}
-							}
-							Then=CIfAction
-							{
-								If=CNotAction
-								{
-									Action=CCheckExistenceAction
-									{
-										Name To Check For=Fixt hill quiet
-										Desired Minimum Count=1
-									}
-								}
-								Then=CIfAction
-								{
-									If=CNotAction
-									{
-										Action=CCheckExistenceAction
-										{
-											Name To Check For=Fixt sworn to the Bonecaller
-											Desired Minimum Count=1
-										}
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt Inquisition writ
-												Desired Minimum Count=1
-											}
-										}
-										Then=CIfAction
-										{
-											If=CNotAction
-											{
-												Action=CCheckExistenceAction
-												{
-													Name To Check For=Fixt herald met
-													Desired Minimum Count=1
-												}
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=5
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald met
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CBeginNonInteractiveSequenceAction
-													{
-														Options=CNonInteractiveSequence
-														{
-															Pause Characters=1
-															Disable Player Controls=1
-															Can Fast Forward=0
-														}
-													}
-													Action=CActivateAction
-													{
-														Target Name=Fixt herald ring 4 herald
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CPrintCombatTextAction
-													{
-														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
-														Character to show text to=Player1
-														Emphasize=1
-														Suppress Duplicates=0
-													}
-													Action=CDelayAction
-													{
-														Next Action=CMultipleActionsAction
-														{
-															Action=Array
-															{
-																Item Count=3
-																Action=CRemoveAIAction
-																{
-																	Target Name=Bonecaller Herald
-																	AI=CAIAttractCamera
-																	Delay Between Removes=0
-																}
-																Action=CRemoveCategoryAction
-																{
-																	Target Name=Bonecaller Herald
-																	Categories To Remove=NonInteractiveSequence Actor
-																}
-																Action=CDelayAction
-																{
-																	Next Action=CEndNonInteractiveSequenceAction
-																	{
-																	}
-																	Delay=0.2
-																	Plus or Minus=0
-																	Forget Trigger=0
-																}
-															}
-														}
-														Delay=45
-														Plus or Minus=0
-														Forget Trigger=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Else=
-								Return failure if the If failes=0
-							}
-							Else=
-							Return failure if the If failes=0
-						}
-						Else=
-						Return failure if the If failes=0
-					}
-					Exit Action=
-					Repeat Action=
-					Repeat Every=0
-					Touching LayerPart=
-					Next Repeat Time=0
-					X Radius=400
-					YX Ratio=0.712766
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Trigger Icon, Proximity
-			Position X=6926
-			Position Y=4577
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt herald ring 5 herald
-			Child List=
-			Visible=0
-			Collideable=1
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=0
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CGeneratorAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Already Generated=0
-					Area=COvalGeneratorArea
-					{
-						Radius=11
-					}
-					Has Started Generating=0
-					Groups=Array
-					{
-						Item Count=1
-						Group=CGeneratorAIGroup
-						{
-							Max Party Mojo=40
-							Quantity to generate min=1
-							Quantity to generate max=1
-							Things to Generate=Array
-							{
-								Item Count=1
-								Thing to Generate=CSpawnableCannedEntity
-								{
-									Weight=1
-									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
-								}
-							}
-						}
-					}
-					New Name=Bonecaller Herald
-					Remove Default AIs=0
-					AIs to Add=Array
-					{
-						Item Count=0
-					}
-					Canned AIs to Add=Array
-					{
-						Item Count=0
-					}
-					After Action=CMultipleActionsAction
-					{
-						Action=Array
-						{
-							Item Count=9
-							Action=CSetTargetTypeAction
-							{
-								Entity Name=$Instigator
-								Name To Target=
-								Valid Targets=
-							}
-							Action=CRemoveCategoryAction
-							{
-								Target Name=$Instigator
-								Categories To Remove=Enemy
-							}
-							Action=CRemoveAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								Delay Between Removes=0
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIInteractionSpecifier
-								{
-									Marked For Deletion=0
-									Publisher=
-									Trigger Only Once=1
-									Was Triggered=0
-									Auto-Flip Switch=1
-									Trigge Must Have HP=0
-									Triggered By Anything=0
-									Triggered By Players=1
-									Triggered By Player Friends=0
-									Triggered By Enemies=0
-									Triggered By Projectiles=0
-									Triggered By Companions=0
-									Triggered By Name=
-									Interaction Description=
-									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
-									Action=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=2
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									X Radius=120
-									Attacker Range Modifier=0
-									YX Ratio=0.712766
-									Highlight Self Time=0
-									Highlight Until Clicked=0
-									Is Locked=0
-									Allow Interact If Has Target=1
-									Lock Pick Adjustment=0
-									Inventory item to use as key=Inventory Items/!None
-									Is Bussy Talking=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAddCategoryAction
-							{
-								Target Name=$Instigator
-								Categories to add=NonInteractiveSequence Actor
-							}
-							Action=CAddAIAction
-							{
-								Target Name=$Instigator
-								AI=CAIAttractCamera
-								{
-									Marked For Deletion=0
-									Publisher=
-									Camera Arrived Action=
-									Disable Self When Camera Arrives=0
-								}
-								Delay Between Adds=0
-							}
-							Action=CAssignTemporaryTaskAction
-							{
-								Target=Bonecaller Herald
-								Temporary Task AI=CGoToAI
-								{
-									Marked For Deletion=0
-									Publisher=
-									Destination=Player1
-									Offset=0.000000,-90.000000
-									Starting Action=
-									Finished=0
-									Move Finished=0
-									Failed Path=0
-									Target Was Set By Goto AI=0
-									Move Behavior=CEntityBehaviorMoveToPos
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-										Idle Behavior=CEntityBehaviorIdle
-										{
-											Num Seconds=1
-											Seconds Have Transitioned=0
-											Override Fidget Options=
-											Current Fidget Data=
-											Time Until Next Fidget=0
-											Fidgeting=0
-										}
-										Play Ratio=1
-										Smooth Turning=0
-										Do Path Finding=1
-										Finished=1
-										Failed Last Path=0
-										Idle Begin Called=0
-										Move To Rate=0
-										CurTargetNormalX=0
-										CurTargetNormalY=0
-										Path Finding Params=CWayPointPath
-										{
-											Start Point=0,0
-											End Point=0,0
-											Length=0
-											Max Dist To Travel=0
-											Num Failed Paths=0
-											Max Failed Paths=0
-											Pos To Move Index=0
-											Dist So Far=0
-											Path=
-										}
-										Pos Moving From=0.000000,0.000000
-										Final Dest=0.000000,0.000000
-										Dest Radius=0
-										Cur Dest Move To=0.000000,0.000000
-										Last Neg Dist=0
-										NumTimesLostGound=0
-										Sequence=Walk
-										Planed Path For=
-									}
-									Done action=CMultipleActionsAction
-									{
-										Action=Array
-										{
-											Item Count=2
-											Action=CSendAIDoneMessage
-											{
-												Target=$Trigger
-											}
-											Action=CIfAction
-											{
-												If=CIsAliveAction
-												{
-													Name To Check For=Bonecaller Herald
-													Desired Minimum Count=1
-												}
-												Then=CIfAction
-												{
-													If=CNotAction
-													{
-														Action=CCheckExistenceAction
-														{
-															Name To Check For=Fixt herald spoke
-															Desired Minimum Count=1
-														}
-													}
-													Then=CMultipleActionsAction
-													{
-														Action=Array
-														{
-															Item Count=2
-															Action=CActivateAction
-															{
-																Target Name=Fixt herald spoke
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDisplayDialogTreeAction
-															{
-																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-																Node ID=203 the herald at the door
-																Speaker=Bonecaller Herald
-																Player Being Spoken To=Player1
-															}
-														}
-													}
-													Else=
-													Return failure if the If failes=0
-												}
-												Else=
-												Return failure if the If failes=0
-											}
-										}
-									}
-									Run=0
-									Make New Home=0
-									Play Ratio=0
-									Time To Try To Move=0
-									Set Facing Angle=0
-									Turn Sequence Name=Idle
-									Facing Angle=CEntityBehaviorTurnToAngle
-									{
-										Old Stationary Flag=0
-										Angle To Turn To=0
-										Facing Backwards=0
-									}
-									Need to Call Start=1
-								}
-								Original AI Type=CSkeletonAI
-								Completion Message to wait for=AI Done
-								Suppress can't assign error=1
-							}
-							Action=CSetDamagedScriptActionAction
-							{
-								New Damaged Action=CIfAction
-								{
-									If=CCheckCategoryAction
-									{
-										Target Name=$Instigator
-										Category to check for=Player,Player Friend,Player Shot
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald struck
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald struck
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CTriggerRelayAction
-												{
-													Relay Name=Fixt herald refused
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Target Name=$Instigator
-							}
-							Action=CDelayAction
-							{
-								Next Action=CIfAction
-								{
-									If=CIsAliveAction
-									{
-										Name To Check For=Bonecaller Herald
-										Desired Minimum Count=1
-									}
-									Then=CIfAction
-									{
-										If=CNotAction
-										{
-											Action=CCheckExistenceAction
-											{
-												Name To Check For=Fixt herald spoke
-												Desired Minimum Count=1
-											}
-										}
-										Then=CMultipleActionsAction
-										{
-											Action=Array
-											{
-												Item Count=3
-												Action=CActivateAction
-												{
-													Target Name=Fixt herald spoke
-													Play Activate Sound=0
-													Delay Between Activations=0
-													Warp Behavior=
-												}
-												Action=CSendAIDoneMessage
-												{
-													Target=Bonecaller Herald
-												}
-												Action=CDisplayDialogTreeAction
-												{
-													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-													Node ID=203 the herald at the door
-													Speaker=Bonecaller Herald
-													Player Being Spoken To=Player1
-												}
-											}
-										}
-										Else=
-										Return failure if the If failes=0
-									}
-									Else=
-									Return failure if the If failes=0
-								}
-								Delay=12
-								Plus or Minus=0
-								Forget Trigger=0
-							}
-						}
-					}
-					New Facing Angle=Any Direction
-					Angle Variation=0.785398
-				}
-			}
-			Category=
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Enemy Generator Spot
-			Position X=6938
-			Position Y=4051
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
 			Name=Fixt herald ring 5
 			Child List=
 			Visible=0
@@ -2561,7 +290,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt herald ring 5 herald
+														Target Name=Fixt herald ring 6 herald
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -2641,8 +370,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Trigger Icon, Proximity
-			Position X=6736
-			Position Y=4117
+			Position X=7386
+			Position Y=5317
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -3058,8 +787,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=6823
-			Position Y=3905
+			Position X=6780
+			Position Y=5563
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -3259,15 +988,216 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Trigger Icon, Proximity
-			Position X=6926
-			Position Y=3657
+			Position X=6927
+			Position Y=5226
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt herald ring 7 herald
+			Name=Fixt herald ring 7
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 6 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6537
+			Position Y=4966
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 8 herald
 			Child List=
 			Visible=0
 			Collideable=1
@@ -3676,15 +1606,15 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=7418
-			Position Y=3507
+			Position X=6266
+			Position Y=4482
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt herald ring 7
+			Name=Fixt herald ring 8
 			Child List=
 			Visible=0
 			Collideable=0
@@ -3797,7 +1727,3097 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt herald ring 7 herald
+														Target Name=Fixt herald ring 8 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6277
+			Position Y=4576
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 9 herald
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
+								}
+							}
+						}
+					}
+					New Name=Bonecaller Herald
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=$Instigator
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=1
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
+									Action=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=2
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									X Radius=120
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=NonInteractiveSequence Actor
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=Bonecaller Herald
+								Temporary Task AI=CGoToAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Destination=Player1
+									Offset=0.000000,-90.000000
+									Starting Action=
+									Finished=0
+									Move Finished=0
+									Failed Path=0
+									Target Was Set By Goto AI=0
+									Move Behavior=CEntityBehaviorMoveToPos
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+										Idle Behavior=CEntityBehaviorIdle
+										{
+											Num Seconds=1
+											Seconds Have Transitioned=0
+											Override Fidget Options=
+											Current Fidget Data=
+											Time Until Next Fidget=0
+											Fidgeting=0
+										}
+										Play Ratio=1
+										Smooth Turning=0
+										Do Path Finding=1
+										Finished=1
+										Failed Last Path=0
+										Idle Begin Called=0
+										Move To Rate=0
+										CurTargetNormalX=0
+										CurTargetNormalY=0
+										Path Finding Params=CWayPointPath
+										{
+											Start Point=0,0
+											End Point=0,0
+											Length=0
+											Max Dist To Travel=0
+											Num Failed Paths=0
+											Max Failed Paths=0
+											Pos To Move Index=0
+											Dist So Far=0
+											Path=
+										}
+										Pos Moving From=0.000000,0.000000
+										Final Dest=0.000000,0.000000
+										Dest Radius=0
+										Cur Dest Move To=0.000000,0.000000
+										Last Neg Dist=0
+										NumTimesLostGound=0
+										Sequence=Walk
+										Planed Path For=
+									}
+									Done action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSendAIDoneMessage
+											{
+												Target=$Trigger
+											}
+											Action=CIfAction
+											{
+												If=CIsAliveAction
+												{
+													Name To Check For=Bonecaller Herald
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt herald spoke
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CActivateAction
+															{
+																Target Name=Fixt herald spoke
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=203 the herald at the door
+																Speaker=Bonecaller Herald
+																Player Being Spoken To=Player1
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+									Run=0
+									Make New Home=0
+									Play Ratio=0
+									Time To Try To Move=0
+									Set Facing Angle=0
+									Turn Sequence Name=Idle
+									Facing Angle=CEntityBehaviorTurnToAngle
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+									}
+									Need to Call Start=1
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=1
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald struck
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald struck
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt herald refused
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CIfAction
+								{
+									If=CIsAliveAction
+									{
+										Name To Check For=Bonecaller Herald
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CSendAIDoneMessage
+												{
+													Target=Bonecaller Herald
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Delay=12
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=6115
+			Position Y=4353
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 9
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 9 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6186
+			Position Y=4117
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 10 herald
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
+								}
+							}
+						}
+					}
+					New Name=Bonecaller Herald
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=$Instigator
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=1
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
+									Action=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=2
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									X Radius=120
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=NonInteractiveSequence Actor
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=Bonecaller Herald
+								Temporary Task AI=CGoToAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Destination=Player1
+									Offset=0.000000,-90.000000
+									Starting Action=
+									Finished=0
+									Move Finished=0
+									Failed Path=0
+									Target Was Set By Goto AI=0
+									Move Behavior=CEntityBehaviorMoveToPos
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+										Idle Behavior=CEntityBehaviorIdle
+										{
+											Num Seconds=1
+											Seconds Have Transitioned=0
+											Override Fidget Options=
+											Current Fidget Data=
+											Time Until Next Fidget=0
+											Fidgeting=0
+										}
+										Play Ratio=1
+										Smooth Turning=0
+										Do Path Finding=1
+										Finished=1
+										Failed Last Path=0
+										Idle Begin Called=0
+										Move To Rate=0
+										CurTargetNormalX=0
+										CurTargetNormalY=0
+										Path Finding Params=CWayPointPath
+										{
+											Start Point=0,0
+											End Point=0,0
+											Length=0
+											Max Dist To Travel=0
+											Num Failed Paths=0
+											Max Failed Paths=0
+											Pos To Move Index=0
+											Dist So Far=0
+											Path=
+										}
+										Pos Moving From=0.000000,0.000000
+										Final Dest=0.000000,0.000000
+										Dest Radius=0
+										Cur Dest Move To=0.000000,0.000000
+										Last Neg Dist=0
+										NumTimesLostGound=0
+										Sequence=Walk
+										Planed Path For=
+									}
+									Done action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSendAIDoneMessage
+											{
+												Target=$Trigger
+											}
+											Action=CIfAction
+											{
+												If=CIsAliveAction
+												{
+													Name To Check For=Bonecaller Herald
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt herald spoke
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CActivateAction
+															{
+																Target Name=Fixt herald spoke
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=203 the herald at the door
+																Speaker=Bonecaller Herald
+																Player Being Spoken To=Player1
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+									Run=0
+									Make New Home=0
+									Play Ratio=0
+									Time To Try To Move=0
+									Set Facing Angle=0
+									Turn Sequence Name=Idle
+									Facing Angle=CEntityBehaviorTurnToAngle
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+									}
+									Need to Call Start=1
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=1
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald struck
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald struck
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt herald refused
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CIfAction
+								{
+									If=CIsAliveAction
+									{
+										Name To Check For=Bonecaller Herald
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CSendAIDoneMessage
+												{
+													Target=Bonecaller Herald
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Delay=12
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=6305
+			Position Y=3400
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 10
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 10 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6277
+			Position Y=3658
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 11 herald
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
+								}
+							}
+						}
+					}
+					New Name=Bonecaller Herald
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=$Instigator
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=1
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
+									Action=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=2
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									X Radius=120
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=NonInteractiveSequence Actor
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=Bonecaller Herald
+								Temporary Task AI=CGoToAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Destination=Player1
+									Offset=0.000000,-90.000000
+									Starting Action=
+									Finished=0
+									Move Finished=0
+									Failed Path=0
+									Target Was Set By Goto AI=0
+									Move Behavior=CEntityBehaviorMoveToPos
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+										Idle Behavior=CEntityBehaviorIdle
+										{
+											Num Seconds=1
+											Seconds Have Transitioned=0
+											Override Fidget Options=
+											Current Fidget Data=
+											Time Until Next Fidget=0
+											Fidgeting=0
+										}
+										Play Ratio=1
+										Smooth Turning=0
+										Do Path Finding=1
+										Finished=1
+										Failed Last Path=0
+										Idle Begin Called=0
+										Move To Rate=0
+										CurTargetNormalX=0
+										CurTargetNormalY=0
+										Path Finding Params=CWayPointPath
+										{
+											Start Point=0,0
+											End Point=0,0
+											Length=0
+											Max Dist To Travel=0
+											Num Failed Paths=0
+											Max Failed Paths=0
+											Pos To Move Index=0
+											Dist So Far=0
+											Path=
+										}
+										Pos Moving From=0.000000,0.000000
+										Final Dest=0.000000,0.000000
+										Dest Radius=0
+										Cur Dest Move To=0.000000,0.000000
+										Last Neg Dist=0
+										NumTimesLostGound=0
+										Sequence=Walk
+										Planed Path For=
+									}
+									Done action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSendAIDoneMessage
+											{
+												Target=$Trigger
+											}
+											Action=CIfAction
+											{
+												If=CIsAliveAction
+												{
+													Name To Check For=Bonecaller Herald
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt herald spoke
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CActivateAction
+															{
+																Target Name=Fixt herald spoke
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=203 the herald at the door
+																Speaker=Bonecaller Herald
+																Player Being Spoken To=Player1
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+									Run=0
+									Make New Home=0
+									Play Ratio=0
+									Time To Try To Move=0
+									Set Facing Angle=0
+									Turn Sequence Name=Idle
+									Facing Angle=CEntityBehaviorTurnToAngle
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+									}
+									Need to Call Start=1
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=1
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald struck
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald struck
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt herald refused
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CIfAction
+								{
+									If=CIsAliveAction
+									{
+										Name To Check For=Bonecaller Herald
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CSendAIDoneMessage
+												{
+													Target=Bonecaller Herald
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Delay=12
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=6485
+			Position Y=3399
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 11
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 11 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6537
+			Position Y=3268
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 12 herald
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
+								}
+							}
+						}
+					}
+					New Name=Bonecaller Herald
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=$Instigator
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=1
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
+									Action=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=2
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									X Radius=120
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=NonInteractiveSequence Actor
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=Bonecaller Herald
+								Temporary Task AI=CGoToAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Destination=Player1
+									Offset=0.000000,-90.000000
+									Starting Action=
+									Finished=0
+									Move Finished=0
+									Failed Path=0
+									Target Was Set By Goto AI=0
+									Move Behavior=CEntityBehaviorMoveToPos
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+										Idle Behavior=CEntityBehaviorIdle
+										{
+											Num Seconds=1
+											Seconds Have Transitioned=0
+											Override Fidget Options=
+											Current Fidget Data=
+											Time Until Next Fidget=0
+											Fidgeting=0
+										}
+										Play Ratio=1
+										Smooth Turning=0
+										Do Path Finding=1
+										Finished=1
+										Failed Last Path=0
+										Idle Begin Called=0
+										Move To Rate=0
+										CurTargetNormalX=0
+										CurTargetNormalY=0
+										Path Finding Params=CWayPointPath
+										{
+											Start Point=0,0
+											End Point=0,0
+											Length=0
+											Max Dist To Travel=0
+											Num Failed Paths=0
+											Max Failed Paths=0
+											Pos To Move Index=0
+											Dist So Far=0
+											Path=
+										}
+										Pos Moving From=0.000000,0.000000
+										Final Dest=0.000000,0.000000
+										Dest Radius=0
+										Cur Dest Move To=0.000000,0.000000
+										Last Neg Dist=0
+										NumTimesLostGound=0
+										Sequence=Walk
+										Planed Path For=
+									}
+									Done action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSendAIDoneMessage
+											{
+												Target=$Trigger
+											}
+											Action=CIfAction
+											{
+												If=CIsAliveAction
+												{
+													Name To Check For=Bonecaller Herald
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt herald spoke
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CActivateAction
+															{
+																Target Name=Fixt herald spoke
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=203 the herald at the door
+																Speaker=Bonecaller Herald
+																Player Being Spoken To=Player1
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+									Run=0
+									Make New Home=0
+									Play Ratio=0
+									Time To Try To Move=0
+									Set Facing Angle=0
+									Turn Sequence Name=Idle
+									Facing Angle=CEntityBehaviorTurnToAngle
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+									}
+									Need to Call Start=1
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=1
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald struck
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald struck
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt herald refused
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CIfAction
+								{
+									If=CIsAliveAction
+									{
+										Name To Check For=Bonecaller Herald
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CSendAIDoneMessage
+												{
+													Target=Bonecaller Herald
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Delay=12
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=6694
+			Position Y=2880
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 12
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 12 herald
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+													Action=CDelayAction
+													{
+														Next Action=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CRemoveAIAction
+																{
+																	Target Name=Bonecaller Herald
+																	AI=CAIAttractCamera
+																	Delay Between Removes=0
+																}
+																Action=CRemoveCategoryAction
+																{
+																	Target Name=Bonecaller Herald
+																	Categories To Remove=NonInteractiveSequence Actor
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CEndNonInteractiveSequenceAction
+																	{
+																	}
+																	Delay=0.2
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Delay=45
+														Plus or Minus=0
+														Forget Trigger=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=
+					Repeat Every=0
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=400
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=6927
+			Position Y=3008
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 13 herald
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Monster Cans/Fixt Captains/Undead/Bonecaller Herald
+								}
+							}
+						}
+					}
+					New Name=Bonecaller Herald
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=9
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=$Instigator
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=1
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Companions=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTrigger
+									Action=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=2
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									X Radius=120
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=NonInteractiveSequence Actor
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAssignTemporaryTaskAction
+							{
+								Target=Bonecaller Herald
+								Temporary Task AI=CGoToAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Destination=Player1
+									Offset=0.000000,-90.000000
+									Starting Action=
+									Finished=0
+									Move Finished=0
+									Failed Path=0
+									Target Was Set By Goto AI=0
+									Move Behavior=CEntityBehaviorMoveToPos
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+										Idle Behavior=CEntityBehaviorIdle
+										{
+											Num Seconds=1
+											Seconds Have Transitioned=0
+											Override Fidget Options=
+											Current Fidget Data=
+											Time Until Next Fidget=0
+											Fidgeting=0
+										}
+										Play Ratio=1
+										Smooth Turning=0
+										Do Path Finding=1
+										Finished=1
+										Failed Last Path=0
+										Idle Begin Called=0
+										Move To Rate=0
+										CurTargetNormalX=0
+										CurTargetNormalY=0
+										Path Finding Params=CWayPointPath
+										{
+											Start Point=0,0
+											End Point=0,0
+											Length=0
+											Max Dist To Travel=0
+											Num Failed Paths=0
+											Max Failed Paths=0
+											Pos To Move Index=0
+											Dist So Far=0
+											Path=
+										}
+										Pos Moving From=0.000000,0.000000
+										Final Dest=0.000000,0.000000
+										Dest Radius=0
+										Cur Dest Move To=0.000000,0.000000
+										Last Neg Dist=0
+										NumTimesLostGound=0
+										Sequence=Walk
+										Planed Path For=
+									}
+									Done action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CSendAIDoneMessage
+											{
+												Target=$Trigger
+											}
+											Action=CIfAction
+											{
+												If=CIsAliveAction
+												{
+													Name To Check For=Bonecaller Herald
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt herald spoke
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CActivateAction
+															{
+																Target Name=Fixt herald spoke
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=203 the herald at the door
+																Speaker=Bonecaller Herald
+																Player Being Spoken To=Player1
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+									Run=0
+									Make New Home=0
+									Play Ratio=0
+									Time To Try To Move=0
+									Set Facing Angle=0
+									Turn Sequence Name=Idle
+									Facing Angle=CEntityBehaviorTurnToAngle
+									{
+										Old Stationary Flag=0
+										Angle To Turn To=0
+										Facing Backwards=0
+									}
+									Need to Call Start=1
+								}
+								Original AI Type=CSkeletonAI
+								Completion Message to wait for=AI Done
+								Suppress can't assign error=1
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald struck
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald struck
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt herald refused
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CIfAction
+								{
+									If=CIsAliveAction
+									{
+										Name To Check For=Bonecaller Herald
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt herald spoke
+												Desired Minimum Count=1
+											}
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CActivateAction
+												{
+													Target Name=Fixt herald spoke
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CSendAIDoneMessage
+												{
+													Target=Bonecaller Herald
+												}
+												Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=203 the herald at the door
+													Speaker=Bonecaller Herald
+													Player Being Spoken To=Player1
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Delay=12
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=7269
+			Position Y=2753
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt herald ring 13
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonecaller has turned
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller fallen
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt hill quiet
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt sworn to the Bonecaller
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Inquisition writ
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt herald met
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=5
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald met
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CBeginNonInteractiveSequenceAction
+													{
+														Options=CNonInteractiveSequence
+														{
+															Pause Characters=1
+															Disable Player Controls=1
+															Can Fast Forward=0
+														}
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt herald ring 13 herald
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3878,7 +4898,7 @@ CLayerSaveData
 			Publisher=
 			Model=Editor/Trigger Icon, Proximity
 			Position X=7386
-			Position Y=3467
+			Position Y=2917
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -5537,8 +6557,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=930
-			Position Y=3367
+			Position X=786
+			Position Y=3546
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -12481,34 +13501,7 @@ CLayerSaveData
 										Desired Minimum Count=1
 									}
 								}
-								Then=CMultipleActionsAction
-								{
-									Action=Array
-									{
-										Item Count=3
-										Action=CActivateAction
-										{
-											Target Name=Fixt herald met
-											Play Activate Sound=0
-											Delay Between Activations=0
-											Warp Behavior=
-										}
-										Action=CActivateAction
-										{
-											Target Name=Fixt herald generator
-											Play Activate Sound=0
-											Delay Between Activations=0
-											Warp Behavior=
-										}
-										Action=CPrintCombatTextAction
-										{
-											Text to print=One of the dead steps out of the horde and comes towards you, an empty hand raised.
-											Character to show text to=Player1
-											Emphasize=1
-											Suppress Duplicates=0
-										}
-									}
-								}
+								Then=
 								Else=
 								Return failure if the If failes=0
 							}

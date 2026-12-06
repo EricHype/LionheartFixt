@@ -8,15 +8,21 @@ nearest the Bonecaller, which put it about 490 units off a walk west along the l
 knights never crossed it. The maintainer's rule: no path off the arrival without the other side making an offer, and
 the offer gives an idea of which way to head. And then: "it should be a cutscene".
 
-* **A ring round the door.** Eight ovals (radius 400) on a circle 650 units round the Retreat of Souls door, so leaving
-  the arrival area by any path crosses one; two east of the door have no placed ground and are left out, which leaves
-  only a dead-end nook behind the door uncovered. The knight's challenge opens on arrival, before the player can walk,
-  so the herald comes after it.
+* **A ring round the door.** Sixteen ovals (radius 400) on a circle 1,200 units round the Retreat of Souls door, so
+  leaving the arrival area by any path crosses one, and only once the player is clear of the intro knights (they stand
+  up to 600 out; the nearest oval is 275 from any of them, where 1,000 left 90). Ovals with no clear placed ground near
+  them are left out (east of the door is the map's edge), and the build asserts that no placed ground in the ring's
+  band lies outside every oval. The knight's challenge opens on arrival, before the player can walk, so the herald
+  comes after it. First built at 650 with eight: the inner edge sat among the knights.
+* **The old circle stands down.** 0.99.14's `Fixt arrival watch` (825 out) now lies inside the ring, so its herald
+  branch is emptied and only its tide check runs; a save that entered the plateau before this keeps it as it was.
 * **A herald at every other exit.** Misc Crypt 4, Misc Crypt 3 and the Ante Chamber gate each get an oval (radius 500)
   and a herald of their own, for a player who reaches them some other way.
 * **The cutscene.** The oval begins a non-interactive sequence with `Pause Characters=1`, so only a
-  `NonInteractiveSequence Actor` moves and nothing can hit the player, and activates its own generator on the nearest
-  placed spot. The herald takes that category and a `CAIAttractCamera`, and walks to the player on Darsh's walk-off
+  `NonInteractiveSequence Actor` moves and nothing can hit the player, and activates its own generator on placed
+  ground at least 400 units from every knight's spawn and, on the ring, no nearer the door than the oval. Reported in
+  play: "the emissary walked into the middle of the knights"; nearest-ground had put two heralds on the intro
+  knights' own generator spots. The herald takes that category and a `CAIAttractCamera`, and walks to the player on Darsh's walk-off
   task aimed at `Player1` with a 90-unit offset (build_relican_summoned.py's aim). Its `Done action` opens the offer;
   after 12 seconds the offer opens anyway, if the herald stands. `Fixt herald spoke` lets only one of the two open it.
 * **The way out.** Every reply of the three new nodes, the default one too, takes the camera and the actor category
@@ -58,7 +64,8 @@ WRIT, SWORN_FLAG = "Fixt Inquisition writ", "Fixt sworn to the Bonecaller"
 ACTOR = "NonInteractiveSequence Actor"
 ARRIVES = "One of the dead steps out of the horde and comes towards you, an empty hand raised."
 FALLBACK, SAFETY = 12, 45
-RING_R, RING_OVAL, RING_N = 650, 400, 8
+RING_R, RING_OVAL, RING_N = 1200, 400, 16
+KNIGHT_CLEAR = 400
 EXITS = [  # (name, door, node, west)
     ("Misc Crypt 4", (5047, 4455), "204 the herald at the side crypt", False),
     ("Misc Crypt 3", (1589, 1883), "205 the herald past the line", True),
@@ -141,8 +148,21 @@ def spots(z):
     return out
 
 
-def nearest(cands, c, lo, hi, door):
-    ok = [p for p in cands if math.dist(p, c) <= hi and math.dist(p, door) >= lo]
+def knights(z):
+    """Spawn spots of every knight generator on the map: the intro detachment, the line, Jehanne's."""
+    out = []
+    for p in parts(z):
+        if "CGeneratorAI" in p and re.search(r"New Name=[^\r\n]*(Knight|Joan)|Entity=[^\r\n]*(Templar|Knight|Joan)", p):
+            q = xy(p)
+            if q:
+                out.append(q)
+    assert len(out) >= 10, len(out)
+    return out
+
+
+def nearest(cands, c, lo, hi, door, avoid):
+    ok = [p for p in cands if math.dist(p, c) <= hi and math.dist(p, door) >= lo and
+          all(math.dist(p, k) >= KNIGHT_CLEAR for k in avoid)]
     return min(ok, key=lambda p: math.dist(p, c)) if ok else None
 
 
@@ -191,30 +211,51 @@ def build_map():
     if "\t\t\tName=" + SPOKE + CR in z:   # a checker every build places; ring 1 may be left out
         return []
     cand = spots(z)
+    avoid = knights(z)
     new = []
-    sites = []
+    ground = [(float(a), float(b)) for a, b in re.findall(r"\n\t\t\tPosition X=([-\d.]+)\r\n\t\t\tPosition Y=([-\d.]+)", z)]
+
+    def inside(q, c, r):
+        return ((q[0] - c[0]) / r) ** 2 + ((q[1] - c[1]) / (r * 0.712766)) ** 2 <= 1
+    # each oval with ground in it; its herald on clear ground of its own, else the nearest oval's herald
+    ring = []
     for n in range(RING_N):
         a = 2 * math.pi * n / RING_N
-        c = (ENTRY[0] + RING_R * math.cos(a), ENTRY[1] + RING_R * math.sin(a))
-        g = nearest(cand, c, 300, 350, ENTRY)
-        if g is None:
-            print("  ring", n + 1, "at", tuple(round(v) for v in c), ": no placed ground within 350, left out")
-            continue
-        sites.append(("Fixt herald ring " + str(n + 1), (round(c[0]), round(c[1])), RING_OVAL, g, "203 the herald at the door", False))
+        c = (round(ENTRY[0] + RING_R * math.cos(a)), round(ENTRY[1] + RING_R * math.sin(a)))
+        if any(inside(q, c, RING_OVAL) for q in ground):
+            ring.append(("Fixt herald ring " + str(n + 1), c, nearest(cand, c, RING_R - 100, 500, ENTRY, avoid)))
+    own = [(name, c, g) for name, c, g in ring if g]
+    assert own, "no ring herald found clear ground"
+    sites = []   # (oval name, centre, radius, generator name, herald spot or None if shared, node, west)
+    for name, c, g in ring:
+        host = (name, c, g) if g else min(own, key=lambda o: math.dist(o[1], c))
+        sites.append((name, c, RING_OVAL, host[0] + " herald", g, "203 the herald at the door", False))
     for name, door, node, west in EXITS:
-        g = nearest(cand, door, 200, 450, door)
+        g = nearest(cand, door, 200, 450, door, avoid)
         assert g, name
-        sites.append(("Fixt herald at " + name, door, EXIT_OVAL, g, node, west))
-    assert sum(1 for s in sites if s[0].startswith("Fixt herald ring")) >= 6, "the ring has gaps"
+        sites.append(("Fixt herald at " + name, door, EXIT_OVAL, "Fixt herald at " + name + " herald", g, node, west))
+    # East of the door is the map's edge; what matters is that no placed ground in the ring's band can be walked to
+    # without crossing an oval.
+    band = [q for q in ground if RING_R - 200 <= math.dist(q, ENTRY) <= RING_R + 200]
+    gaps = [q for q in band if not any(inside(q, s[1], s[2]) for s in sites if s[0].startswith("Fixt herald ring"))]
+    assert band and not gaps, ("the ring has gaps", gaps)
     bx, by = 6509, 5344   # beside the plateau's own herald checkers
     new.append(lhbuild.checker(SPOKE, bx + 100, by + 20))
     new.append(lhbuild.checker(WEST, bx + 120, by + 20))
     new.append(lhbuild.checker(STRUCK, bx + 140, by + 20))
-    for name, c, r, g, node, west in sites:
-        gen = name + " herald"
-        new.append(lhbuild.generator(gen, "0", HERALD_CAN, HERALD, herald_after(node), g[0], g[1]))
+    for name, c, r, gen, g, node, west in sites:
+        if g:
+            new.append(lhbuild.generator(gen, "0", HERALD_CAN, HERALD, herald_after(node), g[0], g[1]))
         new.append(lhbuild.touch_oval(name, offer(gen, west), c[0], c[1], radius=str(r), once="0"))
-        print("  ", name, "oval", c, "r", r, "| herald at", g, "|", node)
+        print("  ", name, "oval", c, "r", r, "| herald", g if g else "shared: " + gen)
+    # the old circle lies inside the ring now: its herald branch is emptied, its tide check stays
+    ow = [p for p in parts(z) if name_of(p) == "Fixt arrival watch"]
+    assert len(ow) == 1
+    p = ow[0]
+    k = p.index("Name To Check For=" + MET)
+    v = p.index("Then=", k) + len("Then=")
+    assert p[v:].startswith("CMultipleActionsAction") and "Target Name=Fixt herald generator" in p[v:balanced(p, v)]
+    z = z.replace(p, p[:v] + p[balanced(p, v):], 1)
     # the lapse skips a truce taken past the line
     lp = [p for p in parts(z) if name_of(p) == "Fixt truce lapses"]
     assert len(lp) == 1
