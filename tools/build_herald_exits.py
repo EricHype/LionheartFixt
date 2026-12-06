@@ -19,12 +19,17 @@ the offer gives an idea of which way to head. And then: "it should be a cutscene
 * **A herald at every other exit.** Misc Crypt 4, Misc Crypt 3 and the Ante Chamber gate each get an oval (radius 500)
   and a herald of their own, for a player who reaches them some other way.
 * **The cutscene.** The oval begins a non-interactive sequence with `Pause Characters=1`, so only a
-  `NonInteractiveSequence Actor` moves and nothing can hit the player, and activates its own generator on placed
-  ground at least 400 units from every knight's spawn and, on the ring, no nearer the door than the oval. Reported in
-  play: "the emissary walked into the middle of the knights"; nearest-ground had put two heralds on the intro
-  knights' own generator spots. The herald takes that category and a `CAIAttractCamera`, and walks to the player on Darsh's walk-off
-  task aimed at `Player1` with a 90-unit offset (build_relican_summoned.py's aim). Its `Done action` opens the offer;
-  after 12 seconds the offer opens anyway, if the herald stands. `Fixt herald spoke` lets only one of the two open it.
+  `NonInteractiveSequence Actor` moves and nothing can hit the player. Each oval has a marker at its inner edge, the
+  point a player leaving the door crosses, and a generator on placed ground 100 to 450 units from that marker and 400
+  from every knight's spawn (the claim knights aside, who come only after a captain falls), on the dead's side of the
+  marker where there is ground for it. The herald takes that category and walks to the oval's marker on Darsh's
+  walk-off task; its `Done action` opens the offer, and after 12 seconds the offer opens anyway, if the herald stands.
+  `Fixt herald spoke` lets only one of the two open it. The camera stays on the player, so the herald walks into view.
+  Two play reports shaped this: "the emissary walked into the middle of the knights" (nearest-ground had put two
+  heralds on the intro knights' own generator spots), and "it panned into the darkness of the unrevealed map, we never
+  saw who we were talking to": the walk was aimed at `Player1`, as Relican's summons is, and the herald stopped after
+  44 units while a `CAIAttractCamera` held the view on it, 590 units off in unexplored ground. Every vanilla walk goes
+  to a named marker.
 * **The way out.** Every reply of the three new nodes, the default one too, takes the camera and the actor category
   off the herald and ends the sequence 0.2 s later (the camera first, as build_crossroads_standard.py found), then
   fires the reply's own relay. Escape is not proven to choose the default reply, so the tree's `Default Canceled Node
@@ -149,9 +154,12 @@ def spots(z):
 
 
 def knights(z):
-    """Spawn spots of every knight generator on the map: the intro detachment, the line, Jehanne's."""
+    """Spawn spots of every knight generator on the map: the intro detachment, the line, Jehanne's. Not the claim
+    knights, which come only when a captain has fallen, long after the offer."""
     out = []
     for p in parts(z):
+        if "New Name=Knight Claim" in p:
+            continue
         if "CGeneratorAI" in p and re.search(r"New Name=[^\r\n]*(Knight|Joan)|Entity=[^\r\n]*(Templar|Knight|Joan)", p):
             q = xy(p)
             if q:
@@ -166,14 +174,13 @@ def nearest(cands, c, lo, hi, door, avoid):
     return min(ok, key=lambda p: math.dist(p, c)) if ok else None
 
 
-def walk(node):
-    """Darsh's walk-off task, aimed at the player and stopping in front of him, as Relican's summons is."""
+def walk(node, dest):
+    """Darsh's walk-off task, to a named marker: every vanilla walk goes to one. 0.99.59's first build aimed it at
+    `Player1`, as Relican's summons does, and in play the herald stopped after 44 units."""
     t = darsh_walk()
     t = re.sub(r"(\n\s*)Target=Darsh\r", lambda m: m.group(1) + "Target=" + HERALD + CR, t)
     assert t.count("Destination=Companion goto spot for deletion" + CR) == 1
-    t = t.replace("Destination=Companion goto spot for deletion", "Destination=Player1")
-    assert t.count("Offset=0.000000,0.000000" + CR) == 1
-    t = t.replace("Offset=0.000000,0.000000" + CR, "Offset=0.000000,-90.000000" + CR)
+    t = t.replace("Destination=Companion goto spot for deletion", "Destination=" + dest)
     a = t.index("Done action=CDeleteAction")
     done = multi([("CSendAIDoneMessage", [("Target", "$Trigger")]), if_action(ALIVE, once(SPOKE, [talk(node)]))])
     t = t[:a] + "Done action=" + B(*done).rstrip(CR) + t[balanced(t, a):]
@@ -191,15 +198,16 @@ def herald_after(node):
                   forget_specifier("$Instigator"),
                   ("CAddAIAction", [("Target Name", "$Instigator"), ("AI", spec), ("Delay Between Adds", "0")]),
                   ("CAddCategoryAction", [("Target Name", "$Instigator"), ("Categories to add", ACTOR)]),
-                  ("CAddAIAction", [("Target Name", "$Instigator"), ("AI", CAMERA), ("Delay Between Adds", "0")]),
-                  walk(node),
-                  damaged("$Instigator", if_action(by_player(), once(STRUCK, [activate(SPOKE), relay("Fixt herald refused")]))),
-                  delay(FALLBACK, if_action(ALIVE, once(SPOKE, [("CSendAIDoneMessage", [("Target", HERALD)]), talk(node)])))])
+                  damaged("$Instigator", if_action(by_player(), once(STRUCK, [activate(SPOKE), relay("Fixt herald refused")])))])
 
 
-def offer(gen, west):
+def offer(gen, west, node, dest):
+    """The scene: the herald spawns, then walks to this oval's own marker (a shared herald too), and the offer opens on
+    arrival or after FALLBACK. The camera stays on the player, so the herald walks into view."""
     acts = [activate(MET)] + ([activate(WEST)] if west else []) + \
-           [begin(), activate(gen), say(ARRIVES), delay(SAFETY, multi(scene_ends()))]
+           [begin(), activate(gen), say(ARRIVES), delay("0.5", walk(node, dest)),
+            delay(FALLBACK, if_action(ALIVE, once(SPOKE, [("CSendAIDoneMessage", [("Target", HERALD)]), talk(node)]))),
+            delay(SAFETY, multi(scene_ends()))]
     guard = multi(acts)
     for flag in (MET, WRIT, SWORN_FLAG, QUIET, "Fixt Bonecaller fallen", "Fixt Bonecaller has turned"):
         guard = if_action(not_(exists(flag)), guard)
@@ -217,23 +225,45 @@ def build_map():
 
     def inside(q, c, r):
         return ((q[0] - c[0]) / r) ** 2 + ((q[1] - c[1]) / (r * 0.712766)) ** 2 <= 1
-    # each oval with ground in it; its herald on clear ground of its own, else the nearest oval's herald
+    def inner(c, r):
+        """The point of the oval nearest the door along its radius, 40 inside: where a player leaving the door crosses."""
+        dx, dy = ENTRY[0] - c[0], ENTRY[1] - c[1]
+        d = math.hypot(dx, dy)
+        k = 1 / math.sqrt((dx / d / r) ** 2 + (dy / d / (r * 0.712766)) ** 2)
+        return (c[0] + dx / d * (k - 40), c[1] + dy / d * (k - 40))
+
+    def footing(q):
+        """Placed ground nearest q within 200, else q itself."""
+        near = [s for s in cand if math.dist(s, q) <= 200]
+        return min(near, key=lambda s: math.dist(s, q)) if near else (round(q[0]), round(q[1]))
+
+    def herald_spot(m, door_far):
+        """Clear placed ground 100 to 450 from the marker, no nearer the door than it, 400 from every knight."""
+        ok = [s for s in cand if 100 <= math.dist(s, m) <= 450 and math.dist(s, ENTRY) >= door_far and
+              all(math.dist(s, k) >= KNIGHT_CLEAR for k in avoid)]
+        return min(ok, key=lambda s: math.dist(s, m)) if ok else None
+    # each oval with ground in it: a marker at its inner edge, and a herald on clear ground near that marker, or the
+    # nearest oval's herald where there is none
     ring = []
     for n in range(RING_N):
         a = 2 * math.pi * n / RING_N
         c = (round(ENTRY[0] + RING_R * math.cos(a)), round(ENTRY[1] + RING_R * math.sin(a)))
         if any(inside(q, c, RING_OVAL) for q in ground):
-            ring.append(("Fixt herald ring " + str(n + 1), c, nearest(cand, c, RING_R - 100, 500, ENTRY, avoid)))
-    own = [(name, c, g) for name, c, g in ring if g]
+            m = footing(inner(c, RING_OVAL))
+            # from the dead's side where there is ground for it; else clear ground on the door's side, which is still
+            # 400 from every knight, rather than a herald shared from far away
+            ring.append(("Fixt herald ring " + str(n + 1), c, m, herald_spot(m, math.dist(m, ENTRY)) or herald_spot(m, 0)))
+    own = [x for x in ring if x[3]]
     assert own, "no ring herald found clear ground"
-    sites = []   # (oval name, centre, radius, generator name, herald spot or None if shared, node, west)
-    for name, c, g in ring:
-        host = (name, c, g) if g else min(own, key=lambda o: math.dist(o[1], c))
-        sites.append((name, c, RING_OVAL, host[0] + " herald", g, "203 the herald at the door", False))
+    sites = []   # (oval name, centre, radius, generator name, herald spot or None if shared, node, west, marker)
+    for name, c, m, g in ring:
+        host = (name, c, m, g) if g else min(own, key=lambda o: math.dist(o[2], m))
+        sites.append((name, c, RING_OVAL, host[0] + " herald", g, "203 the herald at the door", False, m))
     for name, door, node, west in EXITS:
-        g = nearest(cand, door, 200, 450, door, avoid)
+        m = footing(door)
+        g = herald_spot(m, 0) or nearest(cand, door, 200, 450, door, avoid)
         assert g, name
-        sites.append(("Fixt herald at " + name, door, EXIT_OVAL, "Fixt herald at " + name + " herald", g, node, west))
+        sites.append(("Fixt herald at " + name, door, EXIT_OVAL, "Fixt herald at " + name + " herald", g, node, west, m))
     # East of the door is the map's edge; what matters is that no placed ground in the ring's band can be walked to
     # without crossing an oval.
     band = [q for q in ground if RING_R - 200 <= math.dist(q, ENTRY) <= RING_R + 200]
@@ -243,11 +273,14 @@ def build_map():
     new.append(lhbuild.checker(SPOKE, bx + 100, by + 20))
     new.append(lhbuild.checker(WEST, bx + 120, by + 20))
     new.append(lhbuild.checker(STRUCK, bx + 140, by + 20))
-    for name, c, r, gen, g, node, west in sites:
+    for name, c, r, gen, g, node, west, m in sites:
+        dest = name + " meets you"
+        new.append(lhbuild.marker(dest, m[0], m[1]))
         if g:
             new.append(lhbuild.generator(gen, "0", HERALD_CAN, HERALD, herald_after(node), g[0], g[1]))
-        new.append(lhbuild.touch_oval(name, offer(gen, west), c[0], c[1], radius=str(r), once="0"))
-        print("  ", name, "oval", c, "r", r, "| herald", g if g else "shared: " + gen)
+        new.append(lhbuild.touch_oval(name, offer(gen, west, node, dest), c[0], c[1], radius=str(r), once="0"))
+        print("  ", name, "oval", c, "| marker", m, "| herald", g if g else "shared: " + gen,
+              "| walk", round(math.dist(g, m)) if g else "-")
     # the old circle lies inside the ring now: its herald branch is emptied, its tide check stays
     ow = [p for p in parts(z) if name_of(p) == "Fixt arrival watch"]
     assert len(ow) == 1
