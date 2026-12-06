@@ -6175,6 +6175,25 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## unreleased
+
+`tools/build_herald_exits.py` (HX) is a map change: it reaches a save that has not entered the Doomed Plateau, such as `beforefloor2`. The tree reaches every save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| HX1 | `beforefloor2`, arrive on the Doomed Plateau from Retreat of Souls | Answer the knight's challenge peacefully, then walk west toward the knights' line | A cutscene starts within a few steps of leaving the door area: *"One of the dead steps out of the horde and comes towards you, an empty hand raised."* prints, everything else stops, the camera follows a Herald of the Bonecaller as it walks up and stops in front of you, and its conversation opens: *"The knights have had their say. Now hear ours..."* |
+| HX2 | Same, reloaded | Walk away from the door north instead, then on another reload south | The same cutscene and offer each time |
+| HX3 | **Negative.** Same, with companions and summons out and the dead fighting | Watch the cutscene | Nothing moves but the herald; nobody, you included, takes damage while it plays |
+| HX4 | Same | *"I will hear him."* | Control and the camera come back to you; *"The dead let you pass."*; the herald stays put, and the Bonecaller can be walked to unharmed |
+| HX5 | Same, reloaded | *"No. Get out of my way."* | Control comes back; *"Then you will meet him the other way."*, and the herald fights you |
+| HX6 | Same, reloaded | Press Escape to close the herald's conversation | Control and the camera come back at once and no gears are left spinning. Note whether the refusal played (the herald fights) or the herald just stands |
+| HX7 | Same, a Templar | *"I am a Knight of the Temple. Tell your master no."* | Control comes back, and the refusal plays as in HX5 |
+| HX8 | **Negative.** Same, after any answer | Walk to Misc Crypt 4, Misc Crypt 3 and the Ante Chamber gate | No second herald or cutscene |
+| HX9 | **Negative.** `beforefloor2`, an Inquisitor | Condemn the hill at the knight's challenge, then leave the door area | No herald and no cutscene, at the door or at any exit |
+| HX10 | **Negative.** Same as HX1 | Let the herald reach you | Its conversation opens once, not twice, even if it arrives near the 12 second mark |
+| HX11 | **The walk.** Same as HX1 | Watch where the herald stops | In front of you, about a body's length off. If it stalls on the way, the conversation still opens within 12 seconds of the cutscene starting; note where it stood |
+| HX12 | The old circle. A save already on the plateau that never met the herald (the 0.99.58 QuickSave) | Walk from the arrival door straight toward the Bonecaller | 0.99.14's herald still appears there with its old line and no cutscene; the new rings and exits are not in this save |
+
 ## 0.99.58 - a path of their own
 
 `tools/build_companion_progression.py` (PG) changes cans, a tree and variables: it reaches every save the next time a companion joins or his orders are opened. The plans are the reviewed page (roles, rates, join levels, perk paths).
