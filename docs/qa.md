@@ -6205,6 +6205,16 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | LW3 | Ravine Cave West, not yet visited, a fight with the mine | Turn the post hostile and stand off from the Mine Foreman | He closes to melee before he hits |
 | LW4 | **Regression.** A visited Woodcutter Forest (a save from before) | Fight a war leader | Unchanged: the save keeps his old reach, as the issue notes |
 
+`tools/build_jehanne_voice.py` (JV) is a tree change: it reaches every save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| JV1 | Jehanne, as a Templar, an Inquisitor, a Knight of Saladin, and in node 10 | Take each faction's claim, then the next reply | Every line she says is short, plain and devout, in the register of her vanilla lines (*"Step no further, monster!"*). No stage directions, no *"corpse holding a door"*, and she never says *"Pious Child"* before you have proved you spoke to her Council |
+| JV2 | Jehanne, a member of the Goblin Horde | Read the Horde reply | *"I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business."* Nothing says the Khan sent you |
+| JV3 | Jehanne, a Wielder **without** the Necromancer title | Read the claims | Vanilla's *"I have been charged to retrieve the Bleeding Lance before evil can claim it."* is offered; *"I come for Lord Relican"* is not |
+| JV4 | Jehanne, a Dark Wielder (Wielder **with** the Necromancer title) | Read the claims, then choose the Relican reply | *"I come for Lord Relican. The Lance belongs to the Dark Wielders now."* is offered and vanilla's Wielder claim is not; she answers *"You invade this sanctum..."* and then calls you a servant of the necromancers |
+| JV5 | **Negative.** Jehanne, no Wielder rank | Read the claims | Neither Wielder reply appears |
+
 ## 0.99.58 - a path of their own
 
 `tools/build_companion_progression.py` (PG) changes cans, a tree and variables: it reaches every save the next time a companion joins or his orders are opened. The plans are the reviewed page (roles, rates, join levels, perk paths).
@@ -7239,7 +7249,7 @@ level-up line is the balloon text the already-armed growth watcher names by refe
 | WF25 | The Plateau, a save that has not entered it | Kill a knight and read the log; hover several | 187 XP a knight; at Act 4 strength they are the Super tier, noticeably harder than before |
 | WF26 | The Plateau, sworn | Kill Jehanne | "The door is open. Your side of the Bonecaller's bargain is kept." and 5,000 XP; the pillar door opens |
 | WF27 | The Burial Chamber, sworn, Speech 110 | Put off the debt with the lie | 2,500 XP |
-| WF28 | The door, a Templar | Be recruited, then give the order's word; talk to a knight again | +1 tide, the reserve comes up at once; the reply is gone the second time. The herald offers a Templar refusal; sworn, Jehanne answers "I wear the same cross" with "sold it as well as worn it" |
+| WF28 | The door, a Templar | Be recruited, then give the order's word; talk to a knight again | +1 tide, the reserve comes up at once; the reply is gone the second time. The herald offers a Templar refusal; sworn, Jehanne answers "I wear the same cross" with "You wear the cross, and you sold it to the dead. Draw!" |
 | WF29 | The Bonecaller, a Wielder with the Necromancer title, Karma 600 or more | "You will follow me" | It takes the new hand; the oath's effects follow; in the Burial Chamber, taking the Lance calls no debt |
 | WF30 | The Bonecaller, a Wielder without the title | At the binding, change take to keep | 4,000 XP; the dead and the knights stop fighting; clicks answer with the new order; striking one starts the war again; Jehanne opens with her sword down |
 | WF31 | The same, then the Ante Chamber, the Burial Chamber and the Efreeti | Walk in, click the dead, then free the knights | "The word has come down ahead of you" prints in each chamber and the dead keep; the Efreeti gives the peace line, not the tide's |
@@ -7271,7 +7281,7 @@ All rows but WF7's refusals need a save that has not entered the Doomed Plateau 
 | WF18 | During the truce, without having answered the Bonecaller | Walk up to the knights' line | "You walked past him without a word..." prints and the dead turn on you. Sworn, nothing happens |
 | WF19 | The Burial Chamber, sworn, a save that has not entered it | Take the Lance, with the Bonecaller still alive on the Plateau | "Something has followed you down" prints; the herald comes and asks for the spear. Speech 110 lie: it lets you go. Refuse: it and three groups of dead come for you |
 | WF20 | The Bonecaller | Read its Speech reply | "Two hundred years of the same order" |
-| WF21 | The Plateau, sworn | Go to Jehanne, before and after meeting her | She opens with "You smell of him" and offers only to draw or to let you go; drawing starts her fight, and the pillar door opens when she falls |
+| WF21 | The Plateau, sworn | Go to Jehanne, before and after meeting her | She opens with "Stand back! You reek of the necromancer" and offers only to draw or to let you go; drawing starts her fight, and the pillar door opens when she falls |
 | WF22 | The Plateau, Jehanne a companion | Swear to the Bonecaller | She leaves the party and turns on you with her vanilla line |
 | WF23 | The Ante Chamber and the Burial Chamber, sworn, saves that have not entered them | Enter, click the dead, then strike one | "The dead here know whose word you carry" prints; they leave you alone and answer a click; striking one turns that map's dead on you. In the Burial Chamber, refusing the debt does the same |
 | WF24 | The Plateau, not sworn | Kill the Bonewright, then walk away from where it stood; repeat for the Sergeant | "Knights come up behind you..." prints and two knights stand on the spot. With the tide at zero before, the line now holds on the same walk |

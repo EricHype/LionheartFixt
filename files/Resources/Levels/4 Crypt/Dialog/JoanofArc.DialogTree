@@ -26,7 +26,7 @@ Perk To Check For=Perks/!Event Title Perks/Goblin Champion
 }
 }
 }
-Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, and they sent me for the Lance.
+Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business.
 Go to node ID=52 the khan
 Icon=Attribute Icon
 
@@ -45,10 +45,49 @@ Reply Text=I have come to claim the Bleeding Lance for the Knights of Saladin.
 Go to node ID=42 saladin
 Action work in progress=(is saladin)
 
-Requirement=Wielder IS
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+}
 Reply Text=I have been charged to retrieve the Bleeding Lance before evil can claim it.
 Go to node ID=20 demand lance
 Action work in progress=(is wielder)
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+Reply Text=I come for Lord Relican. The Lance belongs to the Dark Wielders now.
+Go to node ID=20 demand lance
 
 Requirement=!None
 Reply Text=Who are you?
@@ -99,7 +138,7 @@ Perk To Check For=Perks/!Event Title Perks/Goblin Champion
 }
 }
 }
-Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, and they sent me for the Lance.
+Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business.
 Go to node ID=52 the khan
 Icon=Attribute Icon
 
@@ -131,10 +170,49 @@ Reply Text=I have come to claim the Bleeding Lance for the Knights of Saladin.
 Go to node ID=42 saladin
 Action work in progress=(is saladin)
 
-Requirement=Wielder IS
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+}
 Reply Text=I have been charged to retrieve the Bleeding Lance before evil can claim it.
 Go to node ID=20 demand lance
 Action work in progress=(is wielder)
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+Reply Text=I come for Lord Relican. The Lance belongs to the Dark Wielders now.
+Go to node ID=20 demand lance
 
 Requirement=!None
 Reply Text=Who are you again?
@@ -217,7 +295,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=43 the successor
-Text=<She does look, and for a moment she is not looking at you at all.> Two hundred years. Then the order stands, and there are still men who wear that, and somebody has been paying for masses I will never hear. I will not give you the Lance, Templar -- I am not permitted and you would not thank me -- but I will not call you a liar again. Tell me what my order has become and then tell me why you have come down here.
+Text=A Templar? Then the order still stands, and still sends its knights where they are needed. I cannot give you the Lance, brother. The Council has not permitted it. But I will not call you a liar again. Tell me, what has become of the order?
 Should Have Voiceover=0
 
 Requirement=!None
@@ -247,7 +325,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=44 what we became
-Text=Then it is an order, and orders drift. Mine was told to hold a relic and it is still holding it, which is either faithfulness or the deepest stupidity in Christendom and I have had two hundred years to decide and I have not. Do not take that as permission. Take it as one soldier telling another that the watch is longer than the war.
+Text=Orders change, and men do not always change with them. These knights were told to hold the relic, and they hold it still. Whether that is faith or folly, God will judge. Until He does, we keep our watch.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -269,7 +347,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=45 jurisdiction
-Text=Your writ. <The sword does not move, but her voice does.> I have been called a witch by better churchmen than you, and I am still standing at this door. So you will forgive me if your writ does not frighten me as much as you would like. Judge away, Inquisitor. When you are finished there is still an army of the necromancer's dead in the lower galleries, and they do not care what either of us was sentenced to.
+Text=The Church's court judged me once, at Rouen. I do not fear your writ, Inquisitor. Judge me if you must. The necromancers' dead are still below us, and they care nothing for your court or mine.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -299,7 +377,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=46 the same enemy
-Text=We do. <A pause.> And if your Church wants this relic to keep it out of a necromancer's hands, then for once your Church and my Council want the same thing, and I will not be the one to tell either of them. Speak to my Council if you can hear them. They will tell you what I am not permitted to.
+Text=Then for once the Church and the Council want the same thing: the Lance kept from the necromancers. Speak to my Council, if they will hear you. They may tell you what I cannot.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -321,7 +399,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=47 the lamp
-Text=<Everything in her face closes.> A Saracen did stand here, with a lamp, and asked me to trust desert magic. After that I remember only the dead. If your order sent you to take the Lance, you may tell them that the last man of theirs who stood here brought something far worse. If you know more of that night than I do, say so, and say it plainly.
+Text=A Saracen, with a lamp. Yes. He swore its magic would keep the relic safe, and I trusted him. Of what came after, I remember only the dead. If you know more of that night, speak plainly.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -351,7 +429,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=48 undo it
-Text=Then find the lamp, and be more careful with your words than he was. It is somewhere below us, and the thing inside it may still be there, if the Council is right. Speak to my Council first. They saw what came out of the lamp. I only gave the order.
+Text=Then find the lamp. It lies somewhere below us, and the Council fears the thing inside it still waits. Choose your words with more care than he did. Speak to my Council first. They saw what I did not.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -373,7 +451,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=49 the binder
-Text=A contract. <She turns the word over as though it were a relic she had been handed.> You mean that somebody wrote what happened to my knights, and wrote it carelessly, and the carelessness is what we have been living in. That is worse than a curse, spirit-binder. A curse has a caster you can hunt. Very well: you understand the craft that did this. Understand it quickly.
+Text=A contract? If you speak true, then someone bargained with my knights' souls, and bargained badly. That is worse than any curse. If you know such craft, binder, then use it, and quickly.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -399,7 +477,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=50 she was right
-Text=<For the first time she sounds almost relieved.> At last. Everything that has come down that corridor for two hundred years has told me it was here to help, and you are the first one to stand there and admit what it is. The army in the lower galleries would take you gladly, necromancer -- it is short of officers and long of corpses. I am going to watch you every step you take in my crypt, and if you raise one of my knights I will find you wherever the Council has to carry me.
+Text=At last, a monster that does not lie about what it is. The Council warned me of you. Know this, necromancer: I will watch every step you take here, and if you raise one of my knights, I will strike you down myself.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -417,7 +495,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=51 not your knights
-Text=No. You came for the Lance, like all of them, and you will find it guarded. But you have told me one true thing, which is more than the Church managed, so I will tell you one: ask my Council, if they will speak to you. Then decide what sort of necromancer you intend to be in front of me.
+Text=Perhaps not. But you came for the Lance, as they all do, and you will find it guarded. Still, you have told me one truth, which is more than most. Speak to my Council, if they will hear you.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -439,7 +517,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=52 the khan
-Text=The Horde. <She says it the way a soldier says a word she has not been briefed on.> I commanded the army of France and I have never heard of your Khan, which means either he is very new or I have been down here a very long time, and I know which. You have told me that you serve no church and no crown I recognise, and that you were sent to take a relic of my order. There is nothing in that for me to weigh. You are simply a stranger with a spirit inside, and the dead below us will not care what the Khan calls you either.
+Text=The Horde? I commanded the armies of France, and I have never heard of your Khan. You serve no church and no king I know, and still you come for the relic I guard. Then there is nothing for us to speak of, stranger.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -469,7 +547,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=53 nothing to weigh
-Text=It is the only sensible thing in this crypt. Names were what I had -- maid, commander, Pious Child, whatever the day required -- and down here I am a corpse holding a door, and so are they. If your Khan gave you honours, keep them. They will not help you in the lower galleries and they will not offend me. Speak to my Council.
+Text=Names matter little here. I am Jehanne, and I hold this door for God. Keep whatever honours your Khan gave you. They will not help you in the galleries below. Speak to my Council.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -491,7 +569,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=200 have lance
-Text=You have it. <She does not reach for it.> Then my watch is over and I find I do not know how to stand any other way. Guard it better than we did, crusader: not with a wall, because walls are what we tried, but by never once trusting a stranger's magic to keep it for you. That is how it was nearly lost, and that is how I was lost with it.
+Text=The Lance, safe in your hands. Then my watch is ended. Guard it well, crusader. Trust it to no wall and to no stranger's magic. That is how it was nearly lost.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -509,7 +587,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=201 what now
-Text=Hold this gallery, as I have held it, until somebody undoes what was done to us or the world ends and the question stops mattering. If you find the thing in the lamp, remember that it hears every word and grants exactly what it is given. Say as little as you can and say it carefully.
+Text=I will hold this place until God releases us. If you seek the thing in the lamp, take care. It hears every word and grants exactly what is asked. Say little, and say it plainly.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -569,7 +647,7 @@ Perk To Check For=Perks/!Event Title Perks/Goblin Champion
 }
 }
 }
-Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, and they sent me for the Lance.
+Reply Text=I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business.
 Go to node ID=52 the khan
 Icon=Attribute Icon
 
@@ -601,10 +679,49 @@ Reply Text=I have come to claim the Bleeding Lance for the Knights of Saladin.
 Go to node ID=42 saladin
 Action work in progress=(is saladin)
 
-Requirement=Wielder IS
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+}
 Reply Text=I have been charged to retrieve the Bleeding Lance before evil can claim it.
 Go to node ID=20 demand lance
 Action work in progress=(is wielder)
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+Reply Text=I come for Lord Relican. The Lance belongs to the Dark Wielders now.
+Go to node ID=20 demand lance
 
 Requirement=!None
 Reply Text=I demand that you surrender the Lance.
@@ -1369,7 +1486,7 @@ Text=I was a fool for trusting you!
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=54 the same armour
-Text=Then you know the part of it that nobody writes down. <She looks at what you are wearing rather than at you.> Men looked at the armour before they looked at me, all my life, and the word they reached for was witch. Wear more of it than I did when you go into the lower galleries, and do not wait to be thanked for the sight of you.
+Text=Then you know that men look at the armour before they look at the one inside it. They called me witch for it. Let them talk. Wear yours proudly in the galleries below, and God keep you.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1395,7 +1512,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=55 the charge
-Text=There was no charge. There was a necromancer's army and a Saracen's lamp, and this is the sentence., and nobody ever asked whether the army had held. I do not suppose you have ever been made to account for what you wear. Go down and kill the necromancer's dead, and we will both have spent ourselves on something.
+Text=Heresy, they said, and the wearing of men's clothes. The truth is that I won battles men had lost. It does not matter now. The necromancers' dead are below us. Go down and fight them, and we will both have served God.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1422,7 +1539,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=700 the oath
-Text=<Her sword is out before you speak.> You smell of him. For two hundred years that thing has sent my own knights' dead up this hill against us, and you have given it your word. I will not ask what it promised you. Go back to it, or draw.
+Text=Stand back! You reek of the necromancer. For years beyond counting it has sent the dead against my knights, and you have sworn yourself to it. Leave this place, or draw your sword.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1445,12 +1562,12 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=701 then go
-Text=Then go. And if I see you inside my line, I will not be the one who speaks first.
+Text=Then go. If I see you within my lines again, I will not speak first.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=702 the cross
-Text=Then you have sold it as well as worn it. Draw.
+Text=You wear the cross, and you sold it to the dead. Draw!
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1465,7 +1582,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=710 the quiet
-Text=<For the first time her sword is down, though she has not let go of it.> The dead have stopped coming up the hill. They stand where they stood, and they do nothing, and my knights do not know what to do with their hands. I have a sword and nothing to point it at. Was that you?
+Text=The dead have stopped. They stand where they stood and do nothing, and my knights do not know what to do. Was this your doing?
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1475,7 +1592,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=711 what do you want
-Text=Then you are a stranger thing than the dead, and a more useful one. <She puts the sword halfway into its sheath, and stops there.> No one has come up that hill wanting anything of me but the Lance. What is it you want?
+Text=Then you are stranger than the dead, and more useful. No one has climbed this hill wanting anything but the Lance. What do you want of me?
 Should Have Voiceover=0
 
 Requirement=!None
