@@ -32,9 +32,11 @@ the offer gives an idea of which way to head. And then: "it should be a cutscene
   to a named marker.
 * **The way out.** Every reply of the three new nodes, the default one too, takes the camera and the actor category
   off the herald and ends the sequence 0.2 s later (the camera first, as build_crossroads_standard.py found), then
-  fires the reply's own relay. Escape is not proven to choose the default reply, so the tree's `Default Canceled Node
-  Action`, blank until now, ends the scene too (the herald then stands, unanswered). A 45 second timer from the start ends it regardless; a spare End is harmless (vanilla
-  has 225 Ends to 200 Begins).
+  fires the reply's own relay. The tree's `Default Canceled Node Action`, blank until now, ends the scene too, though
+  the play bot found Escape does not close the offer, so a reply is the way out. A 20 second timer ends the scene only
+  if the offer never opened (a herald dead before it spoke); a spare End is harmless (vanilla has 225 Ends to 200
+  Begins). It first ended the scene at 45 seconds regardless, and the bot's run showed the fight resuming around a
+  player still reading the offer.
 * **Directions.** Three new nodes in `The Crypt Captains`, by where it meets you: at the door (`203`), at Misc Crypt
   4 (`204`) and past the knights' line (`205`). Each carries node 200's replies, the Templar's among them.
 * **One offer.** Every oval checks `Fixt herald met` (shared with 0.99.14's oval, which stays), and makes no offer to a
@@ -68,7 +70,7 @@ MET, SPOKE, WEST, STRUCK = "Fixt herald met", "Fixt herald spoke", "Fixt herald 
 WRIT, SWORN_FLAG = "Fixt Inquisition writ", "Fixt sworn to the Bonecaller"
 ACTOR = "NonInteractiveSequence Actor"
 ARRIVES = "One of the dead steps out of the horde and comes towards you, an empty hand raised."
-FALLBACK, SAFETY = 12, 45
+FALLBACK, SAFETY = 12, 20
 RING_R, RING_OVAL, RING_N = 1200, 400, 16
 KNIGHT_CLEAR = 400
 EXITS = [  # (name, door, node, west)
@@ -168,6 +170,36 @@ def knights(z):
     return out
 
 
+def solid_footprints(z, cap=110, margin=15):
+    """(x, y, radius) of every collideable scenery part on the map, read from the sprite headers in the game's
+    archive. The radius is half the sprite's width plus a margin, capped for wide art, whose width overstates what it
+    covers on the ground (a well's art is 400 wide); small props keep their full size, so the stone doors the first
+    herald stopped at still block its walk."""
+    import zipfile
+    import _modtools
+    sys.path.insert(0, str(_modtools.tools_dir()))
+    from mdl16_format import find_header
+    zf = zipfile.ZipFile(_modtools.vanilla())
+    names = set(zf.namelist())
+    widths, out = {}, []
+    for p in parts(z):
+        if "\t\t\tCollideable=1\r" not in p:
+            continue
+        mm = re.search(r"(?m)^\t\t\tModel=([^\r\n]*)", p)
+        q = xy(p)
+        if not mm or not q or mm.group(1).startswith("Editor/"):
+            continue
+        model = mm.group(1)
+        if model not in widths:
+            rel = "Cache/Models/" + model + ".mdl16"
+            h = find_header(zf.read(rel)) if rel in names else None
+            widths[model] = h.width if h else 0
+        if widths[model]:
+            out.append((q[0], q[1], min(widths[model] / 2, cap) + margin))
+    assert out, "no solid scenery found"
+    return out
+
+
 def nearest(cands, c, lo, hi, door, avoid):
     ok = [p for p in cands if math.dist(p, c) <= hi and math.dist(p, door) >= lo and
           all(math.dist(p, k) >= KNIGHT_CLEAR for k in avoid)]
@@ -207,7 +239,9 @@ def offer(gen, west, node, dest):
     acts = [activate(MET)] + ([activate(WEST)] if west else []) + \
            [begin(), activate(gen), say(ARRIVES), delay("0.5", walk(node, dest)),
             delay(FALLBACK, if_action(ALIVE, once(SPOKE, [("CSendAIDoneMessage", [("Target", HERALD)]), talk(node)]))),
-            delay(SAFETY, multi(scene_ends()))]
+            # only for an offer that never opened (a herald dead before it spoke): once the offer is up, ending the
+            # scene lets the fight resume around a player still reading it, and a reply ends it anyway
+            delay(SAFETY, if_action(not_(exists(SPOKE)), multi(scene_ends())))]
     guard = multi(acts)
     for flag in (MET, WRIT, SWORN_FLAG, QUIET, "Fixt Bonecaller fallen", "Fixt Bonecaller has turned"):
         guard = if_action(not_(exists(flag)), guard)
@@ -237,10 +271,30 @@ def build_map():
         near = [s for s in cand if math.dist(s, q) <= 200]
         return min(near, key=lambda s: math.dist(s, q)) if near else (round(q[0]), round(q[1]))
 
+    walls = solid_footprints(z)
+
+    def clear_line(a, c):
+        """No solid scenery across the straight walk from a to c (solid_footprints says how much each blocks)."""
+        ax, ay, cx, cy = a[0], a[1], c[0], c[1]
+        L2 = (cx - ax) ** 2 + (cy - ay) ** 2 or 1
+        for px, py, r in walls:
+            t = max(0.0, min(1.0, ((px - ax) * (cx - ax) + (py - ay) * (cy - ay)) / L2))
+            if math.dist((px, py), (ax + t * (cx - ax), ay + t * (cy - ay))) < r:
+                return False
+        return True
+
     def herald_spot(m, door_far):
-        """Clear placed ground 100 to 450 from the marker, no nearer the door than it, 400 from every knight."""
-        ok = [s for s in cand if 100 <= math.dist(s, m) <= 450 and math.dist(s, ENTRY) >= door_far and
-              all(math.dist(s, k) >= KNIGHT_CLEAR for k in avoid)]
+        """Clear placed ground 100 to 450 from the marker, no nearer the door than it, 400 from every knight, with a
+        straight walk to the marker that no wall crosses. In play the first build's herald walked 220 units and stopped
+        behind a wall section, 150 short of its marker."""
+        # placed spots are few on this map, so points round the marker count too, if placed ground is near them and
+        # no prop covers them
+        ring_pts = [(round(m[0] + r * math.cos(k * math.pi / 12)), round(m[1] + r * math.sin(k * math.pi / 12)))
+                    for r in (150, 200, 250, 300, 350, 400) for k in range(24)]
+        near_ground = [q for q in ring_pts if any(math.dist(q, s) <= 180 for s in ground)
+                       and all(math.dist(q, (px, py)) >= rr for px, py, rr in walls)]
+        ok = [s for s in cand + near_ground if 100 <= math.dist(s, m) <= 450 and math.dist(s, ENTRY) >= door_far and
+              all(math.dist(s, k) >= KNIGHT_CLEAR for k in avoid) and clear_line(s, m)]
         return min(ok, key=lambda s: math.dist(s, m)) if ok else None
     # each oval with ground in it: a marker at its inner edge, and a herald on clear ground near that marker, or the
     # nearest oval's herald where there is none

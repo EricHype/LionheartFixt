@@ -6194,6 +6194,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HX11 | **The walk.** Same as HX1 | Watch where the herald stops | In front of you, about a body's length off. If it stalls on the way, the conversation still opens within 12 seconds of the cutscene starting; note where it stood |
 | HX12 | The old circle. A save already on the plateau that never met the herald (the 0.99.58 QuickSave) | Walk from the arrival door straight toward the Bonecaller | 0.99.14's herald still appears there with its old line and no cutscene; the new rings and exits are not in this save |
 | HX13 | **Negative.** `beforefloor2`, each way off the door: west along the knights, north, and south toward the Bonecaller | Leave the door area | The cutscene starts only once you are clear of the door's knights, and the herald comes from the dead's side: it never spawns among the knights or walks through them to reach you. Going toward the Bonecaller, the offer is the cutscene's, not 0.99.14's plain herald |
+| HX14 | **Negative.** Same as HX1 | When the offer opens, wait a full minute before answering | The scene holds: nothing moves and nothing hits you or your companions while the offer is on screen, and the dead stay still until you answer |
 
 `tools/build_leader_reach.py` (LW, issue #17) is a map change: it reaches a Woodcutter Forest, Lake, Plains, Barcelona Coast or Ravine Cave West not yet visited.
 
