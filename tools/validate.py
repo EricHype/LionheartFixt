@@ -11,6 +11,7 @@ Fixt's own:
   link-rot          no dead reply outside the 23 nobody can choose (check_link_rot, below)
   flag-records      no scripting flag set as permanent without accumulation, which never records (check_flag_records)
   death-race        no new relay that simultaneous deaths run once each, acting on the last (check_death_race)
+  spawn-reach       no generator adds a skeleton AI reaching far past its creature's own (check_spawn_reach)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -148,6 +149,23 @@ def check_death_race(ctx):
     return fails
 
 
+def check_spawn_reach(ctx):
+    """No generator adds a CSkeletonAI whose Max Dist is more than 150 past the spawned creature's own (issue #17).
+
+    Goblin War Leaders, melee hat goblins with a reach of 70, spawned with the band archers' added AI at 350 and struck from
+    archer range. Vanilla's own spread stops at 150 over (200 on a 50). Repair the reach to the creature's own:
+    tools/build_leader_reach.py."""
+    from build_leader_reach import overreach
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() != ".zax":
+            continue
+        for name, added, own in overreach(f.read_bytes().decode("latin-1")):
+            fails.append("%s: %r adds a skeleton AI with Max Dist=%d to a creature whose own is %d, so it attacks from that far "
+                         "(tools/build_leader_reach.py)" % (f.name, name, added, own))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
@@ -155,7 +173,8 @@ try:
                                          ("title-version", check_title_version, "probes"),
                                          ("link-rot", check_link_rot, "title-version"),
                                          ("flag-records", check_flag_records, "link-rot"),
-                                         ("death-race", check_death_race, "flag-records")])
+                                         ("death-race", check_death_race, "flag-records"),
+                                         ("spawn-reach", check_spawn_reach, "death-race")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))

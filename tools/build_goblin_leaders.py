@@ -13,6 +13,10 @@ stand-aside still covers them.
 **Superseded in part:** the marker watcher built here fired before a leader's generator had produced him, so
 `tools/build_goblin_leader_death.py` replaces it with a death script on the leader. Run that one after this one.
 
+**Issue #17:** the copied band generator kept the band's added skeleton AI, its archers' `Max Dist=350`, so a leader struck
+from archer range. The leader's added AI now takes the template's own reach here; `tools/build_leader_reach.py` repairs
+maps built before this.
+
 A rerun is a no-op.
 
     python tools/build_goblin_leaders.py
@@ -26,6 +30,7 @@ import lhbuild
 from lhbuild import B, CR, FX, balanced, if_action, multi
 from build_shrine_repairs import register
 from build_shrine_druids import replace_groups, pos
+from build_leader_reach import fit_reach, added_span
 
 MAPS = {"Lake": "Lake", "Plains": "Plains", "Woodcutter Forest": "Woodcutter", "Barcelona Coast": "Coast"}
 HAT = "Monster Cans/Mongol Goblin Hat"
@@ -91,6 +96,10 @@ def build(map_name, short):
         band = short + " Band " + str(n)
         new = new.replace(x, x.replace("New Name=Horde Goblin" + CR, "New Name=" + band + CR, 1))
         g = replace_groups(x, leader_groups())
+        # the band's added skeleton is its archers' (Max Dist=350); the leader is melee, so it takes his own reach (issue #17)
+        span = added_span(g)
+        if span and "Max Dist=" in g[span[0]:span[1]]:
+            g = fit_reach(g)
         g = g.replace("New Name=Horde Goblin" + CR, "New Name=" + band + " Leader" + CR, 1)
         g = re.sub(r"(?m)^(\t\t\t)Name=[^\r\n]*", lambda m: m.group(1) + "Name=Fixt " + band + " war leader", g, count=1)
         g = re.sub(r"(?m)^(\t\t\t)Active=\d", lambda m: m.group(1) + "Active=1", g, count=1)

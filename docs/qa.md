@@ -6194,6 +6194,15 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HX11 | **The walk.** Same as HX1 | Watch where the herald stops | In front of you, about a body's length off. If it stalls on the way, the conversation still opens within 12 seconds of the cutscene starting; note where it stood |
 | HX12 | The old circle. A save already on the plateau that never met the herald (the 0.99.58 QuickSave) | Walk from the arrival door straight toward the Bonecaller | 0.99.14's herald still appears there with its old line and no cutscene; the new rings and exits are not in this save |
 
+`tools/build_leader_reach.py` (LW, issue #17) is a map change: it reaches a Woodcutter Forest, Lake, Plains, Barcelona Coast or Ravine Cave West not yet visited.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| LW1 | Woodcutter Forest, not yet visited | Find a band's Goblin War Leader and stand back with the archers' range between you | He runs up to you before he hits; no melee hit lands while he stands beside the archers |
+| LW2 | **Negative.** Same | Watch the band before the fight | The leader still holds the band's ground with it, as before |
+| LW3 | Ravine Cave West, not yet visited, a fight with the mine | Turn the post hostile and stand off from the Mine Foreman | He closes to melee before he hits |
+| LW4 | **Regression.** A visited Woodcutter Forest (a save from before) | Fight a war leader | Unchanged: the save keeps his old reach, as the issue notes |
+
 ## 0.99.58 - a path of their own
 
 `tools/build_companion_progression.py` (PG) changes cans, a tree and variables: it reaches every save the next time a companion joins or his orders are opened. The plans are the reviewed page (roles, rates, join levels, perk paths).
