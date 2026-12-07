@@ -1,6 +1,6 @@
 # Lionheart Fixt - the mod, and its releases
 
-Status: **0.1.0 through 0.99.58 are published** -- 261 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
+Status: **0.1.0 through 0.99.59 are published** -- 262 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
 
 **The newest release is a candidate until someone plays it.** [`qa.md`](qa.md) is the authority on what each one had to pass, and a green Gate 0 only proves the files are well-formed. 0.83.0's thirteen `TK` rows, 0.83.1's nine `WS` rows and 0.83.2's two `QS` rows and 0.83.3's six `ID` rows and 0.83.4's five `WV` rows and 0.83.5's six `WR` rows are unplayed at the time of writing, as are 0.85.1's four `AQ` rows, 0.85.2's nine `VJ` rows, 0.86.0's sixteen `SD` rows, 0.87.1's nine `WP` rows and 0.88.1's fifteen `WE` rows and 0.88.2's five `WI` rows, and 0.89.0's ten `WM` rows -- of which **`WM1` and `WM5` are passed in play**, from five per-base copies rolled into `magicweapons.sav` across five base weapons; `WM2` through `WM8` cover meshes walked in the hand through the Playtest Kit; **`WM1`, `WM2`, `WM3`, `WM5` and `WM8` are passed in play** across three sessions, which between them reached eleven of the twenty-one meshes through real rolls and seven of the per-base pools; `WM4` rests on `BattleAxeBetter`, its rotated sibling, having rolled and rendered; and `WM6`, `WM7`, `WM9` and `WM10` are open -- `WM7` because nothing has rolled a Composite Long Bow, `WM6` and `WM9` because nobody has looked. 0.86.1's `SG4` is the one row in this document that has been walked in play, because it is the defect that drove the release. The same is true of 0.87.0's `WN1`.
 
@@ -141,6 +141,36 @@ Saladin member rather than an initiated one. The path is now corrected to
 `Dialog/Requirements/Faction/Saladin Favored`, which is both resolvable and the gate 0.9.0
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
+
+## 0.99.59 - a herald on every road
+
+Three reports from play and one issue, and the first release checked by a play bot.
+
+- **The Bonecaller's offer meets every way off the plateau's arrival.** In play the undead side never made its offer:
+  0.99.14's herald came from one oval, radius 200, about 490 units off a walk west along the line. Sixteen ovals on a
+  circle 1,200 units round the Retreat of Souls door, past the intro knights, and one at Misc Crypt 4, Misc Crypt 3 and
+  the Ante Chamber gate each start a paused, controls-off cutscene: a herald comes from the dead's side, walks to the
+  oval's marker in view, and says where the Bonecaller waits, in one of three new lines. Every reply ends the scene; a
+  20 second timer ends it only if the offer never opened. One offer per game, none for the writ, the sworn, the quiet
+  hill or a fallen Bonecaller, and the truce lapse skips an offer taken past the knights' line.
+  `tools/build_herald_exits.py`, `HX1`-`HX14`.
+- **Found by the play bot.** LionheartModTools' new `playbot.py` ran the herald test unattended. The herald first
+  walked at `Player1` and stopped after 44 units (every vanilla walk goes to a named marker), first stood on the intro
+  knights' own spawn spots, and first stopped behind stone doors; a 45 second safety timer let the fight resume around
+  a player still reading the offer. Each is fixed: the bot held the offer a minute untouched, and walked west, north
+  and south-west (south of the door is a cliff).
+- **Goblin War Leaders strike from their own reach** (issue #17, reported with the cause and the fix). The leaders'
+  spawners were copies of band generators and kept the archers' added AI, `Max Dist=350`, over a melee template whose
+  own is 70; the Mine Foreman too. All eight take the template's reach, `build_goblin_leaders.py` sets it, and
+  `validate.py` gains `spawn-reach`, which flags exactly these eight and none of vanilla's 267 smaller gaps.
+  `tools/build_leader_reach.py`, `LW1`-`LW4`.
+- **Jehanne speaks as herself.** Twenty Fixt lines in a wry, modern register, nine with stage directions, are rewritten
+  in her vanilla voice; gone with them are "a corpse holding a door" and the secret name "Pious Child" spoken to a
+  stranger. The Horde reply no longer says the Khan sent you for the Lance, and a Dark Wielder, Relican's apprentice,
+  gets a reply of their own beside the plain Wielder's. `tools/build_jehanne_voice.py`, `JV1`-`JV5`.
+- **Reach.** The herald and the war leaders: maps not yet entered. Jehanne: every save.
+
+---
 
 ## 0.99.58 - a path of their own
 

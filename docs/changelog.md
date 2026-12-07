@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.59** | a herald on every road | The Bonecaller's offer meets every way off the Doomed Plateau's arrival, goblin war leaders fight at their own reach, and Jehanne speaks as herself. |
 | **0.99.58** | a path of their own | Each companion grows by his own plan, learns perks (three of them his own) and catches up to your level when he joins. |
 | **0.99.57** | behind the line | The camp's stair no longer catches players on the way to the crypt, the camp is furnished, and the garrison's knights each greet you once, as themselves. |
 | **0.99.56** | on your side | A companion who hits a Montaillou guard no longer leaves the party and turns hostile. |
