@@ -64,7 +64,27 @@ def load():
         act = next((a for k, a in PLACES if k.lower() in where.lower()), "Anywhere")
         r.update({"status": "keep", "act": act, "map": "", "by": "", "check": "eye", "savecheck": "", "note": "added after the 1.0 classification"})
         out.append(r)
+    walked(out)
     return out
+
+
+def walked(rows):
+    """tools/qa_walk.py's results: a row whose whole check passed is `walked` (proved from the files, not seen in the
+    game); a pass with a `then:` part stays for a person, noted; a failing walk stays, with the failure as its note."""
+    f = D / "walked.json"
+    if not f.exists():
+        return
+    res = {(w["section"], w["id"]): w for w in json.loads(f.read_text(encoding="utf8")) if "section" in w}
+    for r in rows:
+        w = res.get((r["section"], r["id"]))
+        if not w or r["status"] != "keep":
+            continue
+        if w["result"] == "pass" and not w.get("partial"):
+            r["status"] = "walked"
+        elif w["result"] == "pass":
+            r["note"] = (r.get("note", "") + " The dialogue part is walked (tools/qa_walk.py); check the rest.").strip()
+        else:
+            r["note"] = (r.get("note", "") + " WALK FAILS: " + w["detail"]).strip()
 
 
 def text(r):
@@ -95,7 +115,8 @@ def main():
     lines = ["# The 1.0 test route", "",
              f"Built by `tools/test_route.py` from all {len(rows)} cases in `docs/qa.md`. {status['keep']} still need checking;",
              f"{status['superseded']} were replaced by later releases, {status['duplicate']} are duplicates, {status['automated']} are automated,",
-             f"{status['probe']} were deploy-only probes and {status['not-a-test']} are not tests.", "",
+             f"{status['probe']} were deploy-only probes, {status['not-a-test']} are not tests, and {status['walked']} are walked:",
+             "proved from the dialogue files by `tools/qa_walk.py`, not seen in the game.", "",
              f"Of the {len(play)} that a new game can reach, {check['eye']} need your eyes, {check['both']} need your eyes plus a save, and",
              f"{check['save']} are read from a save alone. **NEW** marks 0.99.x work, which has never been played. {len(old)} cases can only",
              "pass on a save from before their release, so they are listed at the end and are not part of a new-game run.", ""]

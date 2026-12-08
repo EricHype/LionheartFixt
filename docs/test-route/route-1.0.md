@@ -1,24 +1,20 @@
 # The 1.0 test route
 
-Built by `tools/test_route.py` from all 3394 cases in `docs/qa.md`. 3043 still need checking;
+Built by `tools/test_route.py` from all 3394 cases in `docs/qa.md`. 3035 still need checking;
 183 were replaced by later releases, 79 are duplicates, 43 are automated,
-8 were deploy-only probes and 38 are not tests.
+8 were deploy-only probes, 38 are not tests, and 8 are walked:
+proved from the dialogue files by `tools/qa_walk.py`, not seen in the game.
 
-Of the 2978 that a new game can reach, 2400 need your eyes, 443 need your eyes plus a save, and
+Of the 2970 that a new game can reach, 2392 need your eyes, 443 need your eyes plus a save, and
 135 are read from a save alone. **NEW** marks 0.99.x work, which has never been played. 65 cases can only
 pass on a save from before their release, so they are listed at the end and are not part of a new-game run.
 
-## 1 Barcelona (450)
+## 1 Barcelona (445)
 
 
 **Amir**
 
-- [ ] `AM1` (qa.md:2867) step: Talk to Amir, take *"Where are you from?"*, then *"What is this important matter?"* | say: - | expect: His account of the theft from the mosque, and a new option: **"Do you know who is responsible?"**
-- [ ] `AM2` (qa.md:2868) step: Take it | say: - | expect: **With voiceover.** *"Unfortunately, we do not know. Our enemy must wield powerful sorcery to overcome the wards we placed around the mosque. We fear that even the Cathedral of Barcelona may be vulnerable to whoever or whatever is targeting the relics."*
-- [ ] `AM3` (qa.md:2869) step: **The row that matters.** Click through his answer | say: - | expect: You land back on *"Now, what else would you like to speak about?"* and can carry on. His answer already carried its own way out
-- [ ] `AM4` (qa.md:2870) step: Take *"Goodbye"* from his answer instead | say: - | expect: The conversation closes normally
-- [ ] `AM5` (qa.md:2871) step: Return to the subject later through the hub | say: - | expect: The option is still there. The route to that node is repeatable, so this is not a one-time question
-- [ ] `AM6` (qa.md:2872) step: **Regression.** Take the two replies that were always on that node | say: - | expect: *"I have other questions"* still reaches his hub, *"Goodbye"* still closes
+- [ ] `AM2` (qa.md:2868) step: Take it | say: - | expect: **With voiceover.** *"Unfortunately, we do not know. Our enemy must wield powerful sorcery to overcome the wards we placed around the mosque. We fear that even the Cathedral of Barcelona may be vulnerable to whoever or whatever is targeting the relics."* -- *The dialogue part is walked (tools/qa_walk.py); check the rest.*
 
 **Barcelona Cathedral crypt**
 
@@ -3102,7 +3098,7 @@ pass on a save from before their release, so they are listed at the end and are 
 - [ ] `XS12` (qa.md:7476) [eyes + save] where: XS11, then finish the game | steps: - | pass: `900 order standard blood`, not the plain slide
 - [ ] `SP12` (qa.md:7564) where: Finish the game after SP7, SP8 and SP9 in turn | steps: Watch the slides | pass: Exactly one `900 order pits` slide, matching the choice, none if you never decided. With `Fixt Inquisition Hostile` set, no buyer and no Sell reply -- *Three runs or reloads; with Fixt Inquisition Hostile set, check the buyer is absent in the yard.*
 
-## Anywhere (925)
+## Anywhere (922)
 
 
 **Cervantes, Cortes as enemies**
@@ -3560,10 +3556,7 @@ pass on a save from before their release, so they are listed at the end and are 
 - [ ] `LW2` (qa.md:6204) **NEW** where: **Negative.** Same | steps: Watch the band before the fight | pass: The leader still holds the band's ground with it, as before | new: True -- *added after the 1.0 classification*
 - [ ] `LW3` (qa.md:6205) **NEW** where: Ravine Cave West, not yet visited, a fight with the mine | steps: Turn the post hostile and stand off from the Mine Foreman | pass: He closes to melee before he hits | new: True -- *added after the 1.0 classification*
 - [ ] `JV1` (qa.md:6212) **NEW** where: Jehanne, as a Templar, an Inquisitor, a Knight of Saladin, and in node 10 | steps: Take each faction's claim, then the next reply | pass: Every line she says is short, plain and devout, in the register of her vanilla lines (*"Step no further, monster!"*). No stage directions, no *"corpse holding a door"*, and she never says *"Pious Child"* before you have proved you spoke to her Council | new: True -- *added after the 1.0 classification*
-- [ ] `JV2` (qa.md:6213) **NEW** where: Jehanne, a member of the Goblin Horde | steps: Read the Horde reply | pass: *"I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business."* Nothing says the Khan sent you | new: True -- *added after the 1.0 classification*
-- [ ] `JV3` (qa.md:6214) **NEW** where: Jehanne, a Wielder **without** the Necromancer title | steps: Read the claims | pass: Vanilla's *"I have been charged to retrieve the Bleeding Lance before evil can claim it."* is offered; *"I come for Lord Relican"* is not | new: True -- *added after the 1.0 classification*
-- [ ] `JV4` (qa.md:6215) **NEW** where: Jehanne, a Dark Wielder (Wielder **with** the Necromancer title) | steps: Read the claims, then choose the Relican reply | pass: *"I come for Lord Relican. The Lance belongs to the Dark Wielders now."* is offered and vanilla's Wielder claim is not; she answers *"You invade this sanctum..."* and then calls you a servant of the necromancers | new: True -- *added after the 1.0 classification*
-- [ ] `JV5` (qa.md:6216) **NEW** where: **Negative.** Jehanne, no Wielder rank | steps: Read the claims | pass: Neither Wielder reply appears | new: True -- *added after the 1.0 classification*
+- [ ] `JV2` (qa.md:6213) **NEW** where: Jehanne, a member of the Goblin Horde | steps: Read the Horde reply | pass: *"I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business."* Nothing says the Khan sent you | new: True -- *added after the 1.0 classification The dialogue part is walked (tools/qa_walk.py); check the rest.*
 - [ ] `PG1` (qa.md:6224) **NEW** where: The 0.99.57 QuickSave on the Doomed Plateau (level 19, Fang and Fernand) | steps: Open Fang's orders | pass: The log lists six perks for each of them, levels 3 to 18 in order: for Fang *Tough Hide*, *Gain Endurance*, *"Fang learns Thickening Hide. He is no longer a cub you could carry."*, *Retribution*, *Lifegiver*, *Damage Resistance*; for Fernand *Dodger*, *Retribution*, *"Fernand learns Sea Legs. ..."*, *More Criticals*, *Gain Agility*, *Dodger*. Each is followed by the game's own *Received ... Perk* | new: True -- *added after the 1.0 classification*
 - [ ] `PG2` (qa.md:6225) **NEW** where: Same, then quicksave | steps: - | pass: **From the save:** Fang's one-handed skill 130 (96 plus 2 a level for his 17 old levels), Fernand's 131 (83 plus 3 for 16); `Fixt Progress Fang` and `Fixt Progress Distressed Sailor` 19, both `Fixt Perk Level` 18 | new: True -- *added after the 1.0 classification*
 - [ ] `PG3` (qa.md:6226) **NEW** where: Same | steps: Fight a Charred Terror and read the log | pass: Fang and Fernand each land hits on a Super Charred Terror, roughly one swing in three; on a Tough one, most swings. Before this, Fang 2 of 7 and Fernand 0 of 5 | new: True -- *added after the 1.0 classification*

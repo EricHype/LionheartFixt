@@ -1,0 +1,91 @@
+# QA rows proved by walking the dialogue, without the game. Run: python tools/qa_walk.py
+# The format is in tools/qa_walk.py's docstring. A pass means the files say so, not that the engine was seen doing it.
+
+# ---------------------------------------------------------------- 0.67.0 - who stole the relic from the mosque
+
+[0.67.0 AM1]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+says: stolen from a secret mosque
+offered: Do you know who is responsible?
+
+[0.67.0 AM2]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+choose: Do you know who is responsible
+says: Unfortunately, we do not know. Our enemy must wield powerful sorcery
+then: with voiceover
+
+[0.67.0 AM3]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+choose: Do you know who is responsible
+choose: I have other questions
+says: Now, what else would you like to speak about?
+offered: Where are you from?
+
+[0.67.0 AM4]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+choose: Do you know who is responsible
+goes: Goodbye -> 10 Goodbye
+choose: Goodbye
+count: 0
+
+[0.67.0 AM5]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+choose: Do you know who is responsible
+choose: I have other questions
+choose: Where are you from
+choose: What is this important matter
+offered: Do you know who is responsible?
+
+[0.67.0 AM6]
+tree: Gate District/Jafar
+choose: Where are you from
+choose: What is this important matter
+goes: I have other questions -> 15 questions
+goes: Goodbye -> 10 Goodbye
+
+# ---------------------------------------------------------------- 0.99.59 - Jehanne's claims
+
+[0.99.59 JV2]
+tree: JoanofArc
+node: 1 Conversation Start
+fresh
+set: perk:Goblin Champion
+offered: I claim nothing for a church. I ride with the Horde of the Khan, but the Lance is my own business.
+then: nothing she or you say claims the Khan sent you
+
+[0.99.59 JV3]
+tree: JoanofArc
+node: 1 Conversation Start
+fresh
+set: Wielder
+offered: I have been charged to retrieve the Bleeding Lance before evil can claim it.
+hidden: I come for Lord Relican
+
+[0.99.59 JV4]
+tree: JoanofArc
+node: 1 Conversation Start
+fresh
+set: Wielder; perk:Necromancer; race=Human
+offered: I come for Lord Relican. The Lance belongs to the Dark Wielders now.
+hidden: I have been charged to retrieve
+choose: I come for Lord Relican
+says: You invade this sanctum
+choose: auto
+says: You are a servant of the necromancers
+
+[0.99.59 JV5]
+tree: JoanofArc
+node: 1 Conversation Start
+fresh
+hidden: I have been charged to retrieve
+hidden: I come for Lord Relican
