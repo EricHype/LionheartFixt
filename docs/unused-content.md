@@ -47,6 +47,7 @@ wrong are more reusable than the results.
 
 | item | what it needs |
 |---|---|
+| **The Bonecaller's model: it is a dwarf** | Deferred by the maintainer after the 0.99.60 playtest ("looks to be an odd dwarven man"; "we'll fix it later"). See [entry 2](#2-the-boss-lich-is-a-dwarf----placeholder-art-under-a-complete-can) below |
 | **Killing tree Brambles as an evil act for the Dark Wielders** | The author's request. His tree has no way to be attacked: `Brambles Roots` is scenery with no scripts, and `Brambles Head` is named by scripts but not defined as a part in `Calle Perdida.zax`, so find it first. It needs a reachable attack, a death flag, and a Dark Wielder slide line to replace *"Brambles stayed a tree"* |
 | Curing Brambles and then killing the man | `Brambles as Wizard.can` has no death script, so the slides still send him home to his grandchildren. A flag through `CForEachPlayerAction`, plus a variant of each slide that mentions the cure. It would fire for any death of his, including `80 war` |
 | A Dark Wielder turning on Relican at `80 war` | The Relican slide does not read it, and covering it doubles the nine Dark Wielder versions |
@@ -127,6 +128,8 @@ longer measures what is missing: what remains is mostly recorded and replaced.
 **Nothing in the unused set is missing art.** Across all 478 monster cans there are **zero**
 unresolvable models and **zero** unresolvable races. The unused creatures are complete; they are
 simply not placed.
+**Corrected at 0.99.60:** resolving is not the same as finished. The Boss Lich's model resolves to placeholder dwarf
+meshes (entry 2), so read the mesh names before calling a creature's art complete.
 
 ---
 
@@ -231,6 +234,22 @@ else and nothing else activates this quest, so it is not a superseded draft -- i
 thing, which this document had not needed a name for until now: **adjudicated.** Finished content,
 correctly identified, deliberately left dead by this mod for a recorded reason. Those look exactly
 like leads, and only the release notes tell them apart.
+
+### 2. The Boss Lich is a dwarf -- placeholder art under a complete can
+
+Found in the 0.99.60 playtest: *"The bonecaller looks to be an odd dwarven man."* Fixt's Bonecaller (the Plateau's
+`Fixt Bonecaller generator`, 0.99.14) spawns vanilla's unused `Monster Cans/Undead/Boss Lich`, whose `User Assigned Name`
+is already `Bonecaller`. Vanilla places it in no map; the only file that names it is the `Undead IS` requirement.
+
+Its model, `Characters/Monsters/Undead/Boss Lich`, resolves, and that is why the survey above called the unused set
+complete. But the meshes under `Resources/Models3D/Enemies/Boss Lich/` are `Dwarf_Body`, `Dwarf_Head_Hands` and
+`Dwarf_Model_Chainmale`: a dwarf stand-in, never replaced. So a resolving model is not finished art; read the mesh names.
+
+**Deferred by the maintainer, not yet built.** The fix found so far: a Fixt Bonecaller can that keeps the Boss Lich's
+name, health and spells and takes an undead caster's model **with that model's race**, because animation names differ
+(`Spellcast` / `OneHandedSwing_01` here against `SpellCast` / `Attack01`) and the race maps them. Candidates with a cast
+animation: the Magical Greater Skeleton (`GreaterSkeleton`, a skeleton mage) and the Disedira. The Soul Reaver and the
+Terror have no `SpellCast`. A can edit reaches only a Bonecaller spawned after it ships.
 
 ### Derived attributes that no resource reads or writes
 

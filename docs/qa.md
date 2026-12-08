@@ -6175,6 +6175,29 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.61 - the undead side, played
+
+`tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The door knight's lines are a tree change and reach every save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| CK1 | `beforefloor2`, sworn to the Bonecaller | Walk back to the arrival door, in through the west opening | Controls lock, the door knight walks out into your path and says *"Stop there. They have stopped pretending with you..."*; nothing else moves while he does |
+| CK2 | Same | *"I will go."* | *"Then go, and do not come back. If I see you at this line again, I will not ask."* The scene ends and you can move |
+| CK3 | After CK2 | Walk back in | *"I told you not to come back. To arms!"* over him, and the door's knights and Jehanne take up arms |
+| CK4 | Same as CK1 | *"Then I draw."* | *"To arms! The Bonecaller's servant is at the line!"*; the alarm goes up the line |
+| CK5 | `beforefloor2`, the herald's truce accepted, not sworn | Walk back to the door | He walks out to meet you and opens *"Stand there. I watched you come up through that gallery..."* (the truce's challenge, no longer only on a click) |
+| CK6 | Same as CK1 or CK5 | Leave his conversation with **Escape** | The scene ends and your controls return |
+| CK7 | **Negative.** `beforefloor2`, never met the herald | Walk out of the door area and back | Nothing stops you; the knights greet you as before |
+| CK8 | The Plateau, Jehanne | Choose combat in her conversation | Every knight on the Plateau turns on you, the entrance knights included; click one: you attack it, it does not talk |
+| CK9 | Same | Attack and kill her without speaking to her | The knights turn on you as in CK8, the entrance knights included |
+| CK10 | **Negative.** Jehanne in your party | Let the undead kill her | The knights do not turn on you |
+| CK11 | Sworn, a Misc Crypt not yet entered (1, 2 or 4) | Go in | *"The dead here know whose word you carry. They let you pass."* They do not attack; click one and it answers |
+| CK12 | After CK11 | Strike one of them | *"You struck one of the dead, and the dead here turn on you."* and they do |
+| CK13 | `beforefloor2`, any way off the door | When the herald's offer opens, wait a full minute before answering | The herald stays where it stopped until you answer; it does not walk off mid-offer |
+| CK14 | Under the truce or the oath | Walk up to a Disemboweled Gangler, one spawned after install | It does not burst on you |
+| CK15 | After CK14 | Strike one of the dead, breaking the truce, then walk up to a Gangler | It bursts as before |
+| CK16 | **Regression.** No truce, or outside the crypt | Walk up to a Gangler | It bursts, as it always did |
+
 ## 0.99.60 - what the walk found
 
 `tools/build_walk_findings.py` (WK) edits trees only, so it reaches every save. The dialogue walk checks (`tools/qa_walk.py`) found all six; the rows below are what a person still has to see.

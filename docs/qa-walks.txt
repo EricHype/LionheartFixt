@@ -90,6 +90,37 @@ fresh
 hidden: I have been charged to retrieve
 hidden: I come for Lord Relican
 
+# ---------------------------------------------------------------- 0.99.61 - the undead side, played
+
+[0.99.61 CK1]
+tree: UndeadTemplar
+node: 310 the oath at the line
+says: Stop there. They have stopped pretending with you.
+then: the scene, the walk into your path, and that nothing else moves
+
+[0.99.61 CK2]
+tree: UndeadTemplar
+node: 310 the oath at the line
+does: I will go | activate 'Fixt door warned you'
+does: I will go | end non interactive sequence
+choose: I will go
+at: 312 do not come back
+says: Then go, and do not come back. If I see you at this line again, I will not ask.
+
+[0.99.61 CK4]
+tree: UndeadTemplar
+node: 310 the oath at the line
+does: Then I draw | relay 'Fixt garrison takes up arms'
+choose: Then I draw
+says: To arms! The Bonecaller's servant is at the line!
+
+[0.99.61 CK5]
+tree: UndeadTemplar
+node: 300 the dead let you walk
+does: I will go | activate 'Fixt door warned you'
+does: I will go | end non interactive sequence
+then: that he walks out to meet you and opens it, which is map-side
+
 # ---------------------------------------------------------------- 0.99.60 - what the walk found
 
 [0.99.60 WK1]

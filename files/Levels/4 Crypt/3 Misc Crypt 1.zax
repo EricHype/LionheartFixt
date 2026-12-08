@@ -85,6 +85,851 @@ CLayerSaveData
 	Allowed To Roam Anywhere=0
 	Tree List=CSortList2D
 	{
+		Level Part=CEntityBase
+		{
+			Name=Fixt oath honoured
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1266
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt oath broken
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1286
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the oath is honoured
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CActivateAction
+							{
+								Target Name=Fixt oath honoured
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Crypt One Dead
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Crypt One Dead
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Crypt One Dead
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Crypt One Dead
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt quiet kept here
+											Desired Minimum Count=1
+										}
+										Then=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=140 the dead keep
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=141 the dead the word
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=142 the dead nothing climbs
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										Else=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=135 the dead his now
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=136 the dead the door
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=137 the dead with you
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=The dead here know whose word you carry. They let you pass.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1306
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt quiet kept here
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1346
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the quiet is kept
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=7
+							Action=CActivateAction
+							{
+								Target Name=Fixt quiet kept here
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt oath honoured
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Crypt One Dead
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Crypt One Dead
+								Categories To Remove=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Crypt One Dead
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Crypt One Dead
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt quiet kept here
+											Desired Minimum Count=1
+										}
+										Then=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=140 the dead keep
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=141 the dead the word
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=142 the dead nothing climbs
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										Else=CRandomAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=135 the dead his now
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=136 the dead the door
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=137 the dead with you
+													Name of Position=$trigger
+													Position Offset=0.000000,-80.000000
+													After Action=
+													Include In Log=1
+												}
+											}
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=The word has come down ahead of you. The dead here keep, and nothing moves against you.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1366
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt oath breaks
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CIfAction
+					{
+						If=CCheckExistenceAction
+						{
+							Name To Check For=Fixt oath honoured
+							Desired Minimum Count=1
+						}
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=8
+								Action=CDeactivateAction
+								{
+									Target Name=Fixt oath honoured
+								}
+								Action=CDeactivateAction
+								{
+									Target Name=Fixt quiet kept here
+								}
+								Action=CActivateAction
+								{
+									Target Name=Fixt oath broken
+									Play Activate Sound=0
+									Delay Between Activations=0
+									Warp Behavior=
+								}
+								Action=CAddCategoryAction
+								{
+									Target Name=Crypt One Dead
+									Categories to add=Enemy
+								}
+								Action=CSetTargetTypeAction
+								{
+									Entity Name=Crypt One Dead
+									Name To Target=
+									Valid Targets=Player,Player Friend
+								}
+								Action=CRemoveAIAction
+								{
+									Target Name=Crypt One Dead
+									AI=CAIInteractionSpecifier
+									Delay Between Removes=0
+								}
+								Action=CAddAIAction
+								{
+									Target Name=Crypt One Dead
+									AI=CAIInteractionSpecifier
+									{
+										Marked For Deletion=0
+										Publisher=
+										Trigger Only Once=0
+										Was Triggered=0
+										Auto-Flip Switch=1
+										Trigge Must Have HP=0
+										Triggered By Anything=0
+										Triggered By Players=1
+										Triggered By Player Friends=0
+										Triggered By Enemies=0
+										Triggered By Projectiles=0
+										Triggered By Name=
+										Interaction Description=
+										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+										Action=
+										X Radius=50
+										Attacker Range Modifier=0
+										YX Ratio=0.712766
+										Highlight Self Time=0
+										Highlight Until Clicked=0
+										Is Locked=0
+										Allow Interact If Has Target=1
+										Lock Pick Adjustment=0
+										Inventory item to use as key=Inventory Items/!None
+										Is Bussy Talking=0
+									}
+									Delay Between Adds=0
+								}
+								Action=CPrintCombatTextAction
+								{
+									Text to print=You struck one of the dead, and the dead here turn on you.
+									Character to show text to=Player1
+									Emphasize=1
+									Suppress Duplicates=0
+								}
+							}
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1326
+			Position Y=950
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt oath watch 1
+			Child List=
+			Visible=0
+			Collideable=0
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CTouchingOvalTriggerAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Trigger Only Once=0
+					Was Triggered=0
+					Auto-Flip Switch=1
+					Trigge Must Have HP=0
+					Triggered By Anything=0
+					Triggered By Players=1
+					Triggered By Player Friends=0
+					Triggered By Enemies=0
+					Triggered By Projectiles=0
+					Triggered By Companions=0
+					Triggered By Name=
+					Enter Action=CIfAction
+					{
+						If=CExpressionAction
+						{
+							Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableDerivedCharacterAttribute
+								{
+									Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=1
+								}
+							}
+							Character to get attributes from=$Instigator
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt oath broken
+										Desired Minimum Count=1
+									}
+								}
+								Then=CTriggerRelayAction
+								{
+									Relay Name=Fixt the quiet is kept
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=CIfAction
+						{
+							If=CExpressionAction
+							{
+								Expression=CIsGreaterThanOrEqual
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+									}
+									Operator=
+									Operand2=CConstant
+									{
+										Constant Value=1
+									}
+								}
+								Character to get attributes from=$Instigator
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt oath honoured
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath broken
+											Desired Minimum Count=1
+										}
+									}
+									Then=CTriggerRelayAction
+									{
+										Relay Name=Fixt the oath is honoured
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Return failure if the If failes=0
+					}
+					Exit Action=
+					Repeat Action=CIfAction
+					{
+						If=CExpressionAction
+						{
+							Expression=CIsGreaterThanOrEqual
+							{
+								Operand1=CVariableDerivedCharacterAttribute
+								{
+									Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+								}
+								Operator=
+								Operand2=CConstant
+								{
+									Constant Value=1
+								}
+							}
+							Character to get attributes from=$Instigator
+						}
+						Then=CIfAction
+						{
+							If=CNotAction
+							{
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt oath broken
+										Desired Minimum Count=1
+									}
+								}
+								Then=CTriggerRelayAction
+								{
+									Relay Name=Fixt the quiet is kept
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=CIfAction
+						{
+							If=CExpressionAction
+							{
+								Expression=CIsGreaterThanOrEqual
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+									}
+									Operator=
+									Operand2=CConstant
+									{
+										Constant Value=1
+									}
+								}
+								Character to get attributes from=$Instigator
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CCheckExistenceAction
+									{
+										Name To Check For=Fixt oath honoured
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath broken
+											Desired Minimum Count=1
+										}
+									}
+									Then=CTriggerRelayAction
+									{
+										Relay Name=Fixt the oath is honoured
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Return failure if the If failes=0
+					}
+					Repeat Every=2
+					Touching LayerPart=
+					Next Repeat Time=0
+					X Radius=300
+					YX Ratio=0.712766
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Trigger Icon, Proximity
+			Position X=1266
+			Position Y=910
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
 		Level Part=CEntityAnimated
 		{
 			Name=bar the rear door
@@ -605,7 +1450,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -615,7 +1460,184 @@ CLayerSaveData
 					{
 						Item Count=0
 					}
-					After Action=
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=4
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=$Instigator
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CRemoveCategoryAction
+										{
+											Target Name=$Instigator
+											Categories To Remove=Enemy
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTalk
+												Action=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt quiet kept here
+														Desired Minimum Count=1
+													}
+													Then=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=140 the dead keep
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=141 the dead the word
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=142 the dead nothing climbs
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Else=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=135 the dead his now
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=136 the dead the door
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=137 the dead with you
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt oath breaks
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
 					New Facing Angle=5.06146
 					Angle Variation=0.401426
 				}
@@ -912,7 +1934,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -926,7 +1948,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=3
+							Item Count=4
 							Action=CMultipleActionsAction
 							{
 								Action=Array
@@ -999,6 +2021,184 @@ CLayerSaveData
 										Delay=60
 										Plus or Minus=10
 										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=4
+												Action=CSetTargetTypeAction
+												{
+													Entity Name=$Instigator
+													Name To Target=
+													Valid Targets=
+												}
+												Action=CRemoveCategoryAction
+												{
+													Target Name=$Instigator
+													Categories To Remove=Enemy
+												}
+												Action=CRemoveAIAction
+												{
+													Target Name=$Instigator
+													AI=CAIInteractionSpecifier
+													Delay Between Removes=0
+												}
+												Action=CAddAIAction
+												{
+													Target Name=$Instigator
+													AI=CAIInteractionSpecifier
+													{
+														Marked For Deletion=0
+														Publisher=
+														Trigger Only Once=0
+														Was Triggered=0
+														Auto-Flip Switch=1
+														Trigge Must Have HP=0
+														Triggered By Anything=0
+														Triggered By Players=1
+														Triggered By Player Friends=0
+														Triggered By Enemies=0
+														Triggered By Projectiles=0
+														Triggered By Name=
+														Interaction Description=
+														Interaction Type=Interaction Specifiers/GetCloseThenTalk
+														Action=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt quiet kept here
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=140 the dead keep
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=141 the dead the word
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=142 the dead nothing climbs
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														X Radius=50
+														Attacker Range Modifier=0
+														YX Ratio=0.712766
+														Highlight Self Time=0
+														Highlight Until Clicked=0
+														Is Locked=0
+														Allow Interact If Has Target=1
+														Lock Pick Adjustment=0
+														Inventory item to use as key=Inventory Items/!None
+														Is Bussy Talking=0
+													}
+													Delay Between Adds=0
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Action=CSetDamagedScriptActionAction
+									{
+										New Damaged Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt oath honoured
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Fixt oath breaks
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Target Name=$Instigator
 									}
 								}
 							}
@@ -2116,7 +3316,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -2126,7 +3326,184 @@ CLayerSaveData
 					{
 						Item Count=0
 					}
-					After Action=
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=4
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=$Instigator
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CRemoveCategoryAction
+										{
+											Target Name=$Instigator
+											Categories To Remove=Enemy
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTalk
+												Action=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt quiet kept here
+														Desired Minimum Count=1
+													}
+													Then=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=140 the dead keep
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=141 the dead the word
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=142 the dead nothing climbs
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Else=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=135 the dead his now
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=136 the dead the door
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=137 the dead with you
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt oath breaks
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
 					New Facing Angle=3.94444
 					Angle Variation=0.366519
 				}
@@ -2307,7 +3684,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -2317,7 +3694,184 @@ CLayerSaveData
 					{
 						Item Count=0
 					}
-					After Action=
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=4
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=$Instigator
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CRemoveCategoryAction
+										{
+											Target Name=$Instigator
+											Categories To Remove=Enemy
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTalk
+												Action=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt quiet kept here
+														Desired Minimum Count=1
+													}
+													Then=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=140 the dead keep
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=141 the dead the word
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=142 the dead nothing climbs
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Else=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=135 the dead his now
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=136 the dead the door
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=137 the dead with you
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt oath breaks
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
 					New Facing Angle=2.60054
 					Angle Variation=0.366519
 				}
@@ -2633,7 +4187,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -2643,7 +4197,184 @@ CLayerSaveData
 					{
 						Item Count=0
 					}
-					After Action=
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=2
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=4
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=$Instigator
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CRemoveCategoryAction
+										{
+											Target Name=$Instigator
+											Categories To Remove=Enemy
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=$Instigator
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTalk
+												Action=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt quiet kept here
+														Desired Minimum Count=1
+													}
+													Then=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=140 the dead keep
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=141 the dead the word
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=142 the dead nothing climbs
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Else=CRandomAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=135 the dead his now
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=136 the dead the door
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+															Action=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=137 the dead with you
+																Name of Position=$trigger
+																Position Offset=0.000000,-80.000000
+																After Action=
+																Include In Log=1
+															}
+														}
+													}
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Then=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt oath breaks
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
 					New Facing Angle=Any Direction
 					Angle Variation=0
 				}
@@ -2892,7 +4623,7 @@ CLayerSaveData
 							}
 						}
 					}
-					New Name=
+					New Name=Crypt One Dead
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
@@ -2902,14 +4633,199 @@ CLayerSaveData
 					{
 						Item Count=0
 					}
-					After Action=CSetDestroyedScriptActionAction
+					After Action=CMultipleActionsAction
 					{
-						New Destroyed Action=COpenDoorAction
+						Action=Array
 						{
-							Door Name=Pillars
-							Delay Between Doors=0.5
+							Item Count=2
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=COpenDoorAction
+								{
+									Door Name=Pillars
+									Delay Between Doors=0.5
+								}
+								Target Name=$Instigator
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt oath honoured
+											Desired Minimum Count=1
+										}
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=4
+												Action=CSetTargetTypeAction
+												{
+													Entity Name=$Instigator
+													Name To Target=
+													Valid Targets=
+												}
+												Action=CRemoveCategoryAction
+												{
+													Target Name=$Instigator
+													Categories To Remove=Enemy
+												}
+												Action=CRemoveAIAction
+												{
+													Target Name=$Instigator
+													AI=CAIInteractionSpecifier
+													Delay Between Removes=0
+												}
+												Action=CAddAIAction
+												{
+													Target Name=$Instigator
+													AI=CAIInteractionSpecifier
+													{
+														Marked For Deletion=0
+														Publisher=
+														Trigger Only Once=0
+														Was Triggered=0
+														Auto-Flip Switch=1
+														Trigge Must Have HP=0
+														Triggered By Anything=0
+														Triggered By Players=1
+														Triggered By Player Friends=0
+														Triggered By Enemies=0
+														Triggered By Projectiles=0
+														Triggered By Name=
+														Interaction Description=
+														Interaction Type=Interaction Specifiers/GetCloseThenTalk
+														Action=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt quiet kept here
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=140 the dead keep
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=141 the dead the word
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=142 the dead nothing climbs
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														X Radius=50
+														Attacker Range Modifier=0
+														YX Ratio=0.712766
+														Highlight Self Time=0
+														Highlight Until Clicked=0
+														Is Locked=0
+														Allow Interact If Has Target=1
+														Lock Pick Adjustment=0
+														Inventory item to use as key=Inventory Items/!None
+														Is Bussy Talking=0
+													}
+													Delay Between Adds=0
+												}
+											}
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Action=CSetDamagedScriptActionAction
+									{
+										New Damaged Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt oath honoured
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Fixt oath breaks
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Target Name=$Instigator
+									}
+								}
+							}
 						}
-						Target Name=$Instigator
 					}
 					New Facing Angle=Any Direction
 					Angle Variation=0

@@ -3,7 +3,27 @@ CDialogTree
 Name=Undead Templar
 Portrait=!None
 Should Have Voiceovers=1
-Default Canceled Node Action=
+Default Canceled Node Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
 ------------------------------------------------------------
 Node ID=01 Conversation Start
 Text=Another monster seeking to capture the holy relic? You too will be destroyed!
@@ -336,26 +356,117 @@ Should Have Voiceover=0
 Requirement=Speech moreequal 100
 Reply Text=<Lie> They took me for one of their own. I let them.
 Go to node ID=302 fools
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
 
 Requirement=!None
 Reply Text=Their master wants to bargain. I have not answered him.
 Go to node ID=301 an envoy
-Custom Action=CTriggerRelayAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CTriggerRelayAction
 {
 Relay Name=Fixt garrison takes up arms
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 
 Requirement=!None
 Reply Text=I owe them nothing, and I owe you less.
 Go to node ID=303 they do not part
-Custom Action=CTriggerRelayAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CTriggerRelayAction
 {
 Relay Name=Fixt garrison takes up arms
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 
 Requirement=!None
 Reply Text=I will go.
 Go to node ID=304 go then
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CActivateAction
+{
+Target Name=Fixt door warned you
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
 Is Default Reply=1
 
 ------------------------------------------------------------
@@ -526,4 +637,86 @@ Relay Name=Adds Dialog knight beginning
 }
 Icon=Exit Icon
 Is Default Reply=1
+
+------------------------------------------------------------
+Node ID=310 the oath at the line
+Text=Stop there. They have stopped pretending with you. You knelt to the thing on the hill, and its dead walk behind you like hounds. This line does not part for its servants. Turn back, or draw.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then I draw.
+Go to node ID=311 the servant at the line
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt garrison takes up arms
+}
+}
+}
+
+Requirement=!None
+Reply Text=I will go.
+Go to node ID=312 do not come back
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveCategoryAction
+{
+Target Name=Knight Intro Talker
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CActivateAction
+{
+Target Name=Fixt door warned you
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Is Default Reply=1
+
+------------------------------------------------------------
+Node ID=311 the servant at the line
+Text=To arms! The Bonecaller's servant is at the line!
+Should Have Voiceover=0
+
+------------------------------------------------------------
+Node ID=312 do not come back
+Text=Then go, and do not come back. If I see you at this line again, I will not ask.
+Should Have Voiceover=0
+
+------------------------------------------------------------
+Node ID=313 i told you
+Text=I told you not to come back. To arms!
+Should Have Voiceover=0
 }
