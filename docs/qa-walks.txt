@@ -104,49 +104,6 @@ offered: How are you holding up?
 goes: How are you holding up -> END
 then: the five lines and their exact numbers are printed by the reply's actions and four Fixt Companion Report cans; the walker does not read Canned Object= or If Expression=, so it cannot see them
 
-[0.99.21 CX3]
-tree: Fixt Companion Growth
-node: Distressed Sailor
-says: A sailor learns or a sailor drowns. I have been learning. <+9 health, +8 armor, +3 fighting skill>
-then: the balloon appears over Fernand when the level arrives, and the same line is in the combat log
-
-[0.99.21 CX5]
-tree: Fixt Companion Growth
-node: Bishop Diego
-says: +3 Celestial Smite>
-then: the sixth report line Celestial Smite: N, and that it is 3 higher after a level-up
-
-[0.99.21 CX5]
-tree: Fixt Companion Growth
-node: Darsh
-says: +3 Celestial Smite>
-
-[0.99.21 CX8]
-tree: Fixt Companion Growth
-node: Grace
-says: <+5 health, +3 armor, +1 fighting skill>
-
-[0.99.21 CX8]
-tree: Fixt Companion Growth
-node: Joan of Arc
-says: <+5 health, +3 armor, +1 fighting skill>
-
-[0.99.21 CX8]
-tree: Fixt Companion Growth
-node: Sir Roger Templeton
-says: <+5 health, +3 armor, +1 fighting skill>
-
-[0.99.21 CX8]
-tree: Fixt Companion Growth
-node: Knight of Saladin
-says: <+5 health, +3 armor, +1 fighting skill>
-
-[0.99.21 CX8]
-tree: Fixt Companion Growth
-node: Goblin Grumdjum
-says: <+5 health, +3 armor, +1 fighting skill>
-then: a ranged companion may show no change in Fighting skill
-
 # ---------------------------------------------------------------- 0.99.15 - the oath pays
 
 [0.99.15 WF27]
@@ -965,16 +922,27 @@ then: plays instead of ER1 when he died in your party
 
 # ---------------------------------------------------------------- 0.99.26 - Ernesto joins the companion system (balloon text only)
 
-[0.99.26 EC1]
+# ---------------------------------------------------------------- 0.99.58 - a path of their own (replaces CX3, CX5, CX8, EC1)
+
+[0.99.58 PG5]
+tree: Fixt Companion Growth
+node: Fang
+says: <+10 health, +8 armor, +5 fighting skill>
+then: each companion's balloon shows once per level-up; at level 21 the Maul and Boarding Cutlass lines
+
+[0.99.58 PG5]
+tree: Fixt Companion Growth
+node: Distressed Sailor
+says: <+8 health, +6 armor, +6 fighting skill>
+
+[0.99.58 PG9]
 tree: Fixt Companion Growth
 node: Trapped Conquistador
-says: <Ernesto salutes the sky with his blade.> Another bout, another lesson! Spain will hear of this! <+9 health, +8 armor, +3 fighting skill>
-then: the balloon shows over him on level-up and his health and armor go up
+says: <+8 health, +6 armor, +6 fighting skill>
+then: he grows once per level-up after joining, his perks start, and his old watch is not added again
 
 # ================================================================ 0.99.33 - 0.99.38
-
 # QA rows 0.99.33 - 0.99.38 proved by walking the dialogue. Run: python tools/qa_walk.py --file <this file>
-
 # ---------------------------------------------------------------- 0.99.38 - each in their own way
 
 [0.99.38 JP1]

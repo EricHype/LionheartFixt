@@ -7097,7 +7097,7 @@ or a new game.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| EC1 | Free Ernesto on the Lake and take him along | Level up | A balloon over him: *"<Ernesto salutes the sky with his blade.> Another bout, another lesson! Spain will hear of this! <+9 health, +8 armor, +3 fighting skill>"*, and his health and armor go up |
+| EC1 | Free Ernesto on the Lake and take him along | Level up | ~~A balloon over him: *"<Ernesto salutes the sky with his blade.> Another bout, another lesson! Spain will hear of this! <+9 health, +8 armor, +3 fighting skill>"*, and his health and armor go up~~ **Superseded by PG9 in 0.99.58: Ernesto now grows *+8, +6, +6*** |
 | EC2 | EC1 | Level up again | One balloon and one set of gains per level, not two |
 | EC3 | An existing save with Ernesto already in the party | Dismiss him, ask him back (*"Sure, come with me."*), level up | As EC1 |
 | EC4 | Ernesto in a fight | Let him take damage | His name reads *Ernesto (Injured)*, then *(Badly Injured)*, then *(Near Death)*, and goes back to *Ernesto* as he heals |
@@ -7203,12 +7203,12 @@ level-up line is the balloon text the already-armed growth watcher names by refe
 |---|---|---|---|
 | CX1 | Any companion | Order menu, *How are you holding up?* | Exact numbers, no ranges: the hurt line, `Health at full strength: N.`, `Armor class: N.`, the best-weapon line, `Fighting skill: N.` Five lines |
 | CX2 | Fernand, before and after one level-up | CX1, level up, CX1 again | Health **+9**, armor **+8**, fighting skill **+3**. Health rises **+14** on the level his one-handed skill reaches 50, because the HP formula itself adds 5 at 50 (and again at 100, 150...). Fernand is at 47 in the current saves, so his next level is that one |
-| CX3 | The same level-up | Watch Fernand when the level arrives | His balloon reads *"A sailor learns or a sailor drowns. I have been learning. <+9 health, +8 armor, +3 fighting skill>"*, and the same line is in the combat log afterwards |
+| CX3 | The same level-up | Watch Fernand when the level arrives | ~~His balloon reads *"A sailor learns or a sailor drowns. I have been learning. <+9 health, +8 armor, +3 fighting skill>"*, and the same line is in the combat log afterwards~~ **Superseded by PG5 in 0.99.58: Fernand now grows *+8, +6, +6*, and PG8 checks the old numbers are gone** |
 | CX4 | **A save from before this release**, with a companion along | Level up | CX3's line with the gains on the end. The watcher armed long ago is saved inline in the save, but the balloon it shows loads from data.dat, so the new text must appear anyway |
-| CX5 | Bishop Diego or Darsh | CX1 | A sixth line, `Celestial Smite: N.`, and after a level-up it is 3 higher. Their balloon says `+3 Celestial Smite`, not fighting skill |
+| CX5 | Bishop Diego or Darsh | CX1 | ~~A sixth line, `Celestial Smite: N.`, and after a level-up it is 3 higher. Their balloon says `+3 Celestial Smite`, not fighting skill~~ **Superseded by 0.99.58 (PG5, PG8): the growth was rewritten and their balloon now reads a different Celestial Smite step. The sixth line, `Celestial Smite: N.`, is still worth checking, at the new rate** |
 | CX6 | **Negative.** Any companion other than Diego or Darsh | CX1 | No `Celestial Smite` line at all, not `Celestial Smite: 0.` |
 | CX7 | Two different companions in a row | CX1 on each | Each report describes the companion clicked. The lookups run in cans, and `$Trigger` must still be the clicked companion there (the exe forwards the reply's context into a canned action, 0x4f8160) |
-| CX8 | Grace, Joan, Sir Roger, the Knight of Saladin, Grumdjum | Level up with one along | Their balloon ends `<+5 health, +3 armor, +1 fighting skill>`. A companion who fights at range may show no change in `Fighting skill`, because the grant is one-handed skill and the report shows the best of three |
+| CX8 | Grace, Joan, Sir Roger, the Knight of Saladin, Grumdjum | Level up with one along | ~~Their balloon ends `<+5 health, +3 armor, +1 fighting skill>`. A companion who fights at range may show no change in `Fighting skill`, because the grant is one-handed skill and the report shows the best of three~~ **Superseded by 0.99.58 (PG5, PG8): each companion's growth was rewritten, so these five no longer share one line; check their balloons against the 0.99.58 plans** |
 
 ## 0.99.20 - caltrops at ankle height
 
