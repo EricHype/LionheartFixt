@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.60** | what the walk found | Six defects found by checking QA rows against the dialogue files: Sir Roger's and Sir Tomas's broken lines, the Sceptre XP paid twice, Javier's refusal skipped by Escape, Cortes's reply-less question and the mayor's blackmail continuation. |
 | **0.99.59** | a herald on every road | The Bonecaller's offer meets every way off the Doomed Plateau's arrival, goblin war leaders fight at their own reach, and Jehanne speaks as herself. |
 | **0.99.58** | a path of their own | Each companion grows by his own plan, learns perks (three of them his own) and catches up to your level when he joins. |
 | **0.99.57** | behind the line | The camp's stair no longer catches players on the way to the crypt, the camp is furnished, and the garrison's knights each greet you once, as themselves. |
