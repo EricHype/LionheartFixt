@@ -268,8 +268,8 @@ fresh
 set: Wielder
 choose: Something rides behind my eyes
 at: 10 bound
-offered: I am changing one word in it: keep
-choose: I am changing one word in it: keep
+offered: Change one word. Keep.
+choose: Change one word. Keep.
 does: Then keep it well | The order rewritten XP
 does: Then keep it well | Fixt the hill goes quiet
 then: the award is 4,000 XP (map marker); the dead and knights stop fighting, clicks answer with the new order, striking one restarts the war, Jehanne opens sword down
@@ -294,12 +294,12 @@ then: the alarm
 tree: Crypt Captains
 node: 1 the bonecaller
 set: Inquisitor
-hidden: You said something that is not a sword
+hidden: You want something. Say it.
 goes: The Holy Office has a writ -> 27 the church
 choose: What are you?
 choose: Because you were told to
 at: 10 bound
-hidden: Keep your orders
+hidden: Keep your order.
 then: with Jehanne and it both dead, 4,000 XP
 
 [0.99.15 WF33]
@@ -319,7 +319,7 @@ then: the stat that rises is the one picked (the walker does not name the attrib
 [0.99.14 WF1]
 tree: Crypt Captains
 node: 200 the herald
-says: Will you come and hear him?
+says: Come and hear him
 offered: I will hear him
 then: "One of the dead steps out of the horde..." prints and the conversation opens by itself
 
@@ -335,20 +335,20 @@ tree: Crypt Captains
 node: 1 the bonecaller
 fresh
 set: karma=500
-choose: You said something that is not a sword. Name it.
+choose: You want something. Say it.
 at: 15 the offer
-offered: Keep your orders, then. I will open the keep for you
+offered: Keep your order, then. I will open the door
 
 [0.99.14 WF6]
 tree: Crypt Captains
 node: 1 the bonecaller
 fresh
 set: Speech=110
-choose: Two hundred years of the same order
+choose: Who gave your order?
 at: 10 bound
-choose: Then hear a new order
+choose: The hand is gone.
 at: 20 stands down
-does: Fight well | Fixt truce ends
+does: Then go to war | Fixt truce ends
 then: "The truce is over" prints; the horde turns on it and on you, and it fights them
 
 [0.99.14 WF6]
@@ -356,19 +356,19 @@ tree: Crypt Captains
 node: 1 the bonecaller
 fresh
 set: Divine=80
-choose: I have read the bindings
+choose: I have unpicked bindings
 at: 10 bound
 choose: It is a knot, not a chain
 at: 20 stands down
-does: Fight well | Fixt truce ends
+does: Then go to war | Fixt truce ends
 
 [0.99.14 WF7]
 tree: Crypt Captains
 node: 1 the bonecaller
 fresh
 set: karma=500
-choose: You said something that is not a sword
-choose: Keep your orders, then
+choose: You want something. Say it.
+choose: Keep your order, then
 at: 21 the bargain
 does: Then follow me | Fixt sworn to the Bonecaller
 does: Then follow me | Fixt truce begins
@@ -426,7 +426,7 @@ then: "Something has followed you down" prints; the lie lets you go; refusing br
 tree: Crypt Captains
 node: 1 the bonecaller
 set: Speech=110
-offered: Two hundred years of the same order
+offered: Who gave your order?
 
 [0.99.14 WF21]
 tree: JoanofArc
@@ -444,8 +444,8 @@ tree: Crypt Captains
 node: 1 the bonecaller
 fresh
 set: karma=500; flag:Joan is a companion
-choose: You said something that is not a sword
-choose: Keep your orders, then
+choose: You want something. Say it.
+choose: Keep your order, then
 does: Then follow me | Joan leaves party and attacks player
 then: she leaves the party and turns on you with her vanilla line
 
@@ -2151,7 +2151,7 @@ then: from then on every Inquisitor is hostile (the relay's flag, map-side)
 [0.99.59 HX1]
 tree: The Crypt Captains
 node: 203 the herald at the door
-says: The knights have had their say. Now hear ours.
+says: The knights have spoken. Now my master.
 then: which node the door ring opens is the map's (build_herald_exits.py); the cutscene, the printed arrival line and the camera need a person
 
 [0.99.59 HX4]
@@ -2161,7 +2161,7 @@ goes: I will hear him. -> 201 the herald steps aside
 does: I will hear him. | end non interactive sequence
 does: I will hear him. | relay 'Fixt truce begins'
 choose: I will hear him.
-says: Then walk. They will not touch you.
+says: Walk, then. They will not touch you.
 then: control and camera return; "The dead let you pass." is printed by the map's Fixt truce begins relay; the herald stays put and the Bonecaller can be reached unharmed
 
 [0.99.59 HX5]
@@ -2171,7 +2171,7 @@ goes: No. Get out of my way. -> 202 the herald turns
 does: No. Get out of my way. | end non interactive sequence
 does: No. Get out of my way. | relay 'Fixt herald refused'
 choose: No. Get out of my way.
-says: Then you will meet him the other way.
+says: Then you will meet him another way.
 then: control comes back and the herald fights you (the map's Fixt herald refused relay)
 
 [0.99.59 HX7]
@@ -2183,7 +2183,7 @@ goes: I am a Knight of the Temple -> 202 the herald turns
 does: I am a Knight of the Temple | end non interactive sequence
 does: I am a Knight of the Temple | relay 'Fixt herald refused'
 choose: I am a Knight of the Temple
-says: Then you will meet him the other way.
+says: Then you will meet him another way.
 then: control comes back and the refusal plays as in HX5 (map relay)
 
 # ---------------------------------------------------------------- 0.99.57 - behind the line

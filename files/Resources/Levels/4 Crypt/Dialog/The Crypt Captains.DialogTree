@@ -32,23 +32,25 @@ Forget Trigger=0
 }
 ------------------------------------------------------------
 Node ID=1 the bonecaller
-Text=<The thing in the rotted mail does not raise its weapon.> You are not one of theirs and you are not one of mine, so you are the first new thing on this plateau in longer than I can count. Speak, if you have something that is not a sword.
+Text=A living guest. How rare. The knights have not killed you, and I have not troubled to. Speak. I have time. You do not.
 Should Have Voiceover=0
 
 Requirement=Wielder IS
-Reply Text=Something rides behind my eyes. It says you are not free either.
+Reply Text=Something rides behind my eyes. It says you are bound too.
 Go to node ID=10 bound
 
 Requirement=General Divine Skills moreequal 80
-Reply Text=I have read the bindings on lesser things than you. Yours is still knotted.
+Reply Text=I have unpicked bindings on lesser dead. Yours is still knotted.
 Go to node ID=10 bound
+Icon=Attribute Icon
 
 Requirement=Speech moreequal 80
-Reply Text=Two hundred years of the same order. Who gave it, and are they still alive to lift it?
+Reply Text=Who gave your order? Do they still live to lift it?
 Go to node ID=10 bound
+Icon=Speach Skill Icon
 
 Requirement=Inquisitor NOT
-Reply Text=You said something that is not a sword. Name it.
+Reply Text=You want something. Say it.
 Go to node ID=15 the offer
 
 Requirement=!None
@@ -68,7 +70,7 @@ Perk To Check For=Perks/!Event Title Perks/Necromancer
 }
 }
 }
-Reply Text=I raise the dead too. I will not owe you. You will follow me.
+Reply Text=I raise the dead too. You will follow me.
 Go to node ID=25 the new hand
 
 Requirement=Inquisitor IS
@@ -101,11 +103,11 @@ Icon=Fight Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=5 the answer
-Text=A bonecaller. The last one, I think, unless others were buried better than I was. I raise what falls and I send it up the hill, and the knights in the keep cut it down, and tomorrow I raise it again. You may call that a siege. I have stopped calling it anything.
+Text=The Bonecaller. Everything that falls on this hill rises for me. The knights cut it down. I raise it again. They grow old. I do not.
 Should Have Voiceover=0
 
 Requirement=!None
-Reply Text=Then why keep doing it?
+Reply Text=Why keep doing it?
 Go to node ID=1 the bonecaller
 
 Requirement=!None
@@ -134,23 +136,25 @@ Icon=Fight Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=10 bound
-Text=You see it, then. I did not choose this hill. Something raised me and pointed me at a spear on the far side of those walls, and the pointing has outlived the hand. I cannot put the order down. It is not in me to put it down. That is the whole of my condition.
+Text=You see the chain. Few have. A hand long since dust set me on the spear behind that door. Its order still pulls. That is an insult, and I keep a long account of insults.
 Should Have Voiceover=0
 
 Requirement=Speech moreequal 110
-Reply Text=Then hear a new order, from the only mouth still here to give one: stop.
+Reply Text=The hand is gone. Its order died with it. Take your will back.
 Go to node ID=20 stands down
+Icon=Speach Skill Icon
 
 Requirement=General Divine Skills moreequal 80
-Reply Text=It is a knot, not a chain. Hold still and I will take it off you.
+Reply Text=It is a knot, not a chain. Hold still and I will cut it.
 Go to node ID=20 stands down
+Icon=Attribute Icon
 
 Requirement=Karma LESS 600
 Custom Requirement=CUseCannedExpressionExpression
 {
 Canned Expression=Dialog/Requirements/Faction/Inquisitor NOT
 }
-Reply Text=Keep your orders. I will open the keep for you, and you will owe me the spear.
+Reply Text=Keep your order. I will open the door, and you will owe me.
 Go to node ID=21 the bargain
 
 Requirement=!None
@@ -173,11 +177,11 @@ Perk To Check For=Perks/!Event Title Perks/Necromancer
 }
 }
 }
-Reply Text=Your order was to take the spear. I am changing one word in it: keep.
+Reply Text=Your order says take the spear. Change one word. Keep.
 Go to node ID=26 keep it
 
 Requirement=!None
-Reply Text=Then you die with it on.
+Reply Text=Then you die with it.
 Go to node ID=
 Custom Action=CMultipleActionsAction
 {
@@ -198,11 +202,11 @@ Icon=Fight Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=20 stands down
-Text=Oh. <It looks at its own hands for a while.> Then I am done with the hill, and the hill is not done with me -- they will come for me the moment they notice. Good. Let them come. I have raised every one of them twice and I know exactly where the joints are.
+Text=Gone. After two centuries. No hand commands me now. The knights first. The rest of this hill after, and then whatever lies beneath it.
 Should Have Voiceover=0
 
 Requirement=!None
-Reply Text=Fight well.
+Reply Text=Then go to war.
 Go to node ID=
 Custom Action=CMultipleActionsAction
 {
@@ -284,7 +288,7 @@ Text=It drops the hand signals. Whatever held the rank together has finally gone
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=21 the bargain
-Text=Owe you. <It tries the word out like a coin it has not been offered in a long time.> Then we are two things with an order each, and yours is newer. Break the door and I will walk in behind you, and what the knights have been dying all this time to keep will be handed to me by something still breathing. That is better than the siege. That is very nearly a joke.
+Text=Owe? I owe nothing to a thing that will be dust in fifty years. But open the door, and the spear is mine, and you may leave this hill alive. Consider it a courtesy.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -417,20 +421,20 @@ Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=120 the bonecaller calls
-Text=Here, breathing one. I will not raise a hand to you, which is more than the hill will promise. Come and hear an offer.
+Text=You. Breathing one. Come here. I have an offer, and I will not make it twice.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=15 the offer
-Text=Then here it is. The knights hold a door, and behind it is the spear I was pointed at before you were born. Break the door for me, and the dead will walk around you for as long as you are on this hill. Refuse, and you are one more thing that breathes on a plateau of things that do not.
+Text=My terms, then. Open the knights' door. My dead will part for you while you walk this hill. Refuse, and you will walk it among them.
 Should Have Voiceover=0
 
 Requirement=Karma LESS 600
-Reply Text=Keep your orders, then. I will open the keep for you, and you will owe me the spear.
+Reply Text=Keep your order, then. I will open the door, and you will owe me.
 Go to node ID=21 the bargain
 
 Requirement=!None
-Reply Text=There may be another way. Let me look at what binds you.
+Reply Text=There may be another way. Let me see what binds you.
 Go to node ID=10 bound
 
 Requirement=!None
@@ -444,12 +448,12 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=16 then go
-Text=Then go, and take the hill as you find it. I will not hold them back a second time.
+Text=As you wish. I will not hold them back again.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=200 the herald
-Text=<A skeleton in the rags of a herald's tabard holds up an empty hand.> The one who raises us would speak with you. He waits close by, behind his dead. Will you come and hear him? If you will, the dead will not lay a hand on you until you have.
+Text=My master would speak with you. He waits close by, behind his dead. Come and hear him, and no dead hand will touch you until you have.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -479,17 +483,17 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=201 the herald steps aside
-Text=<It lowers the hand and steps out of your way.> Then walk. They will not touch you. Do not touch them.
+Text=Walk, then. They will not touch you. Do not touch them.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=202 the herald turns
-Text=<The hand closes.> Then you will meet him the other way.
+Text=Then you will meet him another way.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=210 the debt
-Text=<The herald has come down after you, and the doorway behind it is full of the dead.> He kept his word. Not one of them lifted a hand to you on that hill. Now the spear.
+Text=My master kept his word. Not one of his dead lifted a hand to you on that hill. Now the spear.
 Should Have Voiceover=0
 
 Requirement=Speech moreequal 110
@@ -500,6 +504,7 @@ Custom Action=CGiveExperiencePointsToAllPlayersAction
 Get XP Frome=Fixt The debt put off XP
 Experience Points To Add=1
 }
+Icon=Speach Skill Icon
 
 Requirement=!None
 Reply Text=The spear is mine. He was a fool to bargain with me.
@@ -512,17 +517,17 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=211 he can wait
-Text=<It looks at the spear for a long time.> He has waited two hundred years. He can wait for you. But he will always know where you are.
+Text=He has waited two centuries. He can wait for you. He will always know where you are.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=212 a thing that breaks its word
-Text=<The hand closes.> Then you are a thing that breaks its word, on a hill that has only ever held two kinds. Take it, then, if you can carry it out.
+Text=Then you break your word. My master does not forget. Carry it out, if you can.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=25 the new hand
-Text=<It looks at you for a long time, the way you would look at a door you had been told was locked.> The pointing has outlived the hand. I said so. And here is a new hand, and it is one of mine. Point, then.
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -647,7 +652,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=26 keep it
-Text=<Something in the rotted mail goes very still.> Keep. <It says it again, more quietly.> Then I am a guard on the same hill, with the same dead, and the knights are guarding the same door, and two hundred years of the same work can go on without anyone dying of it again. That is not what I was raised for. It is better.
+Text=Keep. One word, and two centuries change. The spear stays where it lies. The knights may guard their door. The hill is mine.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -695,7 +700,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=27 the church
-Text=<It laughs, or the mail does.> A church court. The last person on this hill who trusted one is still burning in the keep. There is nothing for us to say to each other.
+Text=A church court. The last thing they judged on this hill still burns in the keep. Serve your writ, then. You may burn beside her.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -736,7 +741,7 @@ Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=203 the herald at the door
-Text=The knights have had their say. Now hear ours. The one who raises us waits a short walk from this door, behind his dead, away from the knights' line. Will you come? If you will, the dead will not lay a hand on you until you have heard him.
+Text=The knights have spoken. Now my master. He waits a short walk from this door, behind his dead, away from the knights' line. Come, and no dead hand will touch you until you have heard him.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -847,7 +852,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=204 the herald at the side crypt
-Text=The one who raises us would speak with you. He waits back toward the door you came down by, behind his dead. Will you come and hear him? If you will, the dead will not lay a hand on you until you have.
+Text=My master would speak with you. He waits back toward the door you came down by, behind his dead. Come, and no dead hand will touch you until you have heard him.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -958,7 +963,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=205 the herald past the line
-Text=You have come a long way past him. The one who raises us waits at the far end of the plateau, near the door you came down by, behind his dead. Go back past the knights and he will hear you. Will you? The dead will not lay a hand on you until you have.
+Text=You have walked far past him. My master waits at the far end of this hill, near the door you came down by, behind his dead. Go back past the knights. No dead hand will touch you until you have heard him.
 Should Have Voiceover=0
 
 Requirement=!None

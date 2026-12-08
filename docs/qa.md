@@ -6177,7 +6177,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 ## 0.99.61 - the undead side, played
 
-`tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The captains' corridors are a map change, and their new bodies (`tools/build_captain_models.py`, painted by `tools/paint_captain_skins.py`) reach a captain spawned after install. The door knight's lines are a tree change and reach every save.
+`tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The captains' corridors are a map change, and their new bodies (`tools/build_captain_models.py`, painted by `tools/paint_captain_skins.py`) reach a captain spawned after install. The door knight's lines are a tree change and reach every save. The herald's quiet moment (`tools/build_herald_quiet.py`) is a map change; the Bonecaller's and the herald's new lines (`tools/build_bonecaller_voice.py`) are a tree change and reach every save.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
@@ -6202,6 +6202,12 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | CK19 | Same, the south corridor | Look for the Bonecaller | Unmoved, behind its dead a short walk from the door, as the herald says |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
+| CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |
+| CK23 | After CK22 | Stop fighting and stand still, or step back from the fight | Within about four seconds the herald steps out and the offer opens |
+| CK24 | After CK23 | *"I will hear him."*, then watch for ten seconds | *"The dead let you pass."* and the truce holds: no *"You struck one of the dead..."*, your companions stand down |
+| CK25 | **Regression.** `beforefloor2`, no fight | Walk straight out of the door's area | The herald's offer opens as before, with no extra wait you would notice |
+| CK26 | The Bonecaller, any save | Talk to it | No stage directions, short lines: *"A living guest. How rare..."*. The Speech checks show the Speech icon; the General Divine Skills checks show the Attribute icon |
+| CK27 | The herald, any save | Read its offer | *"My master would speak with you..."*, no stage direction; the replies are as before |
 
 ## 0.99.60 - what the walk found
 
