@@ -721,6 +721,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=Sir Esteban is dead.
 Go to node ID=1 Fixt refuses Esteban's killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -827,6 +892,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=I would like to become an initiate.
 Go to node ID=1 Fixt refuses a Templar killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -2016,6 +2146,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=Sir Esteban is dead.
 Go to node ID=1 Fixt refuses Esteban's killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -2122,6 +2317,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=I would like to become an initiate.
 Go to node ID=1 Fixt refuses a Templar killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -3260,6 +3520,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=Sir Esteban is dead.
 Go to node ID=1 Fixt refuses Esteban's killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -3366,6 +3691,71 @@ Quest=Levels/Wilderness/Quests/Kill Guard Esteban for the Goblin Patrol
 }
 Reply Text=I would like to become an initiate.
 Go to node ID=1 Fixt refuses a Templar killer
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=10
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Fixt Templar Order Refused
+Modification is permanent=0
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=0
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
+}
+Action=CSetQuestSatusToFailedIfActiveAction
+{
+Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
+}
+}
+}
 Icon=Quest Icon
 
 Requirement=!None
@@ -4418,71 +4808,6 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Then I will go.
 Go to node ID=
-Custom Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=10
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=Fixt Templar Order Refused
-Modification is permanent=0
-Character to modify=Player#1-9#
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
-}
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
-}
-}
-}
 Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
@@ -4493,71 +4818,6 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Then I will go.
 Go to node ID=
-Custom Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=10
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=Fixt Templar Order Refused
-Modification is permanent=0
-Character to modify=Player#1-9#
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
-}
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Templar Order Refused
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Lord Javier
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Sir Auric
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Donate Gold to Knights Templar
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Seek out Guard Esteban
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Aid Sir Auric
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Discover Fate of the Lost Knight Patrol
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Forge a Lion Shield
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Eliminate Slaver menace in Barcelona
-}
-Action=CSetQuestSatusToFailedIfActiveAction
-{
-Quest=Levels/1 Barcelona/Quests/Temple District/Knights Templar Initiation/Initiation Quest of the Knights Templar
-}
-}
-}
 Icon=Exit Icon
 Is Default Reply=1
 }

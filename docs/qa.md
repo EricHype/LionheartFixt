@@ -6175,6 +6175,20 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.60 - what the walk found
+
+`tools/build_walk_findings.py` (WK) edits trees only, so it reaches every save. The dialogue walk checks (`tools/qa_walk.py`) found all six; the rows below are what a person still has to see.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| WK1 | The English Shrine, Sir Roger | Ask about the Queen and her druids | *"The Queen keeps druids, Lionheart. She has taken them in, and what they bring her she does not ask twice about. My Order came to this shrine..."* The clause is said once, not twice |
+| WK2 | Montserrat, Sir Tomas de Vilanova's journal | Read its first entry | *"The abbot met us at the gate and gave us the outer hall, beside the abbey's own knights. Twelve of us, and his brothers within."* No stray *"., and"* |
+| WK3 | La Calle Perdida, a Dark Wielder carrying the lifeless Sceptre, the Sceptre quest started | Relican's return dialogue: *"I have the Sceptre, but it is a dead thing..."*, then answer the Herbalist task | The Sceptre XP is paid **once**, when you answer the Herbalist task, not also at the turn-in |
+| WK4 | Same, carrying the spirited Sceptre | *"I have recovered the Sceptre of Bone."*, then the Herbalist task | Paid once, at the Herbalist task |
+| WK5 | Lord Javier, a Templar killer, or Esteban's killer who took the goblin contract | Open his refusal, leave it with **Escape** instead of *"Then I will go."*, then talk to him again | The refusal is not offered again, and the journal shows every open Templar initiation quest failed |
+| WK6 | The Port District, Cortes, the arm not yet finished | Talk to him | *"Not yet, I'll let you know when it's complete."* is offered. With the finished arm in hand, only *"Yes, I have the arm."* |
+| WK7 | Montaillou, the mayor's blackmail (MY8) | *"Keep your magic. Pay me, or the Bishop hears this story before supper."* | He pays, and the conversation goes straight on to where Beatrice is (`100 Task 7`), with no blank row to click |
+
 ## 0.99.59 - a herald on every road
 
 `tools/build_herald_exits.py` (HX) is a map change: it reaches a save that has not entered the Doomed Plateau, such as `beforefloor2`. The tree reaches every save.
@@ -6430,7 +6444,7 @@ Found by the Gate 2 audit (`docs/qa-gate2-save-audit.md`) and the guards' XP que
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | QR1 | A Wielder initiate sent to Galileo by Cedric, in the Inquisition | Talk to the Prisoner Wielder | *"I'm looking for Galileo."* is offered. It never appeared in vanilla |
-| QR2 | Same, at Galileo | Let him explain how a spirit is got, then carry on talking | *"Cedric told me to seek you out to obtain a spirit for my wand."* is still offered mid-conversation |
+| QR2 | Same, at Galileo | Carry on talking before he explains how a spirit is got, then after | *"Cedric told me to seek you out to obtain a spirit for my wand."* is offered mid-conversation until he has explained, and is gone after: vanilla retires it then (the Inquisition Pit deactivates `Galileo Talked about how get Spirit already`). *Reworded 0.99.60: it read "is still offered" after he explains, which vanilla never intended.* |
 | QR3 | A Knight of Saladin with *Travel to Montserrat* from Jafar | Reach Brother Montgomerie at Montserrat (or take Sahar's ring) | The quest shows **completed**, and the Temple District siege does not later fail it |
 | QR4 | Any other faction | Do the same | No *Travel to Montserrat* entry appears |
 | QR5 | Darkwood Cave | Enter, then pick up the Darkwood | *Obtain Darkwood from the Wilderness* completes, and the rod quest still advances |
@@ -6691,7 +6705,7 @@ Found by the Gate 2 audit (`docs/qa-gate2-save-audit.md`) and the guards' XP que
 | JP1 | Ether plane, Jameson, with Relican's Necromancer title | Reach *"*If* I was properly motivated"* | *"I did not come to ask, ghost. The dead answer to me now. Raise the bridge."* is offered above the insult |
 | JP2 | Same | Beg first, then look at the answers | The same reply is offered after *"Oh, be silent!"* |
 | JP3 | Same | Take it, then *"Good. Now be silent."* | *"<The spirit jerks, as if on a chain.>..."*; the bridge piece moves as on the shame route; Karma drops by 50 (`savecheck.py save latest` before and after) |
-| JP4 | Same, after JP3 | Talk to him again and reach `160` | The compel reply is gone, so it cannot be paid twice |
+| JP4 | Same, after JP3 | Talk to him again | `160` cannot be reached again: once the bridge is up, vanilla hides every *"There must be a way out"* that leads there, so the compel reply cannot be paid twice. *Reworded 0.99.60: it asked you to reach `160`, which cannot be done.* |
 | JP5 | Ether plane, without the title | JP1 and JP2 | No compel reply; the vanilla answers only |
 
 `tools/build_wasp_queen_name.py`. A `2 Montserrat/4 Animal Cave` not yet entered.

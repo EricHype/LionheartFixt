@@ -25,7 +25,8 @@ dialogwalk.py. The header names the row by its section's version and its ID, bec
                                       (END: the conversation closes)
     does: Words are wasted | relay    an effect of that reply contains the right side, and certainly happens (not
                                       only under a condition the facts leave undecided)
-    then: ...                         free text, ignored: what the row also asks that a walk cannot see
+    lacks: I have the Sceptre | XP    no effect of that reply contains the right side, under any condition
+    then: ...                       free text, ignored: what the row also asks that a walk cannot see
 
 Steps run in order, so a check reads like the row. A check passes when every step holds; the first failing step
 is reported with what the walker saw instead.
@@ -65,10 +66,20 @@ def parse(text):
             raise SystemExit("qa-walks.txt:%d: a step before any [version ID] header" % n)
         key, _, val = line.partition(":")
         key = key.strip().lower()
-        if key not in ("tree", "node", "set", "fresh", "choose", "at", "says", "offered", "hidden", "count", "goes", "does", "then"):
+        if key not in ("tree", "node", "set", "fresh", "choose", "at", "says", "offered", "hidden", "count", "goes", "does", "lacks", "then"):
             raise SystemExit("qa-walks.txt:%d: unknown step %r" % (n, key))
         cur["steps"].append((key, val.strip(), n))
     return checks
+
+
+def narrow(hits, text):
+    """When a fragment matches several replies, one whose whole text is the fragment wins ("I would like to become an
+    initiate." beside "I have decided that I would like to become an initiate.")."""
+    if len(hits) > 1:
+        exact = [o for o in hits if o.reply.text.strip().lower().rstrip(".!?") == text.strip().lower().rstrip(".!?")]
+        if len(exact) == 1:
+            return exact
+    return hits
 
 
 class Fail(Exception):
@@ -151,7 +162,7 @@ def run(dw, game, check, show=False):
                         raise Fail("%d shown%s at %s, %s expected: %s" % (k, (" and %d undecided" % und) if und else "", node.node_id, val, describe()))
                 elif key == "goes":
                     left, _, right = val.partition("->")
-                    hits = shown_with(left.strip())
+                    hits = narrow(shown_with(left.strip()), left)
                     if len(hits) != 1:
                         raise Fail("%d shown replies match %r at %s" % (len(hits), left.strip(), node.node_id))
                     goto, want = hits[0].reply.goto, right.strip()
@@ -160,7 +171,7 @@ def run(dw, game, check, show=False):
                         raise Fail("%r goes to %r, not %r" % (left.strip(), goto or "END", want))
                 elif key == "does":
                     left, _, right = val.partition("|")
-                    hits = [o for o in offered if left.strip().lower() in o.reply.text.lower() and o.gate is not False]
+                    hits = narrow([o for o in offered if left.strip().lower() in o.reply.text.lower() and o.gate is not False], left)
                     if len(hits) != 1:
                         raise Fail("%d replies match %r at %s" % (len(hits), left.strip(), node.node_id))
                     want = right.strip().lower()
@@ -172,6 +183,14 @@ def run(dw, game, check, show=False):
                             raise Fail("%r does %r only under a condition these facts leave undecided: %s"
                                        % (left.strip(), right.strip(), o.effects))
                         raise Fail("%r does not %r; it does: %s" % (left.strip(), right.strip(), o.effects or "nothing"))
+                elif key == "lacks":
+                    left, _, right = val.partition("|")
+                    hits = narrow([o for o in offered if left.strip().lower() in o.reply.text.lower() and o.gate is not False], left)
+                    if len(hits) != 1:
+                        raise Fail("%d replies match %r at %s" % (len(hits), left.strip(), node.node_id))
+                    bad = [e for e in hits[0].effects if right.strip().lower() in e.lower()]
+                    if bad:
+                        raise Fail("%r does %r: %s" % (left.strip(), right.strip(), bad))
         except Fail as e:
             return "line %d: %s" % (n, e)
         except SystemExit as e:          # dialogwalk's own refusals (no such tree, ambiguous reply)

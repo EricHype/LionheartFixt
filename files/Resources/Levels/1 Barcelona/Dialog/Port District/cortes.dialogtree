@@ -112,7 +112,26 @@ Icon=Quest Icon
 Requirement=!None
 Custom Requirement=CExpressionNot
 {
-Operand1=
+Operand1=CAND
+{
+Operand1=CActionExpression
+{
+Action=CIsQuestStateTheCurrentStateAction
+{
+Quest=Levels/1 Barcelona/Quests/Port District/Give Cortes a Hand
+State=VTH2DOJX
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CActionCheckForInventoryItem
+{
+Who to give check=$instigator
+Inventory Item To Check For=Inventory/Specific Item Cans/Quest Items/Cortez Arm
+}
+}
+}
 }
 Reply Text=Not yet, I'll let you know when it's complete.
 Go to node ID=10 goodbye

@@ -186,7 +186,7 @@ def build_mayor():
     new = ("Requirement=!None" + CR + "Custom Requirement=" + gate + "Reply Text=" + BLACKMAIL + CR + "Go to node ID=" +
            MAYOR_NODE + CR + "Custom Action=" + B(*act) + "Icon=Quest Icon" + CR + CR)
     t = t[:end] + new + t[end:]
-    t = append_nodes(t, [lhbuild.node(MAYOR_NODE, MAYOR_TEXT, [{"text": "", "go": "100 Task 7"}])])
+    t = append_nodes(t, [lhbuild.node(MAYOR_NODE, MAYOR_TEXT, [{"text": "", "go": "100 Task 7", "default": True}])])
     return [MAYOR_TREE] if write(MAYOR_TREE, t) else []
 
 

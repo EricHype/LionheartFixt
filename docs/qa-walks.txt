@@ -90,6 +90,74 @@ fresh
 hidden: I have been charged to retrieve
 hidden: I come for Lord Relican
 
+# ---------------------------------------------------------------- 0.99.60 - what the walk found
+
+[0.99.60 WK1]
+tree: SirRoger
+node: 60 the queens favour
+says: She has taken them in, and what they bring her she does not ask twice about. My Order came to this shrine
+
+[0.99.60 WK2]
+tree: Sir Tomas de Vilanova
+node: 10 first entry
+says: The abbot met us at the gate and gave us the outer hall, beside the abbey's own knights. Twelve of us, and his brothers within.
+
+[0.99.60 WK3]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: item:Wielder DARK Quest Rod Bone NO Spirit; quest:Create a Rod Of Bone=UFG3W5T9; var:Herbalist Dead=0
+lacks: I have the Sceptre, but it is a dead thing | XP
+choose: I have the Sceptre, but it is a dead thing
+choose: auto
+at: 40 dark wielder task 2
+does: I shall do it | XP +1 (from 'Find Scepter of Bone Relican XP')
+then: the journal and the XP total: paid once in all
+
+[0.99.60 WK4]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: item:Wielder DARK Quest Rod Bone WITH Spirit; quest:Create a Rod Of Bone=UFG3W5T9; var:Herbalist Dead=0
+lacks: I have recovered the Sceptre of Bone | XP
+choose: I have recovered the Sceptre of Bone
+choose: auto
+at: 40 dark wielder task 2
+does: I shall do it | XP +1 (from 'Find Scepter of Bone Relican XP')
+
+[0.99.60 WK5]
+tree: LordJavier
+node: 1 Fixt refuses a Templar killer
+lacks: Then I will go | Fixt Templar Order Refused
+lacks: Then I will go | FAILED
+
+[0.99.60 WK5]
+tree: LordJavier
+node: 3 Return Dialogue
+set: perk:Templar Killer
+does: I would like to become an initiate | Fixt Templar Order Refused += 1
+does: I would like to become an initiate | quest 'Initiation Quest of the Knights Templar' FAILED
+then: leave the refusal with Escape, talk again: the refusal is not offered and the journal shows the failures
+
+[0.99.60 WK6]
+tree: cortes
+node: 3 Return Dialogue Arm
+fresh
+count: 1
+offered: Not yet, I'll let you know when it's complete.
+
+[0.99.60 WK6]
+tree: cortes
+node: 3 Return Dialogue Arm
+set: quest:Give Cortes a Hand=VTH2DOJX; item:Cortez Arm
+offered: Yes, I have the arm.
+hidden: Not yet, I'll let you know when it's complete.
+
+[0.99.60 WK7]
+tree: mayor
+node: 91 Fixt blackmail
+choose: auto
+at: 100 Task 7
+then: in the game, no blank row to click
+
 # ================================================================ 0.99.0 - 0.99.21
 
 # QA walks for docs/qa.md sections 0.99.0 through 0.99.21. Run: python tools/qa_walk.py --file <this file>
@@ -1419,6 +1487,7 @@ then: on return (3 return no drink) "No thank you, I don't drink." also goes to 
 [0.99.45 LR6]
 tree: Port District/cortes
 node: 3 Return Dialogue Arm
+set: quest:Give Cortes a Hand=WEDKYW9X
 offered: Not yet, I'll let you know when it's complete.
 goes: Not yet -> 10 goodbye
 choose: Not yet
@@ -1610,19 +1679,19 @@ tree: Temple District/LordJavier
 node: 3 Return Dialogue
 fresh
 set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=done
+does: Sir Esteban is dead | Fixt Templar Order Refused += 1
+does: Sir Esteban is dead | 'Seek out Lord Javier Fernandez' FAILED
+does: Sir Esteban is dead | 'Complete the Tasks of Sir Auric' FAILED
+does: Sir Esteban is dead | 'Donate Gold to the Knights Templar' FAILED
+does: Sir Esteban is dead | 'Assist Sir Esteban at the Crossroads' FAILED
+does: Sir Esteban is dead | 'Earn the Trust of Sir Auric' FAILED
+does: Sir Esteban is dead | 'Find the Lost Knight in the Sewers' FAILED
+does: Sir Esteban is dead | 'Forge the Lion Shield' FAILED
+does: Sir Esteban is dead | 'Eliminate the Slaver Menace' FAILED
+does: Sir Esteban is dead | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
 choose: Sir Esteban is dead
 says: Spare me your words. The goblins at the crossroads boast
 goes: Then I will go -> END
-does: Then I will go | Fixt Templar Order Refused += 1
-does: Then I will go | 'Seek out Lord Javier Fernandez' FAILED
-does: Then I will go | 'Complete the Tasks of Sir Auric' FAILED
-does: Then I will go | 'Donate Gold to the Knights Templar' FAILED
-does: Then I will go | 'Assist Sir Esteban at the Crossroads' FAILED
-does: Then I will go | 'Earn the Trust of Sir Auric' FAILED
-does: Then I will go | 'Find the Lost Knight in the Sewers' FAILED
-does: Then I will go | 'Forge the Lion Shield' FAILED
-does: Then I will go | 'Eliminate the Slaver Menace' FAILED
-does: Then I will go | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
 then: savecheck shows Fixt Templar Order Refused = 1
 
 [0.99.39 OR5]
@@ -1644,11 +1713,11 @@ fresh
 set: perk:FACTION Templar Killer; quest:Kill Guard Esteban for the Goblin Patrol=never
 goes: I would like to become an initiate -> 1 Fixt refuses a Templar killer
 hidden: Sir Esteban is dead
+does: I would like to become an initiate | Fixt Templar Order Refused += 1
+does: I would like to become an initiate | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
 choose: I would like to become an initiate
 says: You? The names of the brothers you cut down
 goes: Then I will go -> END
-does: Then I will go | Fixt Templar Order Refused += 1
-does: Then I will go | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
 
 [0.99.39 OR7]
 tree: SirAuric
@@ -2420,9 +2489,9 @@ tree: LordJavier
 node: 1 Conversation Start
 fresh
 set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=K7BQ2XR4
+does: Sir Esteban is dead. | Fixt Templar Order Refused
 choose: Sir Esteban is dead.
 at: 1 Fixt refuses Esteban's killer
-does: Then I will go. | Fixt Templar Order Refused
 then: only Javier's refusal is walked here; Sahar's road question, Relican's Montserrat line, Machiavelli's Montaillou pay and the vault guard fight need a person; each said or paid once and its flag at 1 in the save
 
 # ---------------------------------------------------------------- 0.99.51 - in his own voice
@@ -2592,12 +2661,20 @@ goes: I'm looking for Galileo. -> 10 Galileo
 tree: Galileo
 node: 1 Conversation Start
 fresh
-set: quest:Bind Spirit to Rod=J5WOL4C2; noflag:Galileo Talked about how get Spirit already
+set: quest:Bind Spirit to Rod=J5WOL4C2; flag:Galileo Talked about how get Spirit already
 choose: I'm not an Inquisitor, I've just come to speak with you.
 at: 20 not inquisitor
 offered: Cedric told me to seek you out to obtain a spirit for my wand.
-# Pit3 deactivates 'Galileo Talked about how get Spirit already' when he has explained (its comment: "Active is NOT
-# talked about. Inactive HAS talked about it"), so noflag is the state the row describes.
+then: the flag entity is active until he has explained (its comment: "Active is NOT talked about"); the Inquisition Pit deactivates it then
+
+[0.99.47 QR2]
+tree: Galileo
+node: 1 Conversation Start
+fresh
+set: quest:Bind Spirit to Rod=J5WOL4C2; noflag:Galileo Talked about how get Spirit already
+choose: I'm not an Inquisitor, I've just come to speak with you.
+at: 20 not inquisitor
+hidden: Cedric told me to seek you out to obtain a spirit for my wand.
 
 [0.99.47 QR3]
 tree: Brother Montgomerie
