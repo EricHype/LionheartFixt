@@ -3,6 +3,7 @@
     python tools/qa_walk.py                 # run every check in docs/qa-walks.txt, write docs/test-route/walked.json
     python tools/qa_walk.py AM JV           # only checks whose ID starts with one of these
     python tools/qa_walk.py --show AM3      # print the walk as it goes
+    python tools/qa_walk.py --file my.txt   # run another checks file; writes nothing
 
 Each check in docs/qa-walks.txt is a row of docs/qa.md written as a short script for LionheartModTools'
 dialogwalk.py. The header names the row by its section's version and its ID, because IDs repeat across sections
@@ -22,7 +23,8 @@ dialogwalk.py. The header names the row by its section's version and its ID, bec
     count: 6                          this many replies are shown (blank auto-advance replies draw no row, so not counted)
     goes: Goodbye -> END              the shown reply containing the left side leads to a node containing the right
                                       (END: the conversation closes)
-    does: Words are wasted | relay    an effect of that reply contains the right side
+    does: Words are wasted | relay    an effect of that reply contains the right side, and certainly happens (not
+                                      only under a condition the facts leave undecided)
     then: ...                         free text, ignored: what the row also asks that a walk cannot see
 
 Steps run in order, so a check reads like the row. A check passes when every step holds; the first failing step
@@ -161,12 +163,19 @@ def run(dw, game, check, show=False):
                     hits = [o for o in offered if left.strip().lower() in o.reply.text.lower() and o.gate is not False]
                     if len(hits) != 1:
                         raise Fail("%d replies match %r at %s" % (len(hits), left.strip(), node.node_id))
-                    if not any(right.strip().lower() in e.lower() for e in hits[0].effects):
-                        raise Fail("%r does not %r; it does: %s" % (left.strip(), right.strip(), hits[0].effects or "nothing"))
+                    want = right.strip().lower()
+                    o = hits[0]
+                    if not any(want in e.lower() and sure for e, sure in zip(o.effects, o.sure)):
+                        if any(want in e.lower() for e in o.effects):
+                            # it is there, but under a condition these facts leave undecided: name the facts, or the
+                            # row is only conditionally true
+                            raise Fail("%r does %r only under a condition these facts leave undecided: %s"
+                                       % (left.strip(), right.strip(), o.effects))
+                        raise Fail("%r does not %r; it does: %s" % (left.strip(), right.strip(), o.effects or "nothing"))
         except Fail as e:
-            return "qa-walks.txt:%d: %s" % (n, e)
+            return "line %d: %s" % (n, e)
         except SystemExit as e:          # dialogwalk's own refusals (no such tree, ambiguous reply)
-            return "qa-walks.txt:%d: %s" % (n, e)
+            return "line %d: %s" % (n, e)
     return None
 
 
@@ -174,9 +183,15 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     show = "--show" in argv
     argv = [a for a in argv if a != "--show"]
+    src = CHECKS
+    if "--file" in argv:                  # another checks file: run it, write nothing
+        i = argv.index("--file")
+        src = Path(argv[i + 1]).resolve()
+        del argv[i:i + 2]
+    writes = not argv and src == CHECKS
     dw = _modtools.load("dialogwalk", None, module="lionheart_modtools_dialogwalk")
     game = dw.Game(ROOT / "files", _modtools.vanilla())
-    checks = parse(CHECKS.read_text(encoding="utf-8"))
+    checks = parse(src.read_text(encoding="utf-8"))
     rows = json.loads(ROWS.read_text(encoding="utf-8"))
     sections = {}
     for r in rows:
@@ -204,9 +219,9 @@ def main(argv=None):
         else:
             passed += 1
             print("pass  %s %s%s" % (c["version"], c["id"], "  (the rest needs a person: see then:)" if partial else ""))
-    if not argv:
+    if writes:
         OUT.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("\n%d of %d checks pass%s" % (passed, len(picked), "" if argv else "; wrote " + str(OUT.relative_to(ROOT))))
+    print("\n%d of %d checks pass%s" % (passed, len(picked), "; wrote " + str(OUT.relative_to(ROOT)) if writes else ""))
     return 0 if passed == len(picked) else 1
 
 

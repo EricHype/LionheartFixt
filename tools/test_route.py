@@ -74,7 +74,19 @@ def walked(rows):
     f = D / "walked.json"
     if not f.exists():
         return
-    res = {(w["section"], w["id"]): w for w in json.loads(f.read_text(encoding="utf8")) if "section" in w}
+    # a row may have several checks (one per tree it touches): it is walked only if every one passes
+    res = {}
+    for w in json.loads(f.read_text(encoding="utf8")):
+        if "section" not in w:
+            continue
+        k = (w["section"], w["id"])
+        if k not in res:
+            res[k] = dict(w)
+        else:
+            r0 = res[k]
+            r0["partial"] = r0.get("partial") or w.get("partial")
+            if w["result"] != "pass" and r0["result"] == "pass":
+                r0["result"], r0["detail"] = w["result"], w["detail"]
     for r in rows:
         w = res.get((r["section"], r["id"]))
         if not w or r["status"] != "keep":

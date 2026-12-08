@@ -89,3 +89,2551 @@ node: 1 Conversation Start
 fresh
 hidden: I have been charged to retrieve
 hidden: I come for Lord Relican
+
+# ================================================================ 0.99.0 - 0.99.21
+
+# QA walks for docs/qa.md sections 0.99.0 through 0.99.21. Run: python tools/qa_walk.py --file <this file>
+# Some rows span several trees; they get one check per tree, under the same header.
+
+# ---------------------------------------------------------------- 0.99.21 - companions say what they are
+
+[0.99.21 CX1]
+tree: Generic Companion Dialog
+node: 01 Conversation Start
+offered: How are you holding up?
+goes: How are you holding up -> END
+then: the five lines and their exact numbers are printed by the reply's actions and four Fixt Companion Report cans; the walker does not read Canned Object= or If Expression=, so it cannot see them
+
+[0.99.21 CX3]
+tree: Fixt Companion Growth
+node: Distressed Sailor
+says: A sailor learns or a sailor drowns. I have been learning. <+9 health, +8 armor, +3 fighting skill>
+then: the balloon appears over Fernand when the level arrives, and the same line is in the combat log
+
+[0.99.21 CX5]
+tree: Fixt Companion Growth
+node: Bishop Diego
+says: +3 Celestial Smite>
+then: the sixth report line Celestial Smite: N, and that it is 3 higher after a level-up
+
+[0.99.21 CX5]
+tree: Fixt Companion Growth
+node: Darsh
+says: +3 Celestial Smite>
+
+[0.99.21 CX8]
+tree: Fixt Companion Growth
+node: Grace
+says: <+5 health, +3 armor, +1 fighting skill>
+
+[0.99.21 CX8]
+tree: Fixt Companion Growth
+node: Joan of Arc
+says: <+5 health, +3 armor, +1 fighting skill>
+
+[0.99.21 CX8]
+tree: Fixt Companion Growth
+node: Sir Roger Templeton
+says: <+5 health, +3 armor, +1 fighting skill>
+
+[0.99.21 CX8]
+tree: Fixt Companion Growth
+node: Knight of Saladin
+says: <+5 health, +3 armor, +1 fighting skill>
+
+[0.99.21 CX8]
+tree: Fixt Companion Growth
+node: Goblin Grumdjum
+says: <+5 health, +3 armor, +1 fighting skill>
+then: a ranged companion may show no change in Fighting skill
+
+# ---------------------------------------------------------------- 0.99.15 - the oath pays
+
+[0.99.15 WF27]
+tree: Crypt Captains
+node: 210 the debt
+set: Speech=110
+offered: <Lie> He will have it
+does: <Lie> | The debt put off XP
+choose: <Lie> He will have it
+at: 211 he can wait
+then: the award is 2,500 XP; the amount lives on the map marker the reply names, which the walker does not read
+
+[0.99.15 WF28]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 01 Conversation Start
+fresh
+set: Templar
+choose: I'm not here to steal the relic
+choose: Yes, I am a Knight Templar
+at: 40 knight
+offered: I bring the order's word
+does: I bring the order's word | Crypt War Tide += 1
+choose: I bring the order's word
+then: the reserve comes up at once (relay Fixt the line holds, in the map)
+
+[0.99.15 WF28]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 40 knight
+set: Templar; var:Fixt Templar Word Given=1
+hidden: I bring the order's word
+
+[0.99.15 WF28]
+tree: Crypt Captains
+node: 200 the herald
+set: Templar
+offered: I am a Knight of the Temple. Tell your master no.
+
+[0.99.15 WF28]
+tree: JoanofArc
+node: 700 the oath
+set: Templar
+choose: I wear the same cross
+says: You wear the cross, and you sold it to the dead. Draw!
+then: the map shows node 700 to a sworn character
+
+[0.99.15 WF29]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: Wielder; perk:Necromancer; karma=600
+offered: You will follow me
+choose: You will follow me
+at: 25 the new hand
+does: Then follow me | Fixt Master of the Bonecaller
+does: Then follow me | Fixt sworn to the Bonecaller
+does: Then follow me | Fixt truce begins
+then: in the Burial Chamber, taking the Lance calls no debt
+
+[0.99.15 WF30]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: Wielder
+choose: Something rides behind my eyes
+at: 10 bound
+offered: I am changing one word in it: keep
+choose: I am changing one word in it: keep
+does: Then keep it well | The order rewritten XP
+does: Then keep it well | Fixt the hill goes quiet
+then: the award is 4,000 XP (map marker); the dead and knights stop fighting, clicks answer with the new order, striking one restarts the war, Jehanne opens sword down
+
+[0.99.15 WF31]
+tree: 4 Crypt/Dialog/Efreeti
+node: 01 Conversation Start
+set: var:Fixt The Hill Is Quiet=1
+choose: I wish to undo the curse
+does: | freed in peace
+then: "The word has come down ahead of you" prints in each chamber and the dead keep
+
+[0.99.15 WF32]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 01 Conversation Start
+set: Inquisitor
+offered: By the writ of the Holy Office
+does: By the writ of the Holy Office | Fixt garrison takes up arms
+then: the alarm
+
+[0.99.15 WF32]
+tree: Crypt Captains
+node: 1 the bonecaller
+set: Inquisitor
+hidden: You said something that is not a sword
+goes: The Holy Office has a writ -> 27 the church
+choose: What are you?
+choose: Because you were told to
+at: 10 bound
+hidden: Keep your orders
+then: with Jehanne and it both dead, 4,000 XP
+
+[0.99.15 WF33]
+tree: 4 Crypt/Dialog/Efreeti
+node: 01 Conversation Start
+set: Saladin
+choose: I am a Knight of Saladin
+at: 101 the order's debt
+does: make me stronger | += 1
+choose: make me stronger
+at: 100 save inga
+does: | COMPLETED
+then: the stat that rises is the one picked (the walker does not name the attribute)
+
+# ---------------------------------------------------------------- 0.99.14 - the war you can see
+
+[0.99.14 WF1]
+tree: Crypt Captains
+node: 200 the herald
+says: Will you come and hear him?
+offered: I will hear him
+then: "One of the dead steps out of the horde..." prints and the conversation opens by itself
+
+[0.99.14 WF2]
+tree: Crypt Captains
+node: 200 the herald
+goes: I will hear him -> 201
+does: I will hear him | Fixt truce begins
+then: "The dead let you pass" prints; no undead attacks you or your companions, and they do not attack them
+
+[0.99.14 WF5]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: karma=500
+choose: You said something that is not a sword. Name it.
+at: 15 the offer
+offered: Keep your orders, then. I will open the keep for you
+
+[0.99.14 WF6]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: Speech=110
+choose: Two hundred years of the same order
+at: 10 bound
+choose: Then hear a new order
+at: 20 stands down
+does: Fight well | Fixt truce ends
+then: "The truce is over" prints; the horde turns on it and on you, and it fights them
+
+[0.99.14 WF6]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: Divine=80
+choose: I have read the bindings
+at: 10 bound
+choose: It is a knot, not a chain
+at: 20 stands down
+does: Fight well | Fixt truce ends
+
+[0.99.14 WF7]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: karma=500
+choose: You said something that is not a sword
+choose: Keep your orders, then
+at: 21 the bargain
+does: Then follow me | Fixt sworn to the Bonecaller
+does: Then follow me | Fixt truce begins
+then: the dead leave you alone for the rest of the map
+
+[0.99.14 WF7]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 10 relic
+set: var:Fixt Sworn to the Bonecaller=1
+hidden: Yes, I am a Knight Templar.
+hidden: No, but I must help you protect the relic
+then: the node's own line still asks "Are you a Knight?"; the recruitment answers are what is gone
+
+[0.99.14 WF7]
+tree: 4 Crypt/Dialog/Efreeti
+node: 01 Conversation Start
+set: var:Crypt War Tide=-3; var:Fixt The Hill Is Quiet=0
+choose: I wish to undo the curse
+does: | freed into a ruin
+
+[0.99.14 WF8]
+tree: Crypt Captains
+node: 200 the herald
+goes: No. Get out of my way. -> 202
+does: No. Get out of my way. | Fixt herald refused
+then: it turns and fights; the Bonecaller still holds its fire and can be talked to
+
+[0.99.14 WF15]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 305 watch that one
+says: The dead are letting it walk!
+then: he shouts it as you accept the herald; a click opens his challenge (300), not his usual line
+
+[0.99.14 WF16]
+tree: 4 Crypt/Dialog/UndeadTemplar.DialogTree
+node: 300 the dead let you walk
+set: Speech=100
+offered: <Lie> They took me for one of their own
+goes: <Lie> They took me -> 302
+goes: I will go. -> 304
+does: Their master wants to bargain | Fixt garrison takes up arms
+does: I owe them nothing | Fixt garrison takes up arms
+then: the lie and "I will go" fire no relay (a walk cannot assert an absence); the pillar door still opens when Joan falls
+
+[0.99.14 WF19]
+tree: Crypt Captains
+node: 210 the debt
+set: Speech=110
+says: Now the spear.
+goes: <Lie> He will have it -> 211
+does: The spear is mine | Fixt the debt is refused
+then: "Something has followed you down" prints; the lie lets you go; refusing brings it and three groups of dead
+
+[0.99.14 WF20]
+tree: Crypt Captains
+node: 1 the bonecaller
+set: Speech=110
+offered: Two hundred years of the same order
+
+[0.99.14 WF21]
+tree: JoanofArc
+node: 700 the oath
+fresh
+says: Stand back! You reek of the necromancer
+count: 2
+goes: Then we draw. -> END
+does: Then we draw. | Joan Player chose combat in dialog
+goes: I am going. -> 701
+then: she opens with this before and after meeting her; the pillar door opens when she falls
+
+[0.99.14 WF22]
+tree: Crypt Captains
+node: 1 the bonecaller
+fresh
+set: karma=500; flag:Joan is a companion
+choose: You said something that is not a sword
+choose: Keep your orders, then
+does: Then follow me | Joan leaves party and attacks player
+then: she leaves the party and turns on you with her vanilla line
+
+# ---------------------------------------------------------------- 0.99.13 - what the Plateau playtest found
+
+[0.99.13 JC1]
+tree: JoanofArc
+node: 1 Conversation Start
+set: noflag:Joan player spoken to Spirit Council; race=Human
+choose: Who are you?
+hidden: spoken to your Council
+choose: I demand that you surrender the Lance.
+choose: auto
+hidden: Your Council has told me
+choose: The Council?
+hidden: Your Council has told me
+choose: You speak nonsense
+hidden: Your Council has told me
+
+[0.99.13 JC1]
+tree: JoanofArc
+node: 3 Return Dialogue Hate Player
+set: noflag:Joan player spoken to Spirit Council
+hidden: I have spoken to your Council
+
+[0.99.13 JC1]
+tree: JoanofArc
+node: 10 jehanne
+set: flag:Joan player spoken to Spirit Council
+offered: I have spoken to your Council
+
+# ---------------------------------------------------------------- 0.99.10 - what the re-score found
+
+[0.99.10 BF6]
+tree: 8 Alamut/Dialog/OldMan
+node: 1 Conversation Start
+set: var:Saladin Rank=3
+choose: auto
+choose: auto
+choose: auto
+at: 40 ruse
+offered: every year since
+goes: standing order -> 45 combat
+
+[0.99.10 BF7]
+tree: GoblinKhan
+node: 500 Start in Persia
+choose: accompany me
+at: 501
+says: Let us go forth and sow destruction
+then: the click opens this conversation rather than a fight; after the reply he attacks the desert's enemies and not you
+
+# ---------------------------------------------------------------- 0.99.8 - the raid has a leader
+
+[0.99.8 HR1]
+tree: Fixt Hamlet Raid
+node: 1 parley
+offered: Then I will cut them loose myself.
+goes: Then I will cut them loose myself -> END
+then: the reply carries no action; the fight starts from the map when the conversation closes
+
+[0.99.8 HR3]
+tree: Fixt Hamlet Raid
+node: 1 parley
+set: Speech=75
+does: Your hold on them is thin | Fixt War-Priest withdraws
+choose: Your hold on them is thin
+at: 2 withdraw
+then: he vanishes in a flash, the soldiers stand down, and he does not come back
+
+[0.99.8 HR4]
+tree: Fixt Hamlet Raid
+node: 1 parley
+set: Tribal=75; mana=20; flag:Fixt War-Priest threads left
+does: Take hold of it and pull | take mana
+does: Take hold of it and pull | Fixt War-Priest wrest
+choose: Take hold of it and pull
+at: 3 wrest
+then: the band around him stands down; after 20 seconds he speaks again ("Back again"), four bands in all
+
+[0.99.8 HR5]
+tree: weirdwoman
+node: 06 Return Destroyed Montaillou
+set: var:Fixt Cathar Friend=1; var:Fixt Cathars Called Off=0
+offered: Call them off
+choose: Call them off
+does: Thank you | Fixt Hamlet Cathars called off
+choose: Thank you
+hidden: Call them off
+then: the bears stop hunting you, including those later fights bring
+
+[0.99.8 HR5]
+tree: weirdwoman
+node: 06 Return Destroyed Montaillou
+fresh
+hidden: Call them off
+
+# ---------------------------------------------------------------- 0.99.0 - the English Shrine
+
+[0.99.0 SH3]
+tree: 7 English Shrine/Dialog/SirRoger
+node: 01 Conversation Start Male, Not Inquisitor
+set: perk:Servant of the Queen
+choose: Your Queen already owes me a service
+says: The Queen keeps druids
+goes: That changes nothing. Stand aside. -> END
+does: That changes nothing. Stand aside. | Sir Roger Switch Talk AI
+then: the scene ends, you can move, and he can be spoken to again
+
+# ================================================================ 0.99.22 - 0.99.32
+
+# QA walks for docs/qa.md sections 0.99.22 - 0.99.32 (dialogue rows only).
+
+# ---------------------------------------------------------------- 0.99.32 - momma's pie
+
+[0.99.32 PI1]
+tree: GoblinGirl
+node: 200 Returning after killing the woodsman
+fresh
+choose: Here, I brought you his liver
+says: Don't leave town, I'll be right back!
+goes:  -> END
+does:  | fade screen down
+does:  | Goblin Girl brings the pie
+then: the screen is black for about two seconds, and she then opens 225 "Here, I baked you a pie..." on her own, with no click (the can reopens her tree at 225)
+
+[0.99.32 PI2]
+tree: GoblinGirl
+node: 225 Liver pie
+set: PE=7
+says: Here, I baked you a pie
+choose: Under the liver there is a sharp green smell
+at: 227
+does: I will carry it everywhere | Give the Liver Pie
+then: the plain blank reply at 225 gives the same pie can; the pie lands in the inventory once
+
+[0.99.32 PI3]
+tree: GoblinGirl
+node: 227 momma's seasoning
+does: I will carry it everywhere | Goblin Girl after the pie
+then: the swapped click opens 205 after the pie, "You came back! Did you eat the pie yet?...", both times, including after leaving the map; never 200
+
+[0.99.32 PI4]
+tree: GoblinGirl
+node: 205 after the pie
+says: You came back! Did you eat the pie yet?
+offered: Right behind me, then.
+does: Right behind me | companion
+then: she is in the party
+
+[0.99.32 PI5]
+tree: GoblinGirl
+node: 200 Returning after killing the woodsman
+set: var:Gave the Goblin Girl the Liver=1
+says: How many innocents did you kill?
+hidden: I pulverized him
+goes: I have your pie already, remember? -> 205 after the pie
+does: I have your pie already | Goblin Girl after the pie
+choose: 1
+at: 205 after the pie
+then: the next click opens 205 directly
+
+[0.99.32 PI6]
+tree: GoblinGirl
+node: 200 Returning after killing the woodsman
+fresh
+says: How many innocents did you kill?
+offered: Here, I brought you his liver.
+offered: I pulverized him so thoroughly
+offered: You frighten me.
+hidden: I have your pie already
+
+# ---------------------------------------------------------------- 0.99.30 - the questions stay
+
+[0.99.30 SY1]
+tree: Man in Stocks in Prison
+node: 3 Return Dialogue With Quest
+fresh
+set: quest:Rescue the sylvant's brother from the chambers of the Inquisition=6DTEH1P9
+says: I beg you...Help me leave this place!
+offered: I'm still looking for your brother
+offered: Eastern Knights?
+offered: Who are you?
+offered: Why are you locked up like this?
+offered: How much would you pay me to not kick you in the ribs?
+offered: Goodbye
+count: 6
+
+[0.99.30 SY2]
+tree: Man in Stocks in Prison
+node: 3 Return Dialogue With Quest
+fresh
+set: quest:Rescue the sylvant's brother from the chambers of the Inquisition=QBS67BGK; item:Potion Prisoner Inquisition Free
+offered: Your brother sent me to free you.
+choose: Your brother sent me to free you.
+at: 50 Rescue
+does: Yes, I have it | takes item potion prisoner inquisition free
+choose: Yes, I have it
+at: 55 Leaving Prison
+then: he is freed as before
+
+[0.99.30 SY3]
+tree: Man in Stocks in Prison
+node: 3 Return Dialogue With Quest
+fresh
+set: quest:Rescue the sylvant's brother from the chambers of the Inquisition=6DTEH1P9
+offered: I'm still looking for your brother. I will help you leave.
+goes: I'm still looking for your brother -> 100 sob
+
+# ---------------------------------------------------------------- 0.99.29 - the shaman's boon (Rakeb)
+
+[0.99.29 RK1]
+tree: Rakeb
+node: 136 Vision
+set: flag:store open
+says: We hope the items have served you well
+offered: I would like to buy some items.
+does: I would like to buy some items | opens the shop
+
+[0.99.29 RK4]
+tree: Rakeb
+node: 136 Vision
+set: noflag:store open
+hidden: I would like to buy some items.
+
+# ---------------------------------------------------------------- 0.99.27 - Felipe fights back
+
+[0.99.27 FK9]
+tree: Woodcutter.DialogTree
+node: 30 Pepe's plight
+set: flag:daughter attacked; Speech=40
+choose: I searched the forest and found nothing. I am sorry. <Lie>
+at: 33 he believes you
+says: <His shoulders drop.> Then she is gone. Thank you for looking. Few strangers would have.
+then: 33 sets nothing, so the next visit is the friendly greeting with the Darkwood still on offer (map side)
+
+[0.99.27 FK10]
+tree: Woodcutter.DialogTree
+node: 30 Pepe's plight
+set: flag:daughter attacked; Speech=39
+choose: I searched the forest and found nothing. I am sorry. <Lie>
+at: 34 he sees through it
+says: <He looks at you a long time.> You are lying. It is all over you
+does:  | Fixt Felipe Knows
+does:  | activate 'Angry Return'
+then: the next visit opens the angry greeting, as FK1 (the map reads Angry Return)
+
+[0.99.27 FK11]
+tree: Woodcutter.DialogTree
+node: 30 Pepe's plight
+set: flag:daughter attacked
+choose: I am the reason she did not come home.
+at: 31 she never came home
+
+[0.99.27 FK14]
+tree: Woodcutter.DialogTree
+node: 30 Pepe's plight
+set: flag:daughter attacked; Speech=39
+choose: I searched the forest and found nothing.
+at: 34 he sees through it
+says: Begone
+then: 31 also ends "Begone, and do not use her name to me again."; neither node mentions the cave (read by eye)
+
+[0.99.27 GG4]
+tree: GoblinEntranceGuard
+node: 3 Return Dialogue
+set: quest:Find and resecue Inquisitor Darsh=DKHILB8Z
+does: I have come to find Inquisitor Darsh | deactivate 'welcomed at the gate'
+choose: I have come to find Inquisitor Darsh.
+at: 11 darsh friend
+says: <The guard shrugs.> The priest? He sits in our pens. The shaman Rakeb set his price
+count: 0
+then: the camp does not turn hostile, and later crossings are silent (the polygon reads welcomed at the gate)
+
+[0.99.27 GG5]
+tree: GoblinEntranceGuard
+node: 1 Conversation Start Gob 1
+fresh
+set: quest:Find and resecue Inquisitor Darsh=DKHILB8Z
+choose: Inquisitor Darsh
+at: 10 darsh
+says: you may join him...In our slave pens!
+does:  | relay 'Make Goblins Hostile Relay'
+then: the fight starts, as vanilla
+
+# ---------------------------------------------------------------- 0.99.26 - the killing blow is yours
+
+[0.99.26 FK1]
+tree: Woodcutter.DialogTree
+node: 2 Return Dialogue angry
+fresh
+set: var:Fixt Felipe Knows=1; quest:Bring the Woodcutter's Eyes to the Goblin Shaman=4MH7UVMD
+says: What do you want? What do you think I have to say to *you*?
+offered: <Leave him alone.>
+offered: I need your eyes and liver
+count: 2
+then: the map opens this greeting, not "Hello again, friend" (Angry Return); without Rakeb's quest only <Leave him alone.> shows
+
+[0.99.26 FK2]
+tree: Woodcutter.DialogTree
+node: 30 Pepe's plight
+set: flag:daughter attacked; Speech=39
+choose: I searched the forest and found nothing.
+at: 34 he sees through it
+does:  | Fixt Felipe Knows
+does:  | activate 'Angry Return'
+then: the next visit is FK1's angry greeting
+
+[0.99.26 FK3]
+tree: Woodcutter.DialogTree
+node: 2 Return Dialogue angry
+fresh
+set: var:Fixt Felipe Knows=1
+goes: <Leave him alone.> -> 32 nothing to say
+choose: <Leave him alone.>
+says: <He turns his back on you and goes on with his work.>
+count: 0
+
+[0.99.26 FK4]
+tree: Woodcutter.DialogTree
+node: 2 Return Dialogue angry
+fresh
+offered: I didn't mean to offend you, who are you?
+offered: What's wrong?
+goes: I didn't mean to offend you -> 11 Felipe
+goes: What's wrong? -> 5 Woodcutters problems
+
+[0.99.26 FK6]
+tree: Rakeb
+node: 63 Returning after the node 60 without accepting the other task
+fresh
+set: quest:Bring the Woodcutter's Eyes to the Goblin Shaman=3EUUJA40; quest:Eliminate devil fish for shaman=done
+offered: One of my companions carries his eyes and liver.
+choose: One of my companions carries his eyes and liver.
+says: We sensed that you have that which we desire.
+does: Here they are | COMPLETED
+choose: Here they are
+at: 130 reward
+does: Thank you | gold +125
+
+[0.99.26 FK7]
+tree: Rakeb
+node: 63 Returning after the node 60 without accepting the other task
+fresh
+set: quest:Bring the Woodcutter's Eyes to the Goblin Shaman=3EUUJA40; quest:Eliminate devil fish for shaman=done; item:Woodsman Eyes; item:Woodsman Liver
+hidden: One of my companions carries his eyes and liver.
+choose: 1
+at: 120 Returning with the eyes
+then: reply 1 was "I have the woodsman's eyes and liver."; the map opens 63 for this save
+
+[0.99.26 GG1]
+tree: GoblinEntranceGuard
+node: 3 Return Dialogue
+says: Greetings goblin friend. What do you want?
+goes: Nothing today. -> END
+does: Nothing today | deactivate 'welcomed at the gate'
+then: every later crossing, both ways, is silent (the polygon's challenge-given branch)
+
+[0.99.26 GG2]
+tree: GoblinEntranceGuard
+node: 3 Return Dialogue
+set: Speech=40
+offered: I have come to seek an audience with your great leader.
+does: seek an audience | deactivate 'welcomed at the gate'
+choose: seek an audience
+at: 30 khan
+says: You seek the Great Khan?
+then: later crossings are silent
+
+[0.99.26 GG3]
+tree: GoblinEntranceGuard
+node: 1 Conversation Start Gob 1
+set: Speech=40
+at: Conversation Start Gob 1
+says: Stand fast and be recognized
+does: I have come to seek an audience | activate 'welcomed at the gate'
+does: I have come to rid this forest | relay 'Make Goblins Hostile Relay'
+then: the map plays this node on the first walk-up
+
+# ---------------------------------------------------------------- 0.99.25 - the guild runner
+
+[0.99.25 GX4]
+tree: Fixt Guild Runner
+set: money=10
+offered: Take me to Juanita.
+does: Take me to Juanita | gold -5
+does: Take me to Juanita | 02 Thieves Congregation
+goes: Take me to Juanita -> END
+then: you arrive within sight of Juanita, with your companions; nothing in the den reacts
+
+[0.99.25 GX5]
+tree: Fixt Guild Runner
+set: money=3
+hidden: Take me to Juanita.
+offered: I do not have five gold.
+offered: Not now.
+count: 2
+choose: I do not have five gold.
+says: Then you walk, like everyone else.
+
+# ---------------------------------------------------------------- 0.99.24 - the trolls talk like trolls
+
+[0.99.24 TT1]
+tree: Warning Troll
+node: 01 Greeting
+fresh
+set: quest:Find the lost boy Tomas in the Sewers=KLET2WR9; noflag:Tomas debt settled
+choose: A boy came down here from the city
+at: 40 parley
+says: Small one. Yes. Is in the deep. Not my rock to give. You talk to chief
+says: Chief is far end
+says: My people not touch you
+then: one short answer in the drones' grammar
+
+[0.99.24 TT2]
+tree: Warning Troll
+node: 95 the chief
+fresh
+set: quest:Find the lost boy Tomas in the Sewers=KLET2WR9; flag:Troll Peace Keeper; noflag:Tomas debt settled
+choose: I am looking for a human child
+at: 96 the boy
+choose: Name your price, then.
+says: Two hundred
+then: the ore (101: iron in daylight, the same man), the field, Enrique (130: his name), the bell and the rite (111) branches keep their facts; every line short, plain and his, none past two or three sentences
+
+[0.99.24 TT3]
+tree: Warning Troll
+node: 120 the field
+set: IN=3
+says: A huge lava troll lies on his back
+choose: <Count them.>
+says: Thirteen.
+then: at IN 6+ "<Wererats and thieves. In the same party.>" leads to 123's inference; the narration is short; the rite and PE looks are 121 and 122
+
+[0.99.24 TT4]
+tree: Warning Troll
+node: 92 not yours
+says: Not yours. You pay first.
+count: 0
+then: the chest does not open, the line is over the chief's head, he stays where he is, nobody turns hostile (map side)
+
+[0.99.24 TT5]
+tree: Warning Troll
+node: 93 theft
+says: That is ours. I told you.
+count: 1
+does: <There is nothing to say.> | FIGHT: 'Lava Troll'
+does: <There is nothing to say.> | FIGHT: 'Troll Chief'
+then: a fight icon; the chief speaks where he stands, never vanishes, no other troll in his place (map side)
+
+[0.99.24 TT8]
+tree: Warning Troll
+node: 126 the field desecrated
+says: A shape in the dust where he lay
+then: the desecration scene still plays on the field (map relay)
+
+[0.99.24 TT9]
+tree: Warning Troll
+node: 01 Greeting
+fresh
+set: quest:Help the Thieves Destroy the Beggars Guild=done
+offered: The wererats are finished. The beggars' guild is done.
+choose: The wererats are finished
+at: 30 troll trade
+says: Wererats gone? They take Trolls. In the dark.
+says: You go to chief
+does: Then I will go to your chief | activate 'Troll Peace Keeper'
+then: no hide is given (no item in the reply's effects); the cure and beggar-master routes satisfy the same OR gate
+
+[0.99.24 TT10]
+tree: Warning Troll
+node: 95 the chief
+fresh
+set: quest:Troll Hide for Quinn=QN8HD4LM; quest:Discover a cure for wererat lycanthropy=done; flag:Troll Peace Keeper
+hidden: I would rather not take one from a living one.
+offered: I am asking you for one.
+choose: I am asking you for one.
+at: 134 the hide owed
+does:  | gives item lava troll hide
+then: with Speak for the Trolls done it is the old 133 instead
+
+[0.99.24 TT11]
+tree: Warning Troll
+node: 95 the chief
+fresh
+set: quest:Find the lost boy Tomas in the Sewers=KLET2WR9; flag:Troll Peace Keeper; noflag:Tomas debt settled
+choose: I am looking for a human child
+choose: Keep him. Nobody up there will miss one beggar boy
+at: 135 the silence
+does: <Take the coin.> | 150
+does: <Take the coin.> | Karma += -75
+does: <Take the coin.> | Fixt Tomas Sold
+then: afterwards "I am looking for a human child" is gone (its gate asks not Fixt Tomas Sold > 0)
+
+[0.99.24 TT12]
+tree: marisol
+node: 4 Return dialogue 2
+fresh
+set: var:Fixt Tomas Sold=1; quest:Find the lost boy Tomas in the Sewers=KLET2WR9
+hidden: Yes, I found him
+offered: He is dead. The trolls had him.
+does: He is dead | FAILED
+choose: He is dead
+at: 36 dead
+then: she runs
+
+[0.99.24 TT13]
+tree: Gate District/Blacksmith
+node: 792 agreed
+fresh
+set: var:Fixt Tomas Sold=1; quest:Find the lost boy Tomas in the Sewers=KLET2WR9
+hidden: Send Tomas
+
+[0.99.24 TT14]
+tree: Warning Troll
+node: 96 the boy
+fresh
+set: perk:Child Killer; Speech=45
+goes: He is a child -> 137 the rock tells
+choose: He is a child
+says: You say child. You. <He does not move.> The rock tells us of your misdeeds.
+goes: Name your price -> 97 the price
+choose: Name your price
+says: Two hundred
+
+[0.99.24 TT15]
+tree: Warning Troll
+node: 96 the boy
+fresh
+set: perk:Child Killer
+goes: Keep him. Nobody -> 136 the silence expected
+choose: Keep him. Nobody
+says: The rock tells us of your misdeeds. I wondered if you would ask.
+does: <Take the coin.> | 150
+does: <Take the coin.> | Karma += -75
+
+[0.99.24 TT16]
+tree: Warning Troll
+node: 96 the boy
+fresh
+set: Speech=45
+goes: He is a child -> 98 talked down
+goes: Keep him. Nobody -> 135 the silence
+
+[0.99.24 TT17]
+tree: Warning Troll
+node: 94 both
+says: Coin, and the small one. Both.
+then: the rescue plays as before, then the chief says this as control returns and every troll attacks; the 150 gold and -75 karma stay (map side)
+
+[0.99.24 TT18]
+tree: marisol
+node: 4 Return dialogue 2
+fresh
+set: var:Fixt Tomas Sold=1; quest:Find the lost boy Tomas in the Sewers=ZZKX5PFU
+hidden: He is dead
+offered: Yes, I found him down there.
+does: Yes, I found him | COMPLETED
+
+# ---------------------------------------------------------------- 0.99.28 - the champion goes home (slide text only)
+
+[0.99.28 ER1]
+tree: Fixt Ending Slides
+node: 900 friend ernesto
+says: Ernesto went home to Barcelona, as he had always meant to
+then: plays after Fang's slot with Ernesto on the stage, only when he lived and travelled with you (series and stage are map side)
+
+[0.99.28 ER2]
+tree: Fixt Ending Slides
+node: 900 friend ernesto dead
+says: Ernesto died in a bout he had never been told was real
+then: plays instead of ER1 when he died in your party
+
+# ---------------------------------------------------------------- 0.99.26 - Ernesto joins the companion system (balloon text only)
+
+[0.99.26 EC1]
+tree: Fixt Companion Growth
+node: Trapped Conquistador
+says: <Ernesto salutes the sky with his blade.> Another bout, another lesson! Spain will hear of this! <+9 health, +8 armor, +3 fighting skill>
+then: the balloon shows over him on level-up and his health and armor go up
+
+# ================================================================ 0.99.33 - 0.99.38
+
+# QA rows 0.99.33 - 0.99.38 proved by walking the dialogue. Run: python tools/qa_walk.py --file <this file>
+
+# ---------------------------------------------------------------- 0.99.38 - each in their own way
+
+[0.99.38 JP1]
+tree: Trapped Spirit1
+set: perk:Necromancer; noflag:Jameson already activated bridge
+choose: Where am I?
+choose: There must be a way out
+choose: How do I get to the next island
+says: *If* I was properly motivated
+offered: I did not come to ask, ghost. The dead answer to me now. Raise the bridge.
+goes: I did not come to ask -> 720 Fixt Jameson compelled
+then: offered above the insult ("I have heard enough from you, ghost.") -- the walker does not check order
+
+[0.99.38 JP2]
+tree: Trapped Spirit1
+set: perk:Necromancer; noflag:Jameson already activated bridge
+choose: Where am I?
+choose: There must be a way out
+choose: How do I get to the next island
+choose: Please, spirit, I beg you
+says: Oh, be silent!
+offered: I did not come to ask, ghost. The dead answer to me now. Raise the bridge.
+
+[0.99.38 JP3]
+tree: Trapped Spirit1
+set: perk:Necromancer; noflag:Jameson already activated bridge
+choose: Where am I?
+choose: There must be a way out
+choose: How do I get to the next island
+choose: I did not come to ask
+says: <The spirit jerks, as if on a chain.>
+offered: Good. Now be silent.
+does: Good. Now be silent | Move Second Rock for Path
+does: Good. Now be silent | Karma += -50
+then: the bridge piece moves in the map; savecheck.py shows Karma down 50
+
+[0.99.38 JP4]
+tree: Trapped Spirit1
+node: 160 island
+set: perk:Necromancer; flag:Jameson already activated bridge
+hidden: I did not come to ask
+then: by walking, 160 cannot be reached again after the bridge: vanilla hides every "There must be a way out" once 'Jameson already activated bridge' exists; that the bridge relay creates it is map-side
+
+[0.99.38 JP5]
+tree: Trapped Spirit1
+fresh
+set: noflag:Jameson already activated bridge
+choose: Where am I?
+choose: There must be a way out
+choose: How do I get to the next island
+hidden: I did not come to ask
+choose: Please, spirit, I beg you
+hidden: I did not come to ask
+
+# ---------------------------------------------------------------- 0.99.37 - promises the spirits were made
+
+[0.99.37 PV3]
+tree: La Calle Perdida/Pedro
+set: flag:Pedro switch island top checker
+offered: Have you found a small lever around here?
+choose: Have you found a small lever
+does: Thank you | gives item rod switch working calle top island
+does: Thank you | activate 'pedro gave you the lever'
+then: that the death drop reads 'pedro gave you the lever' (no second lever) is map-side
+
+[0.99.37 GW1]
+tree: GoblinKhan
+node: 06 The Champion Returns
+fresh
+set: perk:Goblin Chum; perk:Goblin Blooded; perk:Goblin Champion; Wielder
+choose: I have business
+offered: Great Khan, I would serve the Horde again. What does the war need?
+choose: I would serve the Horde again
+choose: What campaign is this
+choose: Impregnable?
+says: beginning with that fool Guard Esteban
+then: the Warrens greeting that sends a Champion to 06 is map-side
+
+[0.99.37 GW2]
+tree: GoblinKhan
+node: 06 The Champion Returns
+fresh
+set: perk:Goblin Champion
+says: The Everlasting is mine because you brought it to me
+choose: I have business
+offered: Great Khan, I would serve the Horde again
+then: journal shows Goblin Champion; combat log shows Sneak +30, Poison Resistance +35; the greeting is map-side
+
+[0.99.37 GW6]
+tree: GoblinKhan
+node: 500 Start in Persia
+says: Hello, Goblin morsel
+offered: I would be honored if you would accompany me.
+then: whether the Khan stands at Alamut (Champion title, sworn, not Butu's side) is map-side
+
+[0.99.37 VG1]
+tree: SecretQuestGuard
+says: Halt! This area is off limits to outsiders.
+then: companions do not attack him (map-side Enemy removal)
+
+[0.99.37 VG2]
+tree: Sewers/Dialog/Skulker
+node: 3 Return Dialogue
+set: quest:Rob the Thieves Vault=VLT2TAKE; var:Fixt Vault Door Quiet=1; var:Fixt Vault Guard Fought=0
+offered: I have your strongbox.
+does: I have your strongbox | gold +500
+then: that slipping past sets Fixt Vault Door Quiet is the guard's Slipped Past node
+
+[0.99.37 VG3]
+tree: SecretQuestGuard
+set: var:Fixt Vault Guard Fought=1; perk:Thief Friend; Speech=40; Barter=35; money=1000; Sneak=35
+offered: Then I am no outsider
+offered: My mistake
+count: 2
+then: that one hit sets Fixt Vault Guard Fought and companions then fight him is map-side
+
+[0.99.37 VG4]
+tree: Sewers/Dialog/Skulker
+node: 3 Return Dialogue
+set: quest:Rob the Thieves Vault=VLT2TAKE; var:Fixt Vault Door Quiet=1; var:Fixt Vault Guard Fought=1
+offered: I have your strongbox.
+does: I have your strongbox | gold +400
+then: that a companion's hit sets Fixt Vault Guard Fought is map-side
+
+[0.99.37 VG5]
+tree: Sewers/Dialog/Skulker
+node: 3 Return Dialogue
+set: quest:Rob the Thieves Vault=VLT2TAKE; var:Fixt Vault Door Quiet=0
+offered: I have your strongbox.
+does: I have your strongbox | gold +400
+then: the guard's fight reply ("Then I am no outsider...") starts the den fight as before
+
+[0.99.37 RX1]
+tree: La Calle Perdida/Lord Relican
+set: flag:Relican started giving quests already to player; quest:Create a Rod Of Bone=never; item:wielder dark quest rod bone no spirit
+choose: These events please me
+choose: I agree, what would you have me do
+at: 40 dark wielder task 1
+offered: I have the Sceptre, but it is a dead thing
+choose: I have the Sceptre, but it is a dead thing
+says: Empty. Amontep's darkwood
+says: enchanter
+
+[0.99.37 RX2]
+tree: La Calle Perdida/Lord Relican
+set: flag:Relican started giving quests already to player; quest:Create a Rod Of Bone=never; item:wielder dark quest rod bone no spirit; var:Herbalist Dead=0
+choose: These events please me
+choose: I agree, what would you have me do
+choose: I have the Sceptre, but it is a dead thing
+does: Do it yourself | gives item fixt crude sceptre of bone
+does: Do it yourself | takes item wielder dark quest rod bone no spirit
+does: Do it yourself | Karma += -25
+does: Do it yourself | COMPLETED
+choose: Do it yourself
+says: Empty? Then it is fortunate you brought it to a necromancer
+choose: auto
+at: 40 dark wielder task 2
+says: Quinn
+does: I shall do it | Find Scepter of Bone Relican XP
+then: Crude Sceptre gives +1 (not +2) to each Thought and Tribal discipline when equipped; XP is paid once
+
+[0.99.37 RX3]
+tree: La Calle Perdida/Lord Relican
+set: flag:Relican started giving quests already to player; quest:Create a Rod Of Bone=never; item:wielder dark quest rod bone no spirit
+choose: These events please me
+choose: I agree, what would you have me do
+choose: I have the Sceptre, but it is a dead thing
+goes: I will take it to the enchanter -> END
+does: I will take it to the enchanter | K7MQ3XRB
+then: K7MQ3XRB's journal text names the mad enchanter beneath the well; ether-plane and return-dialogue binds still work (RX7, RX8)
+
+[0.99.37 RX4]
+tree: La Calle Perdida/Lord Relican
+fresh
+set: flag:Relican started giving quests already to player; quest:Create a Rod Of Bone=never; item:wielder dark quest rod bone no spirit
+choose: These events please me
+choose: I agree, what would you have me do
+choose: Tell me more about this Sceptre
+at: 40 sceptre
+offered: I have the Sceptre, but it is a dead thing
+goes: dead thing -> 48 Fixt Relican Names the Madman
+choose: I have the Sceptre, but it is a dead thing
+offered: Do it yourself, then.
+offered: I will take it to the enchanter.
+
+[0.99.37 RX5]
+tree: La Calle Perdida/Lord Relican
+set: flag:Relican started giving quests already to player; quest:Create a Rod Of Bone=never; item:wielder dark quest rod bone with spirit; var:Herbalist Dead=0
+choose: These events please me
+choose: I agree, what would you have me do
+offered: I already have the Sceptre
+does: I already have the Sceptre | COMPLETED
+choose: I already have the Sceptre
+choose: auto
+at: 40 dark wielder task 2
+does: I shall do it | Find Scepter of Bone Relican XP
+then: the XP is paid once (the walker has no step for an effect's absence)
+
+[0.99.37 RX6]
+tree: La Calle Perdida/Lord Relican
+fresh
+set: flag:Relican started giving quests already to player
+choose: These events please me
+choose: I agree, what would you have me do
+offered: I will find the Sceptre.
+hidden: dead thing
+hidden: I already have the Sceptre
+
+[0.99.37 RX7]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: item:wielder dark quest rod bone no spirit; quest:Create a Rod Of Bone=K7MQ3XRB
+offered: I have the Sceptre, but it is a dead thing
+does: dead thing | gives item fixt crude sceptre of bone
+does: dead thing | Karma += -25
+does: dead thing | COMPLETED
+choose: dead thing
+says: Empty? Then it is fortunate
+
+[0.99.37 RX8]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: item:wielder dark quest rod bone with spirit; quest:Create a Rod Of Bone=HZTN20XD
+offered: I have recovered the Sceptre of Bone.
+does: I have recovered the Sceptre of Bone | COMPLETED
+then: the Enchanter's bind (relay Fixt Bind Sceptre of Bone) is map-side; full Sceptre +2; no Karma from the bind
+
+[0.99.37 EO1]
+tree: Mad EnchanterEncounter
+node: 03 Conversation Start at Island
+set: Barter=35; quest:Initiation Quest for the Dark Wielders=VW69HPUY
+fresh
+choose: I have no wish to fight you
+choose: Oh, but I do have something you want
+choose: I am from the far south
+says: I shall let you live
+offered: My word was true, and I can do better than words
+offered: Very well. Goodbye.
+goes: My word was true -> 70 Fixt Pact 1
+does: My word was true | Pacify Enchanter in Dialog
+choose: My word was true
+says: Name this necromancer
+then: he stays peaceful whichever answer (the pacify relay already fired)
+
+[0.99.37 EO2]
+tree: Mad EnchanterEncounter
+node: 03 Conversation Start at Island
+set: quest:Initiation Quest for the Dark Wielders=VW69HPUY
+fresh
+choose: I have come to tell you how you can escape
+choose: It only needs enough energy
+choose: The spirits on this plane have absorbed power
+choose: Then at least allow me to prove my theory
+says: I shall grant you your life to test your theory
+offered: My word was true, and I can do better than words
+does: My word was true | Fixt give Trapped Spirit Amulet
+choose: My word was true
+goes: I have said too much already -> END
+then: the amulet is given by a map relay; check the pack after refusing
+
+[0.99.37 EO3]
+tree: Mad EnchanterEncounter
+node: 03 Conversation Start at Island
+set: Speech=45; quest:Initiation Quest for the Dark Wielders=VW69HPUY
+fresh
+choose: I have arrived, and I will not be the last
+choose: But the ones that are coming are already dead
+says: What can be done?!
+offered: There is one who could put you out of their reach
+goes: There is one who could -> 71 Fixt Pact 2
+does: There is one who could | Pacify Enchanter in Dialog
+choose: There is one who could
+says: Relican. The name is younger than this prison
+then: he does not kill himself and is peaceful afterwards
+
+[0.99.37 EO4]
+tree: Mad EnchanterEncounter
+node: 03 Conversation Start at Island
+set: Speech=45; quest:Initiation Quest for the Dark Wielders=VW69HPUY
+fresh
+choose: I have arrived, and I will not be the last
+choose: But the ones that are coming are already dead
+choose: There is one who could
+does: He will have your service | Karma += -50
+does: He will have your service | Fixt Enchanter Pact Made
+does: He will have your service | Fixt Enchanter Pact
+then: Marco, the boots and Jameson (Templar) consequences and the Ring are map-side or in conditional actions the walker does not model
+
+[0.99.37 EO5]
+tree: Mad EnchanterEncounter
+node: 03 Conversation Start at Island
+fresh
+set: Barter=35
+choose: I have no wish to fight you
+choose: Oh, but I do have something you want
+choose: I am from the far south
+hidden: My word was true
+then: the crystal (59 Winner) and lie (62 Others) moments too
+
+[0.99.37 MV1]
+tree: Temple District/Machiavelli
+node: 300 machiavelli helps you in montaillou
+set: var:Fixt Machiavelli Paid in Montaillou=0
+says: I am a man of my word
+does: | gold +500
+then: his warning about the Old Man follows (300 ... 3); the inn greeting sending him to 300 is map-side
+
+[0.99.37 MV2]
+tree: Temple District/Machiavelli
+node: 300 machiavelli helps you in montaillou
+set: var:Fixt Machiavelli Paid in Montaillou=0
+does: | Fixt Machiavelli Paid in Montaillou += 1
+then: a second talk pays nothing (the payment is gated on the variable being 0; the walker has no step for an effect's absence)
+
+[0.99.37 MV3]
+tree: Temple District/Machiavelli
+node: 305 Fixt Machiavelli again
+set: item:Sahar Ring; var:Sahar Dead=0
+says: You again. I pay my debts once
+offered: You have seen this before. <Show him the ring.>
+then: the greeting that sends a paid character to 305 is map-side
+
+[0.99.37 MR1]
+tree: MarcoPoloSpirit.DialogTree
+node: 700 Fixt spared
+says: I felt you cross my bridge, traveler
+goes: He has suffered enough here -> 03 Return Dialogue
+choose: He has suffered enough here
+says: Ciao, traveler
+then: the once-only greeting branch and the boots offer reaching from here are map-side state
+
+[0.99.37 MR3]
+tree: Mad EnchanterEncounter
+node: 71 Fixt Pact 2
+set: item:Marco Polo Boots; quest:Initiation Quest for the Dark Wielders=VW69HPUY
+does: He will have your service | Karma += -50
+then: the boots' 610 line, Marco Polo's Boots removed and Fixt Empty Walking Boots given sit in a CConditionalAction the walker does not model
+
+[0.99.37 MR5]
+tree: MarcoPoloSpirit.DialogTree
+node: 710 Fixt betrayed
+says: You gave him a master
+count: 1
+goes: Then stay here with him -> END
+then: every later click opens 710 (map-side)
+
+[0.99.37 MR6]
+tree: Mad EnchanterEncounter
+node: 71 Fixt Pact 2
+set: Templar
+does: He will have your service | activate 'Fixt Jameson Whisper'
+then: the whisper oval plays Jameson's line once at the exit crystal
+
+# ---------------------------------------------------------------- 0.99.33 - the playtester's list
+
+[0.99.33 RV1]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: noflag:Relican started giving quests already to player; quest:Convince DaVinci to Join the Dark Wielders=QD7XV2MK
+hidden: What of Leonardo
+then: the state is what "I will go to him." (90 Fixt DaVinci task) activates
+
+[0.99.33 RV2]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: quest:Convince DaVinci to Join the Dark Wielders=RB4NW8TJ
+offered: Leonardo will not stand against you
+does: Leonardo will not stand against you | COMPLETED
+does: Leonardo will not stand against you | Convince DaVinci to Dark Side XP
+hidden: What of Leonardo
+then: talk again: the report reply is gone (needs "state current AND completed", which facts cannot express)
+
+[0.99.33 RV3]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: quest:Convince DaVinci to Join the Dark Wielders=ZH6PC3YF
+offered: Leonardo refused you
+does: Leonardo refused you | COMPLETED
+hidden: What of Leonardo
+then: talk again: neither reply offered (needs "state current AND completed")
+
+[0.99.33 RV4]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: noflag:Relican started giving quests already to player; quest:Convince DaVinci to Join the Dark Wielders=never
+offered: You spoke of wizards who refuse you. What of Leonardo
+
+[0.99.33 RM2]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+goes: Tell me more about the tasks -> 40 tasks
+choose: Tell me more about the tasks
+says: Complete these services
+then: reaching 5 Return Dialogue by the click after Montserrat is map-side (RM1)
+
+[0.99.33 RM3]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+set: quest:Convince DaVinci to Join the Dark Wielders=RB4NW8TJ
+offered: Leonardo will not stand against you
+does: Leonardo will not stand against you | Convince DaVinci to Dark Side XP
+then: pays once (RV2); the click is map-side
+
+[0.99.33 RO2]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+does: Goodbye. | Slave Pit Exterior
+does: Goodbye. | delete 'Relican'
+then: travel to Slave Pit Exterior: he is gone
+
+[0.99.33 RO3]
+tree: La Calle Perdida/Lord Relican
+node: 5 Return Dialogue
+does: Tell me more about the tasks | Slave Pit Exterior
+does: Tell me more about the tasks | delete 'Relican'
+then: travel to Slave Pit Exterior: he is gone
+
+# ================================================================ 0.99.39 - 0.99.46
+
+# QA walks for docs/qa.md sections 0.99.39 - 0.99.46 (dialogue rows only).
+# Run: python tools/qa_walk.py --file <this file>
+
+# ---------------------------------------------------------------- 0.99.45 - no dead ends
+
+[0.99.45 LR1]
+tree: Port District/Fish Monger
+choose: A fishmonger with no fish
+goes: I should be going -> 5 goodbye
+choose: What are these creatures
+goes: Goodbye -> 5 goodbye
+choose: I have other questions
+goes: Goodbye -> 5 goodbye
+choose: Goodbye
+says: Farewell. Come again if I *ever* get some fish.
+count: 0
+
+[0.99.45 LR2]
+tree: fabrisse
+node: 01 Conversation Start
+goes: I should go now -> 10 goobye
+choose: I should go now
+says: Au revoir!
+count: 0
+then: the same from 20 return (the return greeting): checked by hand in the dump, it also goes to 10 goobye
+
+[0.99.45 LR3]
+tree: Port District/shakespeare
+node: 2000 Shakespeare in love 5
+choose: A poem? For me?
+says: My mistress' eyes are nothing like the sun
+
+[0.99.45 LR4]
+tree: MarcoPoloSpirit
+node: 03 Return Dialogue
+set: flag:Marco Jameson agreed to help
+choose: I convinced Jameson to help us reach the enchanter
+does: Sorry, I don't have the time | activate 'Marco casting spell moving bridge'
+choose: Sorry, I don't have the time
+says: Then live your life to the fullest
+does:  | remove a i: Marco Polo
+does:  | relay 'Marco casting spell moving bridge'
+goes:  -> END
+then: he visibly leaves, and the bridge (a map relay) still reaches the enchanter
+
+[0.99.45 LR5]
+tree: Port District/Conspirator
+node: 1 Conversation Start
+goes: Not right now, thanks -> 5 goodbye
+choose: Not right now, thanks
+says: Until our paths cross again. Adios.
+count: 0
+then: on return (3 return no drink) "No thank you, I don't drink." also goes to 5 goodbye; neither reply carries any quest action (seen in the dump; a walk cannot assert an absence)
+
+[0.99.45 LR6]
+tree: Port District/cortes
+node: 3 Return Dialogue Arm
+offered: Not yet, I'll let you know when it's complete.
+goes: Not yet -> 10 goodbye
+choose: Not yet
+says: Until the next time.
+
+[0.99.45 LR7]
+tree: Viola Organista
+node: 1 start instrument
+set: flag:tuned organ
+goes: Examine the keys -> 40 play the organ 1
+choose: Examine the keys
+count: 8
+choose: Press the C key
+choose: Press the E key
+choose: Press the C key
+choose: Press the C key
+choose: Press the A key
+at: 60 enter secret area
+does:  | teleport to 1 Barcelona/Davinci Secret Chamber
+then: his name on return: 5 organ already tuned, "What is your name?" -> 60 name ("Some call me Inspiration, the muse Euterpe")
+
+[0.99.45 LR8]
+tree: Barcelona Vendor Sympathetic
+node: 70 Bigotry explained
+set: Barter=35
+offered: This town is full of merchants
+choose: This town is full of merchants
+says: I suppose you are right
+does: Yes, let me see what you have | opens the shop
+then: without Barter 35 the reply is not offered (fresh Barter=34 hides it: run the walker with --set Barter=34)
+
+[0.99.45 LR9]
+tree: Inquisitor Port
+node: 1 Conversation Start Human
+goes: I'm leaving -> END
+choose: Who are you
+goes: I'm leaving -> END
+
+[0.99.45 LR10]
+tree: ToulouseIapetus
+node: 70 Quest
+goes: Perhaps. But we will have to speak of this later. Goodbye. -> END
+then: every goodbye in his tree goes to END (blank target); no goodbye carries a quest action (seen in the dump)
+
+[0.99.45 LR11]
+tree: Surrey Vendor
+node: 3 Return
+set: flag:Surrey has explained how goods work
+goes: Nevermind. Goodbye. -> END
+choose: You control supplies
+goes: Nevermind. Goodbye. -> END
+then: no fight follows; from 20 Who he is the same reply also goes to END with no action
+
+[0.99.45 LR12]
+tree: RogueInquisitor
+node: 3 Return Dialogue
+set: flag:friend of rogue Inquisitor
+goes: moving along -> END
+does: moving along | relay 'Rogue Inquisitor allows you to leave'
+then: as a stranger (noflag:friend of rogue Inquisitor) the same reply relays 'Rogue Inquisitor attacks' and also goes to END
+
+[0.99.45 TW1]
+tree: Port District/shakespeare
+node: 5 Return Dialogue 2
+set: quest:Convince Shylocke to grant William more time to pay off debt=33MF7UWD
+offered: I convinced Shylocke to extend your debt.
+does: I convinced Shylocke | quest 'Convince Shylocke to Extend Shakespeare's Debt' COMPLETED
+does: I convinced Shylocke | XP +1
+then: XP is paid once: the gate needs the quest at 33MF7UWD, which completing it leaves
+
+[0.99.45 TW2]
+tree: ToulouseRhea
+node: 15 Might makes right
+does: Your philosophy sickens me | relay 'Good Karma'
+then: the relay raises karma in the map, as from 11 Morality 3
+
+[0.99.45 TW3]
+tree: Temple District/Demon
+node: 200 a hell of a deal
+goes: You are a foul demon -> 50 Insult
+choose: You are a foul demon
+says: Spare me your posturing
+
+[0.99.45 TW4]
+tree: Bounty Hunter
+node: 50 Linripper
+goes: How many goblins have you killed so far -> 70 goblin body count
+choose: How many goblins have you killed so far
+says: dozens, possibly hundreds
+
+[0.99.45 TW5]
+tree: Gate District/Blacksmith
+node: 07 what more
+set: quest:Forge a Lion Shield=PBJ9W0UZ
+offered: I've been told you can forge a Lion Shield.
+does: I've been told you can forge a Lion Shield | quest 'Forge the Lion Shield' -> U55606EI
+
+[0.99.45 TW6]
+tree: GuardTomas
+node: 15 Other Questions
+set: flag:seen gate corpse
+does: I have killed some goblins just around the bend | Karma += 25
+does: Someone has been murdered | Karma += 25
+does: There are goblins spying along the western wall | Karma += 25
+
+[0.99.45 TW7]
+tree: mayor
+node: 900 Toulouse
+does: Is Montaillou in danger? | activate 'Spoke to mayor about Toulouse'
+then: Esclarmonde's return greeting then offers "The mayor is unwilling to help Toulouse." (gated on that flag); it leads to 40 Mayor said no, whose help replies enable the world-map point
+
+[0.99.45 TW8]
+tree: weirdwoman
+node: 35 Shell Game 2
+set: quest:Find the Witch for the Inquisitor=DPAC3709
+does: You have the look of a witch | quest 'Find the Witch for Inquisitor Fournier' -> F3RZMV0O
+
+[0.99.45 TW9]
+tree: Port District/Conspirator
+node: 3 return no drink
+set: flag:heard bile
+does: Yes, an ale would be nice | gives item ale
+does: Yes, an ale would be nice | activate 'took drink'
+does: The Serpent's Bile sounds good | gives item serpent's bile
+does: The Serpent's Bile sounds good | activate 'took drink'
+does: I'm not interested in drinking with *you* | activate 'rude response'
+then: on the next visit he greets with 3 return took drink, or remembers the insult (map-side choice of entry node)
+
+[0.99.45 TW10]
+tree: Port District/Fish Monger
+node: 10 name
+set: flag:heard vodyanoi skull; item:Vodyanoi Skull
+offered: I have a vodyanoi skull to sell you.
+does: I have a vodyanoi skull to sell you | relay 'determine vendor node'
+then: the relay picks the vendor node and his shop opens (map side)
+
+[0.99.45 TW11]
+tree: Spirit Council
+node: 23 The Wish Ending
+does: I will see what I can do | quest 'Release the Doomed Knights from their Torment' -> CRY2CURS
+
+[0.99.45 TW12]
+tree: Temple District/LordJavier
+node: 1 Conversation Start
+fresh
+set: quest:Donate Gold to Knights Templar=VWZ5K1D5; money=1000
+offered: I would like to donate the thousand gold.
+goes: I would like to donate the thousand gold -> 520 before I accept
+choose: I would like to donate the thousand gold
+says: No other faction in Barcelona will have you
+goes: I need more time to decide -> 150 no initiate
+choose: I would like to join the Knights Templar
+does:  | gold -1000
+then: "I need more time" carries no action (seen in the dump)
+
+[0.99.45 TW13]
+tree: Viola Organista
+node: 5 organ already tuned
+goes: Goodbye. -> 5 goodbye
+choose: Goodbye.
+says: The organ trembles slightly and hums a tune
+goes:  -> END
+then: the hum (a sound) plays
+
+# ---------------------------------------------------------------- 0.99.39 - the order remembers
+
+[0.99.39 OR2]
+tree: Goblin Patrol Leader
+node: 40 paid
+does:  | gold +450
+does:  | quest 'Kill Guard Esteban for the Goblin Patrol' COMPLETED
+does:  | faction templar killer
+then: the title shows on the character sheet
+
+[0.99.39 OR3]
+tree: Temple District/LordJavier
+node: 1 Conversation Start
+fresh
+set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=done; quest:Seek out Lord Javier=826TAXFR; quest:Donate Gold to Knights Templar=VWZ5K1D5; quest:Seek out Guard Esteban=AIFBMSWX; money=1000
+offered: Sir Esteban is dead.
+goes: Sir Esteban is dead -> 1 Fixt refuses Esteban's killer
+hidden: Sir Auric said he will sponsor me
+hidden: I would like to donate the thousand gold
+hidden: I have completed
+hidden: I would like to become an initiate
+
+[0.99.39 OR4]
+tree: Temple District/LordJavier
+node: 3 Return Dialogue
+fresh
+set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=done
+choose: Sir Esteban is dead
+says: Spare me your words. The goblins at the crossroads boast
+goes: Then I will go -> END
+does: Then I will go | Fixt Templar Order Refused += 1
+does: Then I will go | 'Seek out Lord Javier Fernandez' FAILED
+does: Then I will go | 'Complete the Tasks of Sir Auric' FAILED
+does: Then I will go | 'Donate Gold to the Knights Templar' FAILED
+does: Then I will go | 'Assist Sir Esteban at the Crossroads' FAILED
+does: Then I will go | 'Earn the Trust of Sir Auric' FAILED
+does: Then I will go | 'Find the Lost Knight in the Sewers' FAILED
+does: Then I will go | 'Forge the Lion Shield' FAILED
+does: Then I will go | 'Eliminate the Slaver Menace' FAILED
+does: Then I will go | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
+then: savecheck shows Fixt Templar Order Refused = 1
+
+[0.99.39 OR5]
+tree: Temple District/LordJavier
+node: 3 Return Dialogue
+fresh
+set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=done; var:Fixt Templar Order Refused=1; quest:Donate Gold to Knights Templar=VWZ5K1D5; money=1000
+hidden: Sir Esteban is dead
+hidden: become an initiate
+hidden: I would like to donate the thousand gold
+offered: Tell me about this Cathedral.
+offered: Can you tell me about the Knights Templar?
+goes: Tell me about this Cathedral -> 20 cathedral
+
+[0.99.39 OR6]
+tree: Temple District/LordJavier
+node: 1 Conversation Start
+fresh
+set: perk:FACTION Templar Killer; quest:Kill Guard Esteban for the Goblin Patrol=never
+goes: I would like to become an initiate -> 1 Fixt refuses a Templar killer
+hidden: Sir Esteban is dead
+choose: I would like to become an initiate
+says: You? The names of the brothers you cut down
+goes: Then I will go -> END
+does: Then I will go | Fixt Templar Order Refused += 1
+does: Then I will go | 'INITIATION QUEST OF THE KNIGHTS TEMPLAR' FAILED
+
+[0.99.39 OR7]
+tree: SirAuric
+node: 3 Return Dialogue
+set: perk:FACTION Templar Killer; race=Human; quest:Seek out Sir Auric=VY9SPW8H; quest:Discover Fate of the Lost Knight Patrol=OZUYGYAV; quest:Aid Sir Auric=never
+hidden: Lord Javier sent me here to get my next initiation quest
+hidden: The knight died in the sewers
+hidden: I rescued the knight in the Sewers
+choose: What is this place?
+hidden: I am ready for an initiation quest
+choose: What is this order are you talking about
+hidden: How can I become a knight?
+then: the Benito turn-in at 100 return with quest ("Benito the thief has been dealt with.") is hidden too: the walker shows both copies decided hidden for this character
+
+[0.99.39 OR8]
+tree: Temple District/LordJavier
+node: 1 Conversation Start
+fresh
+set: quest:Seek out Lord Javier=826TAXFR; var:Esteban Dead=1; quest:Seek out Guard Esteban=RYAQYKOS; money=1000
+goes: Sir Esteban is dead -> 400 Esteban Slain
+hidden: become an initiate
+choose: Sir Auric said he will sponsor me
+choose: auto
+choose: I would like to become an initiate
+choose: I have it - here it is
+does:  | quest 'Donate Gold to the Knights Templar' COMPLETED
+does:  | assign faction to character
+then: the rest of the initiation through the knighting, every vanilla reply
+
+[0.99.39 OR9]
+tree: Temple District/LordJavier
+node: 3 Return Dialogue
+fresh
+set: Templar; perk:FACTION Templar Killer; quest:Travel to Montaillou and find Brother Michel=SAXRA7U2; var:Fixt Montserrat Peaceful=0
+hidden: Sir Esteban is dead
+hidden: I would like to become an initiate
+offered: The relic of Montserrat has been stolen. Brother Montgomerie
+
+# ---------------------------------------------------------------- 0.99.40 - whose cave it is
+
+[0.99.40 BH2]
+tree: Fixt Butu Heir
+node: 1 the heir challenges you
+set: item:Butu Khan Poetry Book
+choose: Who was Butu
+choose: What do you want from me
+at: 90 the book
+goes: I will find it -> 95 agreed
+does: I have it here | takes item butu khan poetry book
+does: I have it here | XP +1
+does: I have it here | relay 'Butu alliance'
+choose: I have it here
+says: He takes the book in both hands and does not open it
+then: BU13's five routes all reach 90 the book; this walks the "Who was Butu?" one
+
+[0.99.40 BH3]
+tree: Fixt Butu Heir
+node: 1 the heir challenges you
+goes: Then we fight -> 70 combat
+choose: Then we fight
+does:  | relay 'Fixt Butu warriors turn'
+does:  | FIGHT: '$Trigger' turns on you
+does:  | FIGHT: 'Butu Warriors' turns on you
+then: the attack cursor on him and that he can be hit and killed
+
+[0.99.40 RW4]
+tree: Fixt Butu Heir
+node: 1 the heir challenges you
+choose: Then we fight
+does:  | relay 'Fixt Butu warriors turn'
+does:  | FIGHT: 'Butu Warriors' turns on you
+then: the whole tribe actually turns (the relay's reach is map-side)
+
+[0.99.40 RW5]
+tree: Fixt Butu Heir
+node: 90 the book
+set: item:Butu Khan Poetry Book
+does: I have it here | relay 'Butu alliance'
+then: the red goblins stay peaceful while you walk the cave (the relay is map-side)
+
+[0.99.40 HB1]
+tree: Fixt Butu Heir
+node: 1 the heir challenges you
+fresh
+set: perk:Goblin Champion
+choose: I am the Khan's Champion
+says: Take off his mark
+choose: I will take it off
+at: 35 Fixt the cost of the mark
+says: traitor
+says: Plumdjum
+says: Grumdjum
+then: nothing has changed yet: "I will take it off." carries no action (seen in the dump); savecheck shows Goblin Champion still held
+
+[0.99.40 HB2]
+tree: Fixt Butu Heir
+node: 35 Fixt the cost of the mark
+set: perk:Goblin Champion; var:Fixt Goblin Ladder This Game=1
+does: I take off his mark | perk goblin traitor
+then: a Champion titled before 0.99.52 (Fixt Goblin Ladder This Game unset) gets nothing here, by 0.99.52's guard (FR4, GZ3), though the reply text still promises the title change
+choose: I take off his mark
+says: Good. <Red bows lower around you.>
+choose: auto
+at: 90 the book
+then: the Khan's Champion replies in the Warrens are gone (other trees, map-side)
+
+[0.99.40 HB3]
+tree: Fixt Butu Heir
+node: 35 Fixt the cost of the mark
+goes: Then I keep it -> 70 combat
+goes: Let me think on it -> 80 go then
+choose: Let me think on it
+says: Then walk out
+then: neither reply carries a perk action (seen in the dump)
+
+[0.99.40 HB4]
+tree: Fixt Butu Heir
+node: 90 the book
+set: perk:Goblin Traitor; item:Butu Khan Poetry Book
+does: I have it here | quest 'Butu Khan's Poems' COMPLETED
+choose: I have it here
+at: 100 the book returned
+then: no second Traitor message or error when the shared Join Butus Line can runs again
+
+# ---------------------------------------------------------------- 0.99.41 - the road north
+
+[0.99.41 MT2]
+tree: Fixt Mine Foreman
+node: 1 the foreman challenges you
+goes: Then your people can decide -> 70 combat
+choose: Then your people can decide
+does:  | relay 'Fixt mine turns'
+does:  | FIGHT: 'Mine Guards' turns on you
+then: the deep posts join too (the relay's reach is map-side)
+
+[0.99.41 MT5]
+tree: Fixt Mine Foreman
+node: 1 the foreman challenges you
+fresh
+set: perk:Goblin Chum
+offered: I wear the Khan's mark
+choose: I wear the Khan's mark
+at: 20 the khans man
+does:  | relay 'Mine passage granted'
+then: no goblin attacks on the walk, both ends (map-side)
+
+[0.99.41 MT7]
+tree: Fixt Mine Foreman
+node: 1 the foreman challenges you
+choose: Then your people can decide
+does:  | relay 'Fixt mine turns'
+does:  | FIGHT: '$Trigger' turns on you
+then: the order (the relay before the combat orders) is what the walker prints but cannot assert
+
+[0.99.41 NW1]
+tree: 2 Montserrat/Dialog/Sahar
+node: 50 her word
+set: quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC
+does: Take the ring | enable point of interest on world map
+does: Take the ring | Fixt Sahar Road Asked += 1
+does: Take the ring | quest 'Journey to Montserrat Abbey' COMPLETED
+does: Take the ring | Montserrat XP
+then: the world map shows the Plains; on talking again (60 the ring is on your hand) "Which road north?" is gone, since it needs Fixt Sahar Road Asked == 0
+
+[0.99.41 NW2]
+tree: 2 Montserrat/Dialog/Sahar
+node: 60 the ring is on your hand
+set: var:Fixt Sahar Road Asked=0; quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC
+offered: Which road north?
+does: Which road north | enable point of interest on world map
+does: Which road north | quest 'Journey to Montserrat Abbey' COMPLETED
+does: Which road north | Montserrat XP
+choose: Which road north
+says: She points with her chin
+then: talking again the reply is gone (Fixt Sahar Road Asked is now 1)
+
+[0.99.41 NW4]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: var:Fixt Montserrat Peaceful=1; var:Fixt Relican Heard Montserrat=0; quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC
+offered: Montserrat is lost
+does: Montserrat is lost | enable point of interest on world map
+choose: Montserrat is lost
+says: Let you walk out
+choose: 
+at: 5 Return Dialogue
+hidden: Montserrat is lost
+
+[0.99.41 NW5]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: item:Sir Tomas Journal
+offered: I took Sir Tomas de Vilanova's journal
+does: Sir Tomas de Vilanova's journal | quest 'Sir Tomas's Journal' COMPLETED
+does: Sir Tomas de Vilanova's journal | takes item sir tomas journal
+does: Sir Tomas de Vilanova's journal | XP +1
+choose: Sir Tomas de Vilanova's journal
+says: He opens it
+
+[0.99.41 NW6]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: Wielder; var:Fixt Montserrat Peaceful=0; item:Sir Tomas Journal
+hidden: Montserrat is lost
+offered: I took Sir Tomas de Vilanova's journal
+
+[0.99.41 NW7]
+tree: Temple District/LordJavier
+node: 3 Return Dialogue
+set: Templar; var:Fixt Montserrat Peaceful=1; quest:Travel to Montaillou and find Brother Michel=SAXRA7U2
+choose: One of the assassins gave me her word
+does: I will do as you ask, Lord Javier | enable point of interest on world map
+then: Cedric's, Raphael's and Amir's Montaillou replies were wrapped the same way; this walks Javier's
+
+[0.99.41 NW8]
+tree: Temple District/LordJavier
+node: 3 Return Dialogue
+set: Templar; var:Fixt Montserrat Peaceful=1; quest:Travel to Montaillou and find Brother Michel=SAXRA7U2; item:Sir Tomas Journal
+goes: One of the assassins gave me her word -> 530 sahar sent you
+choose: One of the assassins gave me her word
+says: I see you wear the assassin's ring. I cannot say I approve
+does: I will do as you ask, Lord Javier | quest 'Travel to France and Seek Out Brother Michel in Montaillou' -> FX3UY821
+goes: Sir Tomas de Vilanova led your knights -> 531 tomas
+
+# ---------------------------------------------------------------- 0.99.42 - the master comes
+
+[0.99.42 RB1]
+tree: Undead Guards Can
+node: 01 Conversation Start
+set: quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC; flag:Relican; flag:Has talked to Lord Relican already; var:Fixt Relican Summoned=0; var:Fixt Relican Came=0
+offered: Summon your master. I would speak with Lord Relican.
+goes: Summon your master -> END
+does: Summon your master | assign temporary task
+does: Summon your master | opens Lord Relican
+then: Relican walks to you and stops in front of you; the CGoToAI's done action opens Lord Relican / 5 Return Dialogue (in the file; the walker does not print the display action's target)
+
+[0.99.42 RB2]
+tree: Lord Relican
+node: 5 Return Dialogue
+set: var:Fixt Montserrat Peaceful=1; var:Fixt Relican Heard Montserrat=0; quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC; item:Sir Tomas Journal
+offered: Montserrat is lost
+offered: I took Sir Tomas de Vilanova's journal
+then: that the summons opens this node is RB1's then
+
+[0.99.42 RB3]
+tree: UndeadLackey
+node: 01 Conversation Start
+set: quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC; flag:Relican; flag:Has talked to Lord Relican already; var:Fixt Relican Summoned=0; var:Fixt Relican Came=0
+offered: Summon your master. I would speak with Lord Relican.
+goes: Summon your master -> END
+does: Summon your master | assign temporary task
+does: Summon your master | opens Lord Relican
+
+[0.99.42 RB4]
+tree: Undead Guards Can
+node: 01 Conversation Start
+set: quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC; flag:Relican; flag:Has talked to Lord Relican already; var:Fixt Relican Summoned=0; var:Fixt Relican Came=0
+does: Summon your master | after 15s:
+does: Summon your master | opens Lord Relican / 5 Return Dialogue
+does: Summon your master | Fixt Relican Came += 1
+then: the dialogue opens once, whichever of the walk and the 15 s fallback comes first, and he goes back to his business
+
+[0.99.42 RB5]
+tree: Undead Guards Can
+node: 01 Conversation Start
+set: quest:Go to Montserrat and seek out the Crown of Thorns=3M07PDZC; flag:Relican; flag:Has talked to Lord Relican already; var:Fixt Relican Summoned=1; var:Fixt Relican Came=1
+offered: Summon your master. I would speak with Lord Relican.
+does: Summon your master | Fixt Relican Summoned += 1
+then: he comes again and the dialogue opens once
+
+[0.99.42 RB6]
+tree: Undead Guards Can
+node: 01 Conversation Start
+fresh
+hidden: Summon your master
+
+[0.99.42 DG1]
+tree: Wilderness/Dialog/Diego
+node: 3 Return Dialogue
+set: quest:Eliminate Bishop Diego=OVCZ9ZVT
+offered: The Dark Inquisitors have asked me to kill you
+does: The Dark Inquisitors have asked me | FIGHT: '$Trigger' turns on you
+does: The Dark Inquisitors have asked me | (HP) Hit Points += 65
+does: The Dark Inquisitors have asked me | (AC) Armor Class += 105
+then: totals of 100 HP and 150 AC depend on his base stats; Smite hitting harder is combat
+
+# ---------------------------------------------------------------- 0.99.43 - a dead man's ledger
+
+[0.99.43 SK1]
+tree: ShylockeGoons
+node: 1 Conversation Start
+set: perk:Merchant Slayer
+offered: Shylocke is dead. I killed him myself.
+
+[0.99.43 SK2]
+tree: ShylockeGoons
+node: 1 Conversation Start
+set: perk:Merchant Slayer
+goes: Shylocke is dead -> 250 Fixt ledger closed
+choose: Shylocke is dead
+says: <The leader looks at the others
+does:  | deactivate 'Player owes debt to Shylocke'
+does:  | relay 'Give Shylocke Goon Balloon Dialog'
+goes:  -> END
+then: no fight and no gold taken (no such action, seen in the dump); the goons only grunt when clicked afterwards (the balloon relay)
+
+[0.99.43 SK7]
+tree: ShylockeGoons
+node: 5 Return
+set: perk:Merchant Slayer
+offered: Shylocke is dead. I killed him myself.
+goes: Shylocke is dead -> 250 Fixt ledger closed
+
+[0.99.43 SK4]
+tree: ShylockeGoons
+node: 3 Robbery
+set: var:Fixt Shylocke Dead=1; perk:Thief Friend; perk:Eloquence; Barter=40; money=300
+offered: hears that you work the road like common thieves
+hidden: hears that Shylocke's men work the road
+goes: Juanita's people don't rob each other -> 235 Fixt guild dead
+goes: Who sends you -> 233 Fixt who sends you dead
+choose: Who sends you
+says: Nobody, now
+goes: Two hundred and fifty is a king's toll -> 234 Fixt haggled dead
+choose: Two hundred and fifty is a king's toll
+says: There's nobody left to count it
+then: 235 Fixt guild dead says "tell her we were civil about it"
+
+[0.99.43 SK5]
+tree: ShylockeGoons
+node: 3 Robbery
+fresh
+set: var:Fixt Shylocke Dead=0; perk:Thief Friend; perk:Eloquence; Barter=40; money=300
+offered: hears that Shylocke's men work the road
+hidden: hears that you work the road
+goes: Juanita's people don't rob each other, and Shylocke knows it -> 241 guild
+goes: Who sends you -> 232 who sends you
+choose: Who sends you
+says: Shylocke pays us
+goes: Two hundred and fifty is a king's toll -> 240 haggled
+then: no dead-Shylocke reply on the shakedown either (SK6)
+
+[0.99.43 SK6]
+tree: ShylockeGoons
+node: 1 Conversation Start
+fresh
+set: var:Fixt Shylocke Dead=0
+hidden: Shylocke is dead. I killed him myself.
+then: with Merchant Slayer from another merchant it is offered (SK1's walk)
+
+# ---------------------------------------------------------------- 0.99.46 - a fever
+
+[0.99.46 TZ2]
+tree: GrandInquisitor
+node: 3 Return Dialogue
+set: flag:Fixt Torquemada is mortal
+goes: I have come to end you, Torquemada -> 120 combat
+choose: I have come to end you, Torquemada
+does:  | relay 'Fixt Torquemada fight'
+then: no jail: the jail relay is only on the not-mortal branch, which the walker drops once the flag is given; he and his guards fight (map relay)
+
+[0.99.46 TZ4]
+tree: GrandInquisitor
+node: 1 Conversation Start
+set: flag:Fixt Torquemada is mortal; flag:Grand Inquisitor
+choose: I have come to end you, Torquemada
+does:  | relay 'RESET MAP for Invulnerable Grand Inquisitor'
+does:  | relay 'Fixt Torquemada fight'
+then: both vanish, one returns within a few seconds, he and his guards fight, no jail
+
+[0.99.46 UQ2]
+tree: InquisitorRaphael
+node: 1300 Fixt the fever
+says: I can guess from the noise below what has happened, child
+choose: Continue
+says: A fever took the Grand Inquisitor
+then: the foyer guards are neutral, and Raphael comes to you and opens this himself (map-side); members get 1300 Fixt the fever member
+
+[0.99.46 UQ3]
+tree: InquisitorRaphael
+node: 1301 Fixt the fever
+does: Hand over your purse | Fixt Inquisition Absolved += 1
+does: Hand over your purse | relay 'Fixt Raphael deal'
+then: everyone neutral, the chambers included on a later visit
+
+[0.99.46 UQ4]
+tree: InquisitorRaphael
+node: 1301 Fixt the fever
+goes: I did not kill one Inquisitor to pay another -> END
+does: I did not kill one Inquisitor to pay another | relay 'Fixt Raphael fight'
+does: I did not kill one Inquisitor to pay another | FIGHT: 'Inquisitor Guard' turns on you
+then: from then on every Inquisitor is hostile (the relay's flag, map-side)
+
+# ================================================================ 0.99.47 - 0.99.59
+
+# Group 5: docs/qa.md sections 0.99.47 to 0.99.59 (JV2-JV5 already in docs/qa-walks.txt).
+
+# ---------------------------------------------------------------- 0.99.59 - a herald on every road
+
+[0.99.59 HX1]
+tree: The Crypt Captains
+node: 203 the herald at the door
+says: The knights have had their say. Now hear ours.
+then: which node the door ring opens is the map's (build_herald_exits.py); the cutscene, the printed arrival line and the camera need a person
+
+[0.99.59 HX4]
+tree: The Crypt Captains
+node: 203 the herald at the door
+goes: I will hear him. -> 201 the herald steps aside
+does: I will hear him. | end non interactive sequence
+does: I will hear him. | relay 'Fixt truce begins'
+choose: I will hear him.
+says: Then walk. They will not touch you.
+then: control and camera return; "The dead let you pass." is printed by the map's Fixt truce begins relay; the herald stays put and the Bonecaller can be reached unharmed
+
+[0.99.59 HX5]
+tree: The Crypt Captains
+node: 203 the herald at the door
+goes: No. Get out of my way. -> 202 the herald turns
+does: No. Get out of my way. | end non interactive sequence
+does: No. Get out of my way. | relay 'Fixt herald refused'
+choose: No. Get out of my way.
+says: Then you will meet him the other way.
+then: control comes back and the herald fights you (the map's Fixt herald refused relay)
+
+[0.99.59 HX7]
+tree: The Crypt Captains
+node: 203 the herald at the door
+set: Templar
+offered: I am a Knight of the Temple. Tell your master no.
+goes: I am a Knight of the Temple -> 202 the herald turns
+does: I am a Knight of the Temple | end non interactive sequence
+does: I am a Knight of the Temple | relay 'Fixt herald refused'
+choose: I am a Knight of the Temple
+says: Then you will meet him the other way.
+then: control comes back and the refusal plays as in HX5 (map relay)
+
+# ---------------------------------------------------------------- 0.99.57 - behind the line
+
+[0.99.57 GK1]
+tree: UndeadTemplar.DialogTree
+node: 02 forward post
+says: Halt there. Something comes down from the door on its own two feet
+offered: I'm not here to steal the relic, I'm here to protect it.
+offered: I'll pry the relic from your cold, dead hands, knight.
+offered: No, I'll be leaving now. Goodbye.
+then: the fourth reply is the Inquisitor's writ, gated on rank; that the forward-post knight's click opens 02 and not 01 is the map's
+
+[0.99.57 GK2]
+tree: UndeadTemplar.DialogTree
+node: 06 forward post again
+says: Still walking? Good. Jehanne is below, on the plateau
+count: 1
+offered: I am going.
+goes: I am going. -> END
+then: that a sworn player with the quest is sent to 06 on the next click (no challenge, no second quest offer) is the map's
+
+[0.99.57 GK3]
+tree: UndeadTemplar.DialogTree
+node: 07 camp sentry again
+says: You have your orders. Rest by the fire if you must
+then: that the camp sentry opens 07 for a sworn player, not the challenge, is the map's
+
+[0.99.57 GK4]
+tree: UndeadTemplar.DialogTree
+node: 04 camp sentry
+says: No one comes to this camp who was not carried here. What are you?
+offered: I'm not here to steal the relic, I'm here to protect it.
+then: swearing in at the camp, and the forward post then greeting with GK2's line, is the map's
+
+[0.99.57 GK5]
+tree: UndeadTemplar.DialogTree
+node: 08 plateau again
+says: Word came down the line of you. Jehanne is ahead, where the fighting is thickest.
+offered: I will find her.
+then: that the plateau arrival speaks 08 for a sworn player, and the knights bark and stay on your side, is the map's
+
+[0.99.57 GK6]
+tree: UndeadTemplar.DialogTree
+node: 01 Conversation Start
+says: Another monster seeking to capture the holy relic?
+then: that a never-sworn player gets 01 on the plateau is the map's
+
+[0.99.57 GK7]
+tree: UndeadTemplar.DialogTree
+node: 02 forward post
+goes: I'll pry the relic -> END
+does: I'll pry the relic | relay 'Make Knights at Level Start attack'
+then: the knight attacks with "Heretic, this will be your tomb."; at the camp (04) all five knights turn, the sentry with that line -- both are the map's relay
+
+[0.99.57 GK8]
+tree: UndeadTemplar.DialogTree
+node: 04 camp sentry
+set: Inquisitor
+offered: By the writ of the Holy Office
+goes: By the writ of the Holy Office -> 23 condemned
+does: By the writ of the Holy Office | activate 'Fixt Inquisition writ'
+does: By the writ of the Holy Office | relay 'Fixt garrison takes up arms'
+then: the camp turns on you; on the plateau its knights and the Lady are hostile, as if the writ had been read there
+
+[0.99.57 GK9]
+tree: UndeadTemplar.DialogTree
+node: 04 camp sentry
+set: Templar; var:Fixt Sworn to the Bonecaller=0; var:Fixt Templar Word Given=0
+choose: I'm not here to steal the relic
+choose: Yes, I am a Knight Templar.
+at: 40 knight
+offered: I bring the order's word, brother. The line goes forward.
+does: I bring the order's word | relay 'Fixt the line holds'
+then: on reaching the plateau the three reserve knights stand in front of the line
+
+# ---------------------------------------------------------------- 0.99.54 - the debt is paid
+
+[0.99.54 PD1]
+tree: Shapeshifting Daeva.DialogTree
+node: 1 Introduction
+set: Speech=95; item:Amulet of the Prophet=0; item:Ring of the Prophet=0
+choose: What are you?
+at: 3 hungry
+offered: You will not survive this battle, fiend.
+hidden: I detect fear in your voice
+count: 1
+
+[0.99.54 PD2]
+tree: Shapeshifting Daeva.DialogTree
+node: 1 Introduction
+set: Speech=95; item:Amulet of the Prophet
+choose: What are you?
+at: 3 hungry
+offered: I detect fear in your voice
+goes: I detect fear in your voice -> 2000 using speech
+then: the same with the Ring of the Prophet instead of the Amulet
+
+[0.99.54 UD2]
+tree: Shapeshifting Daeva.DialogTree
+node: 1 Introduction
+set: Speech=110; item:Amulet of the Prophet
+choose: What are you?
+choose: I detect fear in your voice
+choose: The relic of the Prophet renders you vulnerable
+choose: Your brethern, Aka Manah
+at: 2000 using speech 3
+says: we will wait another day
+does: | relay 'speech victory'
+then: "I would enjoy nothing more than staying to play with you longer... Adieu." over it as it leaves comes from the map's speech victory relay
+
+# ---------------------------------------------------------------- 0.99.53 - what it costs
+
+[0.99.53 BC1]
+tree: Wilderness/Dialog/Bernat
+node: 51 peire
+says: Wolf. Second week. The arm is no use to me like this.
+then: Peire stands clear of the stalagmites at (2175,605) and his click shows this line (the map's)
+
+[0.99.53 BC2]
+tree: Wilderness/Dialog/Bernat
+set: item:potion; noflag:peire has been treated
+offered: Your man is hurt. He can have one of my potions.
+does: Your man is hurt | takes item potion
+choose: Your man is hurt
+at: 30
+says: That was decent of you, messire
+hidden: Your man is hurt
+hidden: Let me see the arm
+hidden: I have a potion. It will cost you two hundred gold.
+then: the OLDEST potion stack loses one; no XP (a walk cannot prove an absence)
+
+[0.99.53 BC3]
+tree: Wilderness/Dialog/Bernat
+fresh
+set: Divine=50; item:potion=0; noflag:peire has been treated
+offered: Let me see the arm. I can mend it.
+hidden: Your man is hurt
+hidden: I have a potion
+does: Let me see the arm | spawn effect
+choose: Let me see the arm
+at: 30
+hidden: Let me see the arm
+then: the healing effect plays on Peire; no item taken, no XP; at Divine 49 the reply is absent (a second fact set)
+
+[0.99.53 BC4]
+tree: Wilderness/Dialog/Bernat
+set: item:potion; noflag:peire has been treated
+offered: I have a potion. It will cost you two hundred gold.
+does: I have a potion | takes item potion
+does: I have a potion | gold +200
+does: I have a potion | Karma += -50
+choose: I have a potion
+at: 31
+says: Two hundred. For one flask
+offered: Who are you?
+offered: Keep your watch, then.
+hidden: Your man is hurt
+hidden: Let me see the arm
+hidden: I have a potion
+then: Peire healed
+
+[0.99.53 BC5]
+tree: Wilderness/Dialog/Bernat
+set: flag:ogre charm broken
+goes: The road south is open -> 40 the road
+choose: The road south is open
+does: Travel well, Bernat. | gold +400
+does: Travel well, Bernat. | tome geomancy
+does: Travel well, Bernat. | Bernat gets out XP
+then: the XP marker pays 600 (its amount lives in the map); no <...> stage directions in the greeting, thanks and road line; the thanks offers no stock at cost; the only XP in the camp
+
+[0.99.53 BC6]
+tree: Wilderness/Dialog/Bernat
+node: 50 guilhem
+says: Not me, friend. Bernat pays me to watch that tunnel, and he does the talking. Go on.
+then: Guilhem's click shows it (the map's)
+
+[0.99.53 MY1]
+tree: shepherd.DialogTree
+node: 30 Maury Owes You
+choose: What little coin you have
+at: 60 Maury Enslaved
+does: Just give me the gold | gold +1
+does: Just give me the gold | Karma += -50
+does: Just give me the gold | activate 'shepherd mad'
+then: his hostile greeting (520 mad greeting) follows; the map picks it from shepherd mad
+
+[0.99.53 MY2]
+tree: MontailluInquisitor
+node: 02 Return Dialogue
+fresh
+set: quest:Find the Witch for the Inquisitor=F3RZMV0O
+offered: I have found the witch you seek
+does: I have found the witch you seek | Karma += -50
+does: I have found the witch you seek | COMPLETED
+does: I have found the witch you seek | XP
+then: karma checked before and after on the sheet; no reply can charge it a second time (guarded by the quest not being complete)
+
+[0.99.53 MY3]
+tree: MontailluInquisitor
+node: 02 Return Dialogue
+fresh
+set: quest:Talk with The Mayor for the Inquisitor=COVCTGKR
+offered: I have spoken to the Mayor
+does: I have spoken to the Mayor | Karma += -50
+does: I have spoken to the Mayor | COMPLETED
+does: I have spoken to the Mayor | XP
+then: karma -50 once; taking the task alone costs nothing
+
+[0.99.53 MY4]
+tree: MontailluInquisitor
+node: 20 Audience
+fresh
+hidden: The shepherd, Pierre Maury
+then: and on the other hubs (02 Return Dialogue, 200 Pleasant Audience)
+
+[0.99.53 MY5]
+tree: MontailluInquisitor
+node: 02 Return Dialogue
+fresh
+set: var:Fixt Maury Confided=1
+offered: The shepherd, Pierre Maury
+does: The shepherd, Pierre Maury | Karma += -100
+does: The shepherd, Pierre Maury | XP
+choose: The shepherd, Pierre Maury
+at: 41 Fixt maury
+choose: I had some other questions
+at: 20 Audience
+hidden: The shepherd, Pierre Maury
+then: the XP marker pays 250; the reply is gone on the Inquisitor, Templar and tainted openings too
+
+[0.99.53 MY6]
+tree: Shepherd's Son
+node: 2 Fixt father taken
+says: They took my father to the church. He only ever talked about sheep.
+count: 0
+then: Maury is gone from the hamlet and Henri's click shows this as a balloon every time (COtherMapAction from Fournier's tree)
+
+[0.99.53 MY7]
+tree: Shepherd's Son
+node: 1 Return
+says: Merci! Merci
+then: Maury's own hub is unchanged; which node Henri's click opens is the map's
+
+[0.99.53 MY8]
+tree: mayor.DialogTree
+node: 90 Task 6
+fresh
+set: noflag:Beatrice checker
+offered: Keep your magic. Pay me, or the Bishop hears this story before supper.
+does: Keep your magic | gold +300
+does: Keep your magic | Karma += -75
+does: Keep your magic | Help the Mayor Restore the Soul of Beatrice
+choose: Keep your magic
+at: 91 Fixt blackmail
+choose: auto
+at: 100 Task 7
+then: the reply never appears again (Fixt Mayor Blackmailed)
+
+[0.99.53 MY9]
+tree: mayor.DialogTree
+node: 03 Return Dialogue
+set: var:Fixt Mayor Blackmailed=1; quest:Help the Mayor restore his wife's soul=5JYSPXBT
+offered: The curse on your...friend...has been undone.
+does: The curse on your | COMPLETED
+choose: The curse on your
+at: 110 Beatrice Freed
+does: | gold +1000
+does: | opens the shop
+
+[0.99.53 MY10]
+tree: weirdwoman.DialogTree
+node: 300 confront the weird woman 3
+fresh
+offered: Your flock thinks you a saint
+does: Your flock thinks you a saint | generate inventory item
+does: Your flock thinks you a saint | Karma += -75
+does: Your flock thinks you a saint | activate 'witch hates you'
+choose: Your flock thinks you a saint
+at: 300 Fixt druj blackmailed
+then: the item lands at your feet; on return her hostile greeting, with no apology reply and no shop
+
+[0.99.53 MY11]
+tree: weirdwoman.DialogTree
+node: 06 Return Destroyed Montaillou
+set: var:Fixt Druj Blackmailed=1; flag:spoke with seer about weird woman; var:Weird Woman Told about Old Man History=0; quest:Gather Nightshade Root for Quinn=P9TWK2XB
+hidden: I would like to see what you have for sale
+hidden: Bodies all around you I see
+offered: I seek information about your 'opposite twin'
+offered: I need nightshade root
+
+# ---------------------------------------------------------------- 0.99.52 - what holds
+
+[0.99.52 FR1]
+tree: DaVinciBarcelona
+node: 300 Enter Workshop
+fresh
+set: quest:Create Mechanical Gears for DaVinci's Siege Tank=done
+offered: Your ring is on the shaft. I leaned on it, as instructed.
+does: Your ring is on the shaft | Fixt DaVinci Inspected += 1
+then: QuickSave holds Fixt DaVinci Inspected=1; the walker would mark the write if it were the never-recorded form, but no step can assert that mark is absent
+
+[0.99.52 FR2]
+tree: ShylockeGoons
+node: 3 Robbery
+set: var:Fixt Shylocke Dead=1
+goes: Who sends you? -> 233
+choose: Who sends you?
+says: Nobody, now. Shylocke paid us
+then: the save has Fixt Shylocke Dead=1 after killing him (set outside this tree)
+
+[0.99.52 FR3]
+tree: Goblin Patrol Leader
+fresh
+set: perk:Goblin Chum; var:Met the Goblin Khan=1
+choose: Look again before you swing
+at: 10 recognised
+offered: I have stood before your Khan. What is it you want?
+hidden: Say it, then.
+then: the save has Met the Goblin Khan=1 after meeting the Khan (set in the Warrens map)
+
+[0.99.52 FR5]
+tree: LordJavier
+node: 1 Conversation Start
+fresh
+set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=K7BQ2XR4; quest:Seek out Lord Javier=826TAXFR
+hidden: Sir Auric said he will sponsor me
+goes: Sir Esteban is dead. -> 1 Fixt refuses Esteban's killer
+then: the save has Esteban Dead=1
+
+[0.99.52 FR6]
+tree: LordJavier
+node: 1 Conversation Start
+fresh
+set: var:Esteban Dead=1; quest:Kill Guard Esteban for the Goblin Patrol=K7BQ2XR4
+choose: Sir Esteban is dead.
+at: 1 Fixt refuses Esteban's killer
+does: Then I will go. | Fixt Templar Order Refused
+then: only Javier's refusal is walked here; Sahar's road question, Relican's Montserrat line, Machiavelli's Montaillou pay and the vault guard fight need a person; each said or paid once and its flag at 1 in the save
+
+# ---------------------------------------------------------------- 0.99.51 - in his own voice
+
+[0.99.51 LV1]
+tree: DaVinciBarcelona
+node: 1 Conversation Start
+set: quest:Convince DaVinci to Join the Dark Wielders=QD7XV2MK
+choose: I come carrying another man's words
+at: 800 Fixt Relican Offer
+says: Relican! <He sets his tools down, slowly.> Ah. I know the name
+then: warm, no sermon (judgement)
+
+[0.99.51 LV2]
+tree: DaVinciBarcelona
+node: 800 Fixt Relican Offer
+set: Speech=50; Thought=80; item:trapped spirit ring
+goes: Your order knows those pockets exist -> 801 Fixt DaVinci Joins
+goes: I did not come to argue -> 801 Fixt DaVinci Joins
+goes: I have been down the well -> 801 Fixt DaVinci Joins
+choose: Your order knows those pockets exist
+says: We knew, and we did nothing, because doing anything would have cost us something
+then: that it reads as an answer to each argument is judgement
+
+[0.99.51 LV3]
+tree: DaVinciBarcelona
+node: 800 Fixt Relican Offer
+choose: Relican is offering you power
+at: 802 Fixt DaVinci Refuses
+says: Turn back while you still can, my friend. My door stays open.
+then: your report to Relican ("...he asked me to turn back") is then true
+
+# ---------------------------------------------------------------- 0.99.50 - said once
+
+[0.99.50 LS1]
+tree: DaVinciBarcelona
+node: 300 Enter Workshop
+fresh
+set: quest:Create Mechanical Gears for DaVinci's Siege Tank=done
+choose: Your ring is on the shaft
+says: Ah! You seated it yourself? Bravisimo!
+
+[0.99.50 LS2]
+tree: DaVinciBarcelona
+node: 300 Enter Workshop
+fresh
+set: quest:Create Mechanical Gears for DaVinci's Siege Tank=done; var:Fixt DaVinci Inspected=1
+hidden: Your ring is on the shaft
+then: and on return (3 Return Dialogue Workshop)
+
+[0.99.50 LS3]
+tree: DaVinciBarcelona
+node: 300 Enter Workshop
+fresh
+set: quest:Create Mechanical Gears for DaVinci's Siege Tank=done
+does: Your ring is on the shaft | Fixt DaVinci Inspected += 1
+choose: Your ring is on the shaft
+goes: Then find your spirit, Signor Leo. -> END
+then: the mark is on the ring reply itself, so Escape out of his answer still marks it; talk again and it is gone
+
+# ---------------------------------------------------------------- 0.99.49 - what the save remembered
+
+[0.99.49 BQ1]
+tree: BrotherMichel
+node: 80 Advice
+set: flag:questioned the assassin
+offered: I know who attacked Montserrat. Assassins, out of the East
+hidden: Do you know who attacked Montserrat
+goes: I know who attacked Montserrat -> 141 out of the east
+
+[0.99.49 BQ2]
+tree: BrotherMichel
+node: 80 Advice
+set: flag:sahar word
+offered: Their captain sent me north with this.
+choose: Their captain sent me north with this.
+says: <He does not touch it.> A snake eating its tail
+
+[0.99.49 EK2]
+tree: LordJavier
+node: 1 Conversation Start
+fresh
+set: quest:Kill Guard Esteban for the Goblin Patrol=done; quest:Seek out Guard Esteban=failed; quest:Seek out Lord Javier=826TAXFR
+hidden: Sir Auric said he will sponsor me
+offered: Sir Esteban is dead.
+goes: Sir Esteban is dead. -> 1 Fixt refuses Esteban's killer
+then: Esteban Dead unset, as in the maintainer's save (fresh leaves it 0)
+
+[0.99.49 EK3]
+tree: LordJavier
+node: 1 Conversation Start
+fresh
+set: quest:Seek out Lord Javier=826TAXFR
+offered: Sir Auric said he will sponsor me
+hidden: Sir Esteban is dead.
+goes: Sir Auric said he will sponsor me -> 100 auric initiate
+
+# ---------------------------------------------------------------- 0.99.48 - only the Holy Office
+
+[0.99.48 TE1]
+tree: Warning Troll
+node: 95 the chief
+set: quest:Speak for the Trolls=SPK2H7VL; quest:Kill The Beggar Master=done
+offered: Enrique Garcia is dead.
+choose: Enrique Garcia is dead.
+at: 138 Fixt the price died
+does: Leave him to it | Speak for the Trolls' COMPLETED
+then: the quest's XP (a canned action the walker does not model)
+
+[0.99.48 TE2]
+tree: Warning Troll
+node: 130 the man above
+set: quest:Find Enrique=failed
+hidden: I can go up. Let me say it for you.
+offered: Enrique Garcia is dead.
+choose: Enrique Garcia is dead.
+does: Leave him to it | COMPLETED
+
+[0.99.48 TE3]
+tree: Warning Troll
+node: 130 the man above
+fresh
+set: quest:Discover a cure for wererat lycanthropy=done
+offered: I can go up. Let me say it for you.
+hidden: Enrique Garcia is dead.
+then: Enrique can lift the price (his own tree)
+
+[0.99.48 TE4]
+tree: Warning Troll
+node: 95 the chief
+fresh
+set: quest:Speak for the Trolls=SPK2H7VL
+hidden: Enrique Garcia is dead.
+then: turning the beggars hostile must not fail Find Enrique or complete Kill The Beggar Master; which quests that changes is outside the tree
+
+# ---------------------------------------------------------------- 0.99.47 - the play's the thing
+
+[0.99.47 PL1]
+tree: shakespeare.dialogtree
+node: 1000 in wilderness 2
+goes: I'm pleased and flattered, William -> 1000 shakespeare continues work
+does: I'm pleased and flattered, William | Fixt Shakespeare Encouraged += 1
+then: finish the game: 900 friend shakespeare plays with his figure on the stage
+
+[0.99.47 PL2]
+tree: shakespeare.dialogtree
+node: 1000 in wilderness 2
+goes: This place is too dangerous for you -> 1000 leave wilderness
+does: This place is too dangerous for you | Fixt Shakespeare Sent Home += 1
+then: he fades out of the Crossroads; finish the game: 900 friend shakespeare home plays
+
+[0.99.47 PL3]
+tree: shakespeare.dialogtree
+node: 800 shakespeare hates you
+says: Thou art a villain to impugn me thus
+count: 0
+then: the Crossroads opens 800 when Fixt Shakespeare Resents You is set (the map's); only 900 friend shakespeare resents plays
+
+[0.99.47 QR1]
+tree: Prisoner Wielder
+fresh
+set: quest:Bind Spirit to Rod=J5WOL4C2
+offered: I'm looking for Galileo.
+goes: I'm looking for Galileo. -> 10 Galileo
+
+[0.99.47 QR2]
+tree: Galileo
+node: 1 Conversation Start
+fresh
+set: quest:Bind Spirit to Rod=J5WOL4C2; noflag:Galileo Talked about how get Spirit already
+choose: I'm not an Inquisitor, I've just come to speak with you.
+at: 20 not inquisitor
+offered: Cedric told me to seek you out to obtain a spirit for my wand.
+# Pit3 deactivates 'Galileo Talked about how get Spirit already' when he has explained (its comment: "Active is NOT
+# talked about. Inactive HAS talked about it"), so noflag is the state the row describes.
+
+[0.99.47 QR3]
+tree: Brother Montgomerie
+node: 50 Bro michelle
+set: Saladin; quest:Travel to Montserrat=FNGP3UMQ
+does: I will find Brother Michel | COMPLETED
+then: the journal shows Travel to Montserrat completed (its quest file has a blank Name=, so the walker prints it as quest ''); the Temple District siege does not later fail it; same at Sahar's 50 her word and 60 the ring is on your hand
