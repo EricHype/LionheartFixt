@@ -6177,7 +6177,7 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 
 ## 0.99.61 - the undead side, played
 
-`tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The door knight's lines are a tree change and reach every save.
+`tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The captains' corridors are a map change, and their new bodies (`tools/build_captain_models.py`, painted by `tools/paint_captain_skins.py`) reach a captain spawned after install. The door knight's lines are a tree change and reach every save.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
@@ -6197,6 +6197,11 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | CK14 | Under the truce or the oath | Walk up to a Disemboweled Gangler, one spawned after install | It does not burst on you |
 | CK15 | After CK14 | Strike one of the dead, breaking the truce, then walk up to a Gangler | It bursts as before |
 | CK16 | **Regression.** No truce, or outside the crypt | Walk up to a Gangler | It bursts, as it always did |
+| CK17 | `beforefloor2`, the Plateau's north corridor | Walk the north arc | The Revenant Sergeant holds its middle: dark iron where the Revenants wear red, gold where they glow teal, a size larger. Hover: *Revenant Sergeant* |
+| CK18 | Same, the middle corridor past Jehanne | Go past her pillars | The Bonewright stands just beyond: pale bone, purple eyes, larger than the large ghouls. Fight it: its risen come up round it, and its death drops them |
+| CK19 | Same, the south corridor | Look for the Bonecaller | Unmoved, behind its dead a short walk from the door, as the herald says |
+| CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
+| CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 
 ## 0.99.60 - what the walk found
 
