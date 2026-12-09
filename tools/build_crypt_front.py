@@ -640,7 +640,7 @@ UT_REF = "Levels/4 Crypt/Dialog/UndeadTemplar"
 DOOR = "Knight Intro Talker"
 ARMS = "Fixt garrison takes up arms"
 DOOR_NODES = [
-    ("300 the dead let you walk", "<His sword is up before you are close.> Stand there. I watched you come up through that gallery, and not one "
+    ("300 the dead let you walk", "Stand there. I watched you come up through that gallery, and not one "
                                   "of them lifted a hand to you. I have held this line for two hundred years and I have never once seen that. What "
                                   "are you, and what did they promise you? Answer carefully. If I call this line to arms, the Lady will hear it.", "DOOR"),
     ("301 an envoy", "Then you are his envoy until you have, and his envoys do not stand in this line. <He raises his voice.> To arms! The dead "
