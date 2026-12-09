@@ -87,6 +87,36 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt truce grace
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=6649
+			Position Y=5384
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt dead struck
 			Child List=
 			Visible=1
@@ -24784,7 +24814,24 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=27
+							Item Count=29
+							Action=CActivateAction
+							{
+								Target Name=Fixt truce grace
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CDelayAction
+							{
+								Next Action=CDeactivateAction
+								{
+									Target Name=Fixt truce grace
+								}
+								Delay=10
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CTriggerRelayAction
 							{
 								Relay Name=Fixt the door sees the truce
@@ -29807,9 +29854,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -30460,9 +30533,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -31099,9 +31198,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -32410,9 +32535,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -32869,9 +33020,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -33386,9 +33563,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -33844,9 +34047,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -35099,9 +35328,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -35560,9 +35815,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -36091,9 +36372,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -36519,9 +36826,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -37363,9 +37696,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -37834,9 +38193,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -38395,9 +38780,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -39548,9 +39959,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -40970,9 +41407,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -41653,9 +42116,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -42311,9 +42800,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -42797,9 +43312,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -43979,9 +44520,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -44510,9 +45077,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -44926,9 +45519,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -45342,9 +45961,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -45934,9 +46579,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -46346,9 +47017,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -46843,9 +47540,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -47241,9 +47964,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -47919,9 +48668,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -48381,9 +49156,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -49718,9 +50519,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -50470,9 +51297,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -50916,9 +51769,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -52379,9 +53258,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -53610,9 +54515,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -54107,9 +55038,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -54822,9 +55779,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -57968,9 +58951,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -58521,9 +59530,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -59099,9 +60134,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -59497,9 +60558,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -60479,9 +61566,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -61061,9 +62174,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -61946,9 +63085,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -62492,9 +63657,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -65999,9 +67190,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -70077,9 +71294,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -70603,9 +71846,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -71217,9 +72486,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -74527,9 +75822,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -75100,9 +76421,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -78569,9 +79916,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -83048,9 +84421,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -83457,9 +84856,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -85016,9 +86441,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -86946,9 +88397,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -87495,9 +88972,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -88011,9 +89514,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -88558,9 +90087,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -89162,9 +90717,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -89618,9 +91199,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -90305,9 +91912,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -90855,9 +92488,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -91301,9 +92960,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -91863,9 +93548,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -92601,9 +94312,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -93939,9 +95676,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -94353,9 +96116,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -95246,9 +97035,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -95692,9 +97507,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -96385,9 +98226,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -96899,9 +98766,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -97692,9 +99585,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -98638,9 +100557,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -99064,9 +101009,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -99824,9 +101795,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -101619,9 +103616,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -103104,9 +105127,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -103557,9 +105606,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -104359,9 +106434,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -105016,9 +107117,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -105465,9 +107592,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -105985,9 +108138,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -106656,9 +108835,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -107366,9 +109571,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -108261,9 +110492,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -109463,9 +111720,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -109981,9 +112264,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -110641,9 +112950,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -111039,9 +113374,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -112581,9 +114942,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -113124,9 +115511,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -113681,9 +116094,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -114196,9 +116635,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -114654,9 +117119,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -115052,9 +117543,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -116097,9 +118614,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -116905,9 +119448,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -117686,9 +120255,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -118525,9 +121120,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -119783,9 +122404,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -120432,9 +123079,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -120875,9 +123548,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -122381,9 +125080,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -123122,9 +125847,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -124395,9 +127146,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -125727,9 +128504,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -126217,9 +129020,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -127921,9 +130750,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -128456,9 +131311,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -128898,9 +131779,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -129573,9 +132480,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -130054,9 +132987,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -130489,9 +133448,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -131193,9 +134178,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -131654,9 +134665,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -132933,9 +135970,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -133648,9 +136711,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -134194,9 +137283,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -134892,9 +138007,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -135974,9 +139115,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -136412,9 +139579,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -136906,9 +140099,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -137598,9 +140817,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -138089,9 +141334,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -138705,9 +141976,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -139341,9 +142638,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -139887,9 +143210,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -140285,9 +143634,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -140799,9 +144174,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -141415,9 +144816,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -142244,9 +145671,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -143430,9 +146883,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -143901,9 +147380,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -144402,9 +147907,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -146776,9 +150307,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -147232,9 +150789,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -147693,9 +151276,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -148441,9 +152050,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -150122,9 +153757,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0
@@ -151183,9 +154844,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -152027,9 +155714,35 @@ CLayerSaveData
 															Name To Check For=Fixt undead truce
 															Desired Minimum Count=1
 														}
-														Then=CTriggerRelayAction
+														Then=CIfAction
 														{
-															Relay Name=Fixt truce breaks
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt truce grace
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt truce breaks
+															}
+															Else=CIfAction
+															{
+																If=CCheckCategoryAction
+																{
+																	Target Name=$Instigator
+																	Category to check for=Player
+																}
+																Then=CTriggerRelayAction
+																{
+																	Relay Name=Fixt truce breaks
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
 														}
 														Else=
 														Return failure if the If failes=0
@@ -153061,9 +156774,35 @@ CLayerSaveData
 													Name To Check For=Fixt undead truce
 													Desired Minimum Count=1
 												}
-												Then=CTriggerRelayAction
+												Then=CIfAction
 												{
-													Relay Name=Fixt truce breaks
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 												Else=
 												Return failure if the If failes=0

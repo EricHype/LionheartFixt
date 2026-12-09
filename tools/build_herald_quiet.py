@@ -28,13 +28,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lhbuild
-from lhbuild import B, CR, balanced, multi, activate, deactivate, exists, if_action
+from lhbuild import B, CR, balanced, multi, activate, deactivate, exists, if_action, relay, delay
 from build_shrine_druids import parts
 from build_shrine_repairs import register
 import build_crypt_front as f
 
-STRUCK, CALM, WATCH = "Fixt dead struck", "Fixt the hill is calm", "Fixt fighting watch"
-TICK, ASK = "2", "1"
+STRUCK, CALM, WATCH, GRACE = "Fixt dead struck", "Fixt the hill is calm", "Fixt fighting watch", "Fixt truce grace"
+TICK, ASK, GRACE_S = "2", "1", "10"
 
 
 def tabbed(text):
@@ -51,10 +51,41 @@ def field_value(p, key):
     return (v, balanced(p, v)) if p[v:line_end].strip() and p[line_end + 2:].lstrip("\t").startswith("{") else (v, line_end)
 
 
+def own_hit():
+    return ("CCheckCategoryAction", [("Target Name", "$Instigator"), ("Category to check for", "Player")])
+
+
+def grace(z):
+    """The second play run: the herald came only when calm and the truce began, then a companion's blow broke it within
+    10 seconds. A companion can hold one of the dead as its target without swinging at it, and the truce takes the
+    Enemy category away but not a target already held; the engine has no action that clears one. So for the truce's
+    first GRACE_S seconds only the player's own blow breaks it, and a companion finishes what it started."""
+    if "\t\t\tName=" + GRACE + CR in z:
+        return z, False
+    old = f.flat(f.breaks())
+    new = f.flat(if_action(f.by_player(), if_action(exists(f.TRUCE), if_action(
+        f.not_(exists(GRACE)), relay("Fixt truce breaks"), if_action(own_hit(), relay("Fixt truce breaks"))))))
+    z, n = re.subn(tabbed(old), lambda m: new, z)
+    assert n >= 100, n
+    p = [q for q in parts(z) if f.name_of(q) == "Fixt truce begins"]
+    assert len(p) == 1
+    p = p[0]
+    m = re.compile(r"Item Count=(\d+)\r\n").search(p, p.index("CRelayAI"))
+    q = p[:m.start()] + "Item Count=" + str(int(m.group(1)) + 2) + CR + "Action=" + B(*activate(GRACE)) + \
+        "Action=" + B(*delay(GRACE_S, deactivate(GRACE))) + p[m.end():]
+    z = z.replace(p, q, 1)
+    z = lhbuild.add_parts(z, [lhbuild.checker(GRACE, 6509 + 140, 5384)])
+    print("   grace: %d damaged scripts, %s s from the truce's start" % (n, GRACE_S))
+    return z, True
+
+
 def main():
     z = lhbuild.read(f.MAP)
     if "\t\t\tName=" + WATCH + CR in z:
-        print("0 change(s)")
+        z, did = grace(z)
+        if did:
+            lhbuild.write_map(f.MAP, z)
+        print("%d change(s)" % did)
         return
     # 1. every blow from the player's side on the dead marks it
     old = f.flat(f.breaks())
@@ -91,6 +122,7 @@ def main():
                               lhbuild.touch_oval(WATCH, tick, cx, cy, radius=str(radius), once="0",
                                                  repeat_action=tick, repeat_every=TICK)])
     print("   watch at", (cx, cy), "radius", radius)
+    z, _ = grace(z)
     lhbuild.write_map(f.MAP, z)
     register([f.MAP])
     print("1 change(s)")
