@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.61** | the undead side, played | The door knight steps into your path when you come back under the truce or sworn, every knight turns when you fight Jehanne, the herald waits for a quiet moment, the captains each hold a corridor in bodies of their own, and the Bonecaller speaks like a lich. |
 | **0.99.60** | what the walk found | Six defects found by checking QA rows against the dialogue files: Sir Roger's and Sir Tomas's broken lines, the Sceptre XP paid twice, Javier's refusal skipped by Escape, Cortes's reply-less question and the mayor's blackmail continuation. |
 | **0.99.59** | a herald on every road | The Bonecaller's offer meets every way off the Doomed Plateau's arrival, goblin war leaders fight at their own reach, and Jehanne speaks as herself. |
 | **0.99.58** | a path of their own | Each companion grows by his own plan, learns perks (three of them his own) and catches up to your level when he joins. |
