@@ -1899,32 +1899,63 @@ CCannedObject
 				Triggered By Name=
 				Enter Action=
 				Exit Action=
-				Repeat Action=CActionDoDamage
+				Repeat Action=CIfAction
 				{
-					Character Doing Damage=$trigger
-					Character To Damage=$instigator
-					Defend Against=1
-					No Friendly Fire Check=0
-					Damages=Array
+					If=CNotAction
 					{
-						Item Count=1
-						Damage=CXRPGDamage
+						Action=COrAction
 						{
-							Damage Type=Damage Types/Fire
-							Damage Amount=CRandom
+							Action=Array
 							{
-								Operator=
-								Minimum=CConstant
+								Item Count=3
+								Action=CCheckExistenceAction
 								{
-									Constant Value=1
+									Name To Check For=Fixt undead truce
+									Desired Minimum Count=1
 								}
-								Maximum=CConstant
+								Action=CCheckExistenceAction
 								{
-									Constant Value=4
+									Name To Check For=Fixt oath honoured
+									Desired Minimum Count=1
+								}
+								Action=CCheckExistenceAction
+								{
+									Name To Check For=Fixt hill quiet
+									Desired Minimum Count=1
+								}
+							}
+							Early Exit=0
+						}
+					}
+					Then=CActionDoDamage
+					{
+						Character Doing Damage=$trigger
+						Character To Damage=$instigator
+						Defend Against=1
+						No Friendly Fire Check=0
+						Damages=Array
+						{
+							Item Count=1
+							Damage=CXRPGDamage
+							{
+								Damage Type=Damage Types/Fire
+								Damage Amount=CRandom
+								{
+									Operator=
+									Minimum=CConstant
+									{
+										Constant Value=1
+									}
+									Maximum=CConstant
+									{
+										Constant Value=4
+									}
 								}
 							}
 						}
 					}
+					Else=
+					Return failure if the If failes=0
 				}
 				Repeat Every=2
 				Touching LayerPart=

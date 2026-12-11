@@ -26,7 +26,8 @@
      damages Player and Player Friend within 100 and deletes the Gangler; the truce's target and category changes do
      not reach it. In all five Gangler cans the oval now does nothing while a truce, an oath or the Wielder's quiet
      holds in the current map, and checks again on every approach (it was trigger-once), so a broken truce brings the
-     burst back. Outside the crypt those flags never exist.
+     burst back. Outside the crypt those flags never exist. The dead's burning auras (the Bonewright, Disedira and the
+     Disedira Stalker) get the same guard on their repeating damage, checked on every pulse.
 
 Reach: 1, 2, 3 and 5 are map changes (a map not yet entered; 1 and 2 also edit UndeadTemplar.DialogTree, which reaches
 every save); 6 is a can edit (a Gangler spawned after install). Run after build_crypt_front.py, build_crypt_factions.py
@@ -341,21 +342,32 @@ def build_herald_hold():
 
 # ---------------------------------------------------------------- 6. the Ganglers keep the truce
 GANGLERS = ["Resources/Monster Cans/Undead/Festering Undead Walk" + s + ".can" for s in ("", " Weak", " Fair", " Tough", " Super")]
+# The same blind spot in the dead's auras: a touch oval, triggered by players, that burns every 2 seconds (the Bonewright's
+# fire, radius 80; Disedira's cold and the Stalker's acid, radius 100). Found by the 0.99.61 QA: "Bonewright hit" 15 times
+# while it targeted only the knights. Retreat of Souls' own Second Guardian is left alone.
+AURAS = ["Resources/Monster Cans/Fixt Captains/Undead/Second Guardian" + s + ".can" for s in ("", " Tough", " Super")] + \
+        ["Resources/Monster Cans/Undead/Disedira" + k + s + ".can" for k in ("", " Stalker") for s in ("", " Tough", " Super")]
 
 
 def build_ganglers():
     calm = ("CAndAction", [("Action", ("Array", [("Item Count", "3"), ("Action", exists(f.TRUCE)), ("Action", exists("Fixt oath honoured")),
                                                  ("Action", exists(f.QUIET))])), ("Early Exit", "0")])
     done = []
-    for rel in GANGLERS:
+    for rel in GANGLERS + AURAS:
         t = lhbuild.read(rel)
         if "Name To Check For=Fixt oath honoured" in t:
             continue
+        assert t.count("Activity=CTouchingOvalTriggerAI") == 1, rel
         i = t.index("Activity=CTouchingOvalTriggerAI")
         j = balanced(t, i)
         ov = t[i:j]
-        assert "Triggered By Players=1" in ov and "Damage Types/Crushing" in ov
-        k = ov.index("Enter Action=") + len("Enter Action=")
+        assert "Triggered By Players=1" in ov and "CActionDoDamage" in ov, rel
+        slot = "Enter Action=" if rel in GANGLERS else "Repeat Action="
+        if rel in GANGLERS:
+            assert "Damage Types/Crushing" in ov
+        else:
+            assert "Enter Action=\r\n" in ov and "Repeat Every=2" in ov, rel
+        k = ov.index(slot) + len(slot)
         e = balanced(ov, k)
         burst = ov[k:e]
         # none of the three: the burst; any one of them: nothing (the oval triggers again on the next approach)
@@ -365,8 +377,9 @@ def build_ganglers():
         guard = "CIfAction" + CR + "{" + CR + "If=" + B(*none_hold) + "Then=" + burst + CR + "Else=" + CR + \
                 "Return failure if the If failes=0" + CR + "}"
         ov2 = ov[:k] + guard + ov[e:]
-        assert ov2.count("Trigger Only Once=1") >= 1
-        ov2 = ov2.replace("Trigger Only Once=1", "Trigger Only Once=0", 1)
+        if rel in GANGLERS:
+            assert ov2.count("Trigger Only Once=1") >= 1
+            ov2 = ov2.replace("Trigger Only Once=1", "Trigger Only Once=0", 1)
         t2 = t[:i] + ov2 + t[j:]
         t2 = lhbuild.resource_format.parse_resource_text(t2).to_text()
         (lhbuild.FX / rel).parent.mkdir(parents=True, exist_ok=True)
