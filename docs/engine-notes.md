@@ -181,6 +181,8 @@ three little-endian uint32s and then a **zlib stream**. Decompressed, each blob 
 plain search of the file finds none of it: searching a quicksave for "Fernand" and "sailor" returned
 zero while both sat in the Port District blob.
 
+**A save keeps what an action removed, marked.** `CRemoveAIAction` does not take the AI out at once: it sets `Marked For Deletion=1`, and the entity drops it when it next updates. A creature far from the player may not update before the save, so its list still holds the removed entries. Measured 2026-12-10 after the Jehanne fight: the knights beside the player had one specifier, the fight one; the six entrance knights, off-screen, still listed the talk one and an earlier fight one, both marked, ahead of the live fight one. Read as live they looked like a click would still talk. **When reading a save, skip any AI with `Marked For Deletion=1`.** Whether a click skips a marked first specifier is not traced.
+
 ---
 
 ### Carrying a fact across acts without a journal entry

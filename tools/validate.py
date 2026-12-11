@@ -12,6 +12,7 @@ Fixt's own:
   flag-records      no scripting flag set as permanent without accumulation, which never records (check_flag_records)
   death-race        no new relay that simultaneous deaths run once each, acting on the last (check_death_race)
   spawn-reach       no generator adds a skeleton AI reaching far past its creature's own (check_spawn_reach)
+  pacified-auras    no peaceful spawn keeps a damage oval that still burns the player (check_pacified_auras)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -166,6 +167,22 @@ def check_spawn_reach(ctx):
     return fails
 
 
+def check_pacified_auras(ctx):
+    """No generator pacifies a creature whose can has a player-triggered damage oval with no flag check (tools/check_pacified_auras.py).
+
+    The truce's target and category changes never reach a touch oval: the Gangler burst (0.99.60 playtest) and the Bonewright's
+    and Disedira's auras (0.99.61 QA) hurt a truce player. Guard the oval's damage as tools/build_crypt_playtest_fixes.py fix 6."""
+    from check_pacified_auras import pacified_auras
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() != ".zax":
+            continue
+        for gen, can in sorted(set(pacified_auras(f.read_bytes().decode("latin-1")))):
+            fails.append("%s: %r pacifies %s, whose damage oval still burns the player -- guard it on the truce's flags "
+                         "(tools/check_pacified_auras.py)" % (f.name, gen, can))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
@@ -174,7 +191,8 @@ try:
                                          ("link-rot", check_link_rot, "title-version"),
                                          ("flag-records", check_flag_records, "link-rot"),
                                          ("death-race", check_death_race, "flag-records"),
-                                         ("spawn-reach", check_spawn_reach, "death-race")])
+                                         ("spawn-reach", check_spawn_reach, "death-race"),
+                                         ("pacified-auras", check_pacified_auras, "spawn-reach")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))
