@@ -6175,6 +6175,20 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.62 - the dead's auras keep the truce
+
+`tools/build_crypt_playtest_fixes.py` (TA). The Bonewright's fire and the succubi's acid were touch auras that burned the player whatever the truce said; each now checks the truce, the oath and the quiet hill first. These are can edits, so they reach only creatures spawned after install: a save that has not entered the Doomed Plateau, such as `beforefloor2`.
+
+Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`), CK15 (`ck15bgone`) and CK24b (`ck24bhit`) pass. Still for you: CK8's click on an entrance knight, and the rows below. TA4 and TA5 are watch rows: the bot saw the truce break there and could not tell whether a player walking in would see the same.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| TA1 | `beforefloor2`, the herald's truce accepted | Walk the middle corridor past Jehanne to the Bonewright and stand beside it for 20 seconds | No fire damage in the log and it does not fight you. Hover: *Bonewright* |
+| TA2 | Same | Stand beside an *Arctic Succubus* or an *Ethereal Succubus* | No acid damage |
+| TA3 | **Regression.** Same, then strike one of the dead to break the truce | Stand beside the Bonewright again | It burns, as before the truce |
+| TA4 | **Watch.** Same as TA1 | Walk up to Jehanne's pillars, where the knights fight the dead, and stay in the fight a while | The truce holds and the dead there do not turn on you. The bot, teleported in, was hit by Zombies under the truce, and then the truce broke with no strike of its own, most likely a companion hitting back. If it happens, note who hit first and whether *"You struck one of the dead..."* printed |
+| TA5 | **Watch.** Same as TA1, companions in the party | Arrive at the Bonewright | The truce still holds when you get there. The bot, teleported into the Bonewright's pack, found the truce broken on arrival |
+
 ## 0.99.61 - the undead side, played
 
 `tools/build_crypt_playtest_fixes.py` (CK), from the 0.99.60 playtest on the undead side. The door knight, the knights' turn and the herald are map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The side crypts' oath reaches a Misc Crypt not yet entered. The Ganglers are a can edit: Ganglers spawned after install. The captains' corridors are a map change, and their new bodies (`tools/build_captain_models.py`, painted by `tools/paint_captain_skins.py`) reach a captain spawned after install. The door knight's lines are a tree change and reach every save. The herald's quiet moment (`tools/build_herald_quiet.py`) is a map change; the Bonecaller's and the herald's new lines (`tools/build_bonecaller_voice.py`) are a tree change and reach every save.
