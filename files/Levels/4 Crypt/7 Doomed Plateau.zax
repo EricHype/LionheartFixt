@@ -87,6 +87,648 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt truce companions stand down
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=14
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes with arm
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes with arm
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes with arm
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cervantes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cervantes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cervantes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Lost Knight
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Lost Knight
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Lost Knight
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Bishop Diego
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Bishop Diego
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Bishop Diego
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum2
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum2
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum2
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Darsh
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Darsh
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Darsh
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem 1
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem 1
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem 1
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Girl
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Girl
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Girl
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Fang
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Fang
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Fang
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Distressed Sailor
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Distressed Sailor
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Distressed Sailor
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Joan is a companion
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=2
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Joan of Arc
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CDelayAction
+										{
+											Next Action=CIfExpressionAction
+											{
+												If Expression=CIsEqualTo
+												{
+													Operand1=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+													}
+													Operator=
+													Operand2=CConstant
+													{
+														Constant Value=2
+													}
+												}
+												Character to get attributes from=Joan of Arc
+												Then=
+												Else=CSetTargetTypeAction
+												{
+													Entity Name=Joan of Arc
+													Name To Target=
+													Valid Targets=Enemy
+												}
+											}
+											Delay=2
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+						}
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=7340
+			Position Y=4100
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt truce grace
 			Child List=
 			Visible=1
@@ -24814,7 +25456,11 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=29
+							Item Count=30
+							Action=CTriggerRelayAction
+							{
+								Relay Name=Fixt truce companions stand down
+							}
 							Action=CActivateAction
 							{
 								Target Name=Fixt truce grace
