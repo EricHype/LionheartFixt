@@ -42,6 +42,7 @@ wrong are more reusable than the results.
 | named combat voice sets | 24 files | `Lucious Titan_*`, `DRUID_*`, `Goblin Grumjum_*`, `River Dryad_death_*`, `DRUNKARD_death_*`. Nothing names them, so those characters may be fighting in someone else's voice. Unclassified |
 | `200 beast compliment`, `200 divine compliment` | 124 KB | a trigger on fighting well |
 | `Purify the Shadow Dryad` | 732 KB | a policy decision, see entry 1 below. The biggest story thread left |
+| unplaced character models | 10 model sets | Three purpose-made male slaves, two townie girls, a fourth townswoman and three spirit models. See [Character models nothing places](#character-models-nothing-places) |
 
 ### Planned, not yet built
 
@@ -369,6 +370,29 @@ The same correction removed `Gem Onyx` and the Inquisitor's rod pickup from the 
 This is the `zf.read()` versus `lhbuild.read()` distinction, in a new place. The tool now scans both
 and the numbers above are post-correction.
 
+### Character models nothing places
+
+Surveyed 2026-12-13, after the Bonecaller turned out to be a dwarf. Every `Cache/Models/*.mdl16` was matched to the
+`Models3D` folders it loads, then checked against every value in every can, map, race, item, skill and dialogue tree,
+vanilla and Fixt, with the composite manifests followed and the exe searched too. Every `.MODEL.GR2` was also hashed,
+so a stand-in shows even when it is renamed. **Ten model sets are finished and placed by nothing:**
+
+| model | art | read |
+|---|---|---|
+| `Generic Townspeople/Slave Male01`, `02`, `03` | own mesh each, full clip set: walk, run, punch, hit, death, get up, idle | **The best lead.** The only slave model in use, `Generic Townspeople/Slaves`, is the plain `Male Townie 01` mesh, and only the Turnip Man wears it. The purpose-made slaves were never placed, while the Slave Pits and the start's slave sale exist |
+| `Generic Townspeople/Girl Generic02`, `03` | own mesh each, full clip set | Only girl 01's mesh is used (Marisol, the Woodcutter's daughter, the Spirit Counselor girl). Crowd variety |
+| `Generic Townspeople/Woman Generic3` | own mesh, the townswomen's shared clips | Fixt copied her mesh and manifest for the Priestess (0.99.33), but she never appears as herself |
+| `Spirit Models/Ancestral Spirit`, `Beastial Spirit`, `Demonic Spirit` | mesh and an `Idle` clip only | The spirit scenes create `Special Effects/Spirits/*` instead. An earlier approach to the player's spirit; with nothing but an idle, they can only stand |
+
+**Stand-ins under a used model:** only two, the Boss Lich's dwarf ([entry 2](#2-the-boss-lich-is-a-dwarf----placeholder-art-under-a-complete-can))
+and the Priestess's Terror (fixed in 0.99.33). The dwarf meshes are also in `NPC/Barcelona/Alchemist Generic` and
+`Male Human Generic3`, which no model loads, so the dwarf looks like the studio's generic placeholder. Every other
+shared mesh is a deliberate variant: Bear and Bear Cub, the three Wasps, Ghoul and Ghoul HUGE, the two Disedira, the
+Chaos and Sand dragons, the Wererat Alpha and Prime.
+
+**False hits to skip next time:** `Weapons/Swords/Khan's Sword` and `Weapons/Shields/ShieldLarge` have no model file of
+their own because the player characters' manifests load them as held equipment.
+
 ### Art with no thread
 
 **Nameless** -- art naming something with no other trace. The write-up is the deliverable.
@@ -385,8 +409,9 @@ and the numbers above are post-correction.
 The 21 orphaned meshes are almost all duplicate or draft creature parts -- `Terror 02` and `Terror 03`
 under three different folders, `Dwarf_Body` under two generic NPCs, two `SoulReaver` variants. That is
 the pattern [0.45.0 already settled](unused-content-resolved.md#done-in-0450---the-horse-and-what-the-unused-enemies-number-actually-means):
-a draft beside its finished version is not cut content. `Models3D/Gizmo/Gizmo` is the only curiosity,
-and a mesh called Gizmo with no script trace is not a lead.
+a draft beside its finished version is not cut content. `Models3D/Gizmo/Gizmo` is an editor marker,
+not a character: one mesh, `Hedra01`, a small 3ds Max polyhedron with three arms about 46 units long along +X, +Y
+and +Z, each in its own material. An axis tripod, as its name says. Not a lead.
 
 The remaining pickups are generic duplicates: `Bow_Pickup` beside the used `Bow_PU`, `Sword1`,
 `PU Chainmail` beside `ChainMail_PU`, `SacredScimitar_PU` beside the used `ScimitarSacred_PU`, and two
