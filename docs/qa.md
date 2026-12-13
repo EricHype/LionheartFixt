@@ -6175,6 +6175,20 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.63 - the companions keep the truce
+
+`tools/build_truce_companions.py` (TN). The truce took the Enemy category off the dead, but a companion already fighting one kept it as their target, and their next hit after the 10 second grace broke the truce with your own *"You struck one of the dead..."* line. The truce's start now blanks every companion's target filter, which drops the kept target, and gives it back 2 seconds later unless they were told *Only fight back*. A map change: a save that has not entered the Doomed Plateau, such as `beforefloor2`.
+
+Already run by the play bot (2026-12-12): the probe save `tprobe4` shows both companions with no target from 2 seconds after *"I will hear him."*, and the truce still holding 4 minutes later (before the fix, `tprobe` kept both on the same dead and the truce broke 20 to 40 seconds in). TN1 to TN3 are for you, because the bot cannot walk to the Bonewright or Jehanne's pillars.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| TN1 | `beforefloor2` with Fang and Fernand, the dead fighting around you when the herald comes | *"I will hear him."*, then stand still for two minutes | Both companions stop fighting within a few seconds and the truce holds: no *"You struck one of the dead..."* |
+| TN2 | Same | Walk to Jehanne's pillars, where the knights fight the dead, and to the Bonewright (TA4, TA5) | The truce still holds when you get there and your companions do not join the knights' fight |
+| TN3 | **Regression.** Same, after TN1 | Strike one of the dead yourself | The truce breaks as before, and your companions fight the dead again |
+| TN4 | **Regression.** Set Fang to *Only fight back* before the herald, then accept | Let something hit Fang after the truce breaks | Fang still holds fire until struck, then answers: the fix never touches the stance |
+| TN5 | **Watch.** Sworn to the Bonecaller with Jehanne beside you | Swear | She leaves the party as before (the oath). Her target is cleared too if she was still your companion when the truce began, so note whether she goes back to fighting the dead afterwards |
+
 ## 0.99.62 - the dead's auras keep the truce
 
 `tools/build_crypt_playtest_fixes.py` (TA). The Bonewright's fire and the succubi's acid were touch auras that burned the player whatever the truce said; each now checks the truce, the oath and the quiet hill first. These are can edits, so they reach only creatures spawned after install: a save that has not entered the Doomed Plateau, such as `beforefloor2`.
