@@ -286,7 +286,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=36
+							Item Count=37
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -685,6 +685,157 @@ CLayerSaveData
 							}
 							Action=CIfExpressionAction
 							{
+								If Expression=CIsEqualTo
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+									}
+									Operator=
+									Operand2=CConstant
+									{
+										Constant Value=4
+									}
+								}
+								Character to get attributes from=Player1
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=3
+										Action=CDeleteAction
+										{
+											Target Name=Fixt Stage Figure
+										}
+										Action=CActivateAction
+										{
+											Target Name=Fixt Stage Figure 2 generator
+											Play Activate Sound=0
+											Delay Between Activations=0
+											Warp Behavior=
+										}
+										Action=CDelayAction
+										{
+											Next Action=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+												Node ID=900 order crypt instrument
+												Speaker=Fake Talker for NIS
+												Player Being Spoken To=Player1
+											}
+											Delay=1.5
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+									}
+								}
+								Else=CIfExpressionAction
+								{
+									If Expression=CIsEqualTo
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=3
+										}
+									}
+									Character to get attributes from=Player1
+									Then=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=3
+											Action=CDeleteAction
+											{
+												Target Name=Fixt Stage Figure
+											}
+											Action=CActivateAction
+											{
+												Target Name=Fixt Stage Figure 2 generator
+												Play Activate Sound=0
+												Delay Between Activations=0
+												Warp Behavior=
+											}
+											Action=CDelayAction
+											{
+												Next Action=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+													Node ID=900 order crypt force
+													Speaker=Fake Talker for NIS
+													Player Being Spoken To=Player1
+												}
+												Delay=1.5
+												Plus or Minus=0
+												Forget Trigger=0
+											}
+										}
+									}
+									Else=CIfExpressionAction
+									{
+										If Expression=CIsGreaterThan
+										{
+											Operand1=CVariableDerivedCharacterAttribute
+											{
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+											}
+											Operator=
+											Operand2=CConstant
+											{
+												Constant Value=0
+											}
+										}
+										Character to get attributes from=Player1
+										Then=CMultipleActionsAction
+										{
+											Action=Array
+											{
+												Item Count=3
+												Action=CDeleteAction
+												{
+													Target Name=Fixt Stage Figure
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt Stage Figure 2 generator
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDelayAction
+												{
+													Next Action=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+														Node ID=900 order crypt master
+														Speaker=Fake Talker for NIS
+														Player Being Spoken To=Player1
+													}
+													Delay=1.5
+													Plus or Minus=0
+													Forget Trigger=0
+												}
+											}
+										}
+										Else=CDelayAction
+										{
+											Next Action=CTriggerRelayAction
+											{
+												Relay Name=Fixt order epilogue relay
+											}
+											Delay=0.1
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+									}
+								}
+							}
+							Action=CIfExpressionAction
+							{
 								If Expression=CHasPerkExpression
 								{
 									Perks To Check For=Array
@@ -716,7 +867,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 2 generator
+												Target Name=Fixt Stage Figure 3 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -777,7 +928,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 2 generator
+														Target Name=Fixt Stage Figure 3 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -808,7 +959,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 2 generator
+														Target Name=Fixt Stage Figure 3 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -840,7 +991,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 2 generator
+													Target Name=Fixt Stage Figure 3 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -895,7 +1046,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 2 generator
+													Target Name=Fixt Stage Figure 3 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -941,7 +1092,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 2 generator
+														Target Name=Fixt Stage Figure 3 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -1002,7 +1153,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 2 generator
+																Target Name=Fixt Stage Figure 3 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1033,7 +1184,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 2 generator
+																Target Name=Fixt Stage Figure 3 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1065,7 +1216,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 2 generator
+															Target Name=Fixt Stage Figure 3 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1110,7 +1261,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 2 generator
+													Target Name=Fixt Stage Figure 3 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -1159,7 +1310,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 2 generator
+															Target Name=Fixt Stage Figure 3 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1197,7 +1348,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 2 generator
+																Target Name=Fixt Stage Figure 3 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1228,7 +1379,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 2 generator
+																Target Name=Fixt Stage Figure 3 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1301,7 +1452,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 3 generator
+												Target Name=Fixt Stage Figure 4 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -1343,7 +1494,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 3 generator
+													Target Name=Fixt Stage Figure 4 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -1389,7 +1540,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 3 generator
+														Target Name=Fixt Stage Figure 4 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -1420,7 +1571,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 3 generator
+														Target Name=Fixt Stage Figure 4 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -1472,7 +1623,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 3 generator
+													Target Name=Fixt Stage Figure 4 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -1514,7 +1665,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 3 generator
+														Target Name=Fixt Stage Figure 4 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -1560,7 +1711,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 3 generator
+															Target Name=Fixt Stage Figure 4 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1591,7 +1742,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 3 generator
+															Target Name=Fixt Stage Figure 4 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1654,7 +1805,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 3 generator
+															Target Name=Fixt Stage Figure 4 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1685,7 +1836,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 3 generator
+															Target Name=Fixt Stage Figure 4 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1739,7 +1890,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 3 generator
+																Target Name=Fixt Stage Figure 4 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1770,7 +1921,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 3 generator
+																Target Name=Fixt Stage Figure 4 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -1802,7 +1953,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 3 generator
+															Target Name=Fixt Stage Figure 4 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -1868,7 +2019,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 4 generator
+												Target Name=Fixt Stage Figure 5 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -1906,7 +2057,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 4 generator
+													Target Name=Fixt Stage Figure 5 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -1937,7 +2088,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 4 generator
+													Target Name=Fixt Stage Figure 5 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -2005,7 +2156,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 5 generator
+													Target Name=Fixt Stage Figure 6 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -2057,7 +2208,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 5 generator
+															Target Name=Fixt Stage Figure 6 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2088,7 +2239,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 5 generator
+															Target Name=Fixt Stage Figure 6 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2151,7 +2302,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 5 generator
+														Target Name=Fixt Stage Figure 6 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -2203,7 +2354,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 5 generator
+																Target Name=Fixt Stage Figure 6 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2234,7 +2385,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 5 generator
+																Target Name=Fixt Stage Figure 6 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2314,7 +2465,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 6 generator
+											Target Name=Fixt Stage Figure 7 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -2356,7 +2507,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 6 generator
+												Target Name=Fixt Stage Figure 7 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -2405,7 +2556,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 6 generator
+														Target Name=Fixt Stage Figure 7 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -2443,7 +2594,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 6 generator
+															Target Name=Fixt Stage Figure 7 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2474,7 +2625,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 6 generator
+															Target Name=Fixt Stage Figure 7 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2552,7 +2703,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 7 generator
+														Target Name=Fixt Stage Figure 8 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -2590,7 +2741,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 7 generator
+															Target Name=Fixt Stage Figure 8 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2621,7 +2772,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 7 generator
+															Target Name=Fixt Stage Figure 8 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2670,7 +2821,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 7 generator
+															Target Name=Fixt Stage Figure 8 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2708,7 +2859,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 7 generator
+																Target Name=Fixt Stage Figure 8 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2739,7 +2890,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 7 generator
+																Target Name=Fixt Stage Figure 8 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2781,7 +2932,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 7 generator
+															Target Name=Fixt Stage Figure 8 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -2819,7 +2970,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 7 generator
+																Target Name=Fixt Stage Figure 8 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2850,7 +3001,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 7 generator
+																Target Name=Fixt Stage Figure 8 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -2912,7 +3063,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 7 generator
+													Target Name=Fixt Stage Figure 8 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -2943,7 +3094,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 7 generator
+													Target Name=Fixt Stage Figure 8 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -2997,7 +3148,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 7 generator
+														Target Name=Fixt Stage Figure 8 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3028,7 +3179,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 7 generator
+														Target Name=Fixt Stage Figure 8 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3067,7 +3218,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 7 generator
+														Target Name=Fixt Stage Figure 8 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3144,7 +3295,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 8 generator
+												Target Name=Fixt Stage Figure 9 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -3175,7 +3326,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 8 generator
+												Target Name=Fixt Stage Figure 9 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -3359,7 +3510,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 10 generator
+											Target Name=Fixt Stage Figure 11 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -3401,7 +3552,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 10 generator
+												Target Name=Fixt Stage Figure 11 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -3443,7 +3594,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 10 generator
+													Target Name=Fixt Stage Figure 11 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -3485,7 +3636,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 10 generator
+														Target Name=Fixt Stage Figure 11 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3626,7 +3777,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 12 generator
+												Target Name=Fixt Stage Figure 13 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -3664,7 +3815,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 12 generator
+													Target Name=Fixt Stage Figure 13 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -3695,7 +3846,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 12 generator
+													Target Name=Fixt Stage Figure 13 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -3744,7 +3895,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 12 generator
+													Target Name=Fixt Stage Figure 13 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -3782,7 +3933,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 12 generator
+														Target Name=Fixt Stage Figure 13 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3813,7 +3964,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 12 generator
+														Target Name=Fixt Stage Figure 13 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3866,7 +4017,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 12 generator
+														Target Name=Fixt Stage Figure 13 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -3904,7 +4055,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 12 generator
+															Target Name=Fixt Stage Figure 13 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -3935,7 +4086,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 12 generator
+															Target Name=Fixt Stage Figure 13 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -3977,7 +4128,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 12 generator
+														Target Name=Fixt Stage Figure 13 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -4015,7 +4166,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 12 generator
+															Target Name=Fixt Stage Figure 13 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -4191,7 +4342,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 14 generator
+												Target Name=Fixt Stage Figure 15 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -4229,7 +4380,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 14 generator
+													Target Name=Fixt Stage Figure 15 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -4260,7 +4411,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 14 generator
+													Target Name=Fixt Stage Figure 15 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -4302,7 +4453,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 14 generator
+												Target Name=Fixt Stage Figure 15 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -4382,7 +4533,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 15 generator
+												Target Name=Fixt Stage Figure 16 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -4794,7 +4945,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 17 generator
+											Target Name=Fixt Stage Figure 18 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -4855,7 +5006,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 17 generator
+													Target Name=Fixt Stage Figure 18 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -4886,7 +5037,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 17 generator
+													Target Name=Fixt Stage Figure 18 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -4924,7 +5075,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 17 generator
+													Target Name=Fixt Stage Figure 18 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -4984,7 +5135,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 18 generator
+											Target Name=Fixt Stage Figure 19 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -5030,7 +5181,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 18 generator
+												Target Name=Fixt Stage Figure 19 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -5076,7 +5227,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 18 generator
+													Target Name=Fixt Stage Figure 19 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -5114,7 +5265,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 18 generator
+														Target Name=Fixt Stage Figure 19 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -5152,7 +5303,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 18 generator
+															Target Name=Fixt Stage Figure 19 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -5222,7 +5373,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 19 generator
+												Target Name=Fixt Stage Figure 20 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -5268,7 +5419,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 19 generator
+													Target Name=Fixt Stage Figure 20 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -5299,7 +5450,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 19 generator
+													Target Name=Fixt Stage Figure 20 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -5359,7 +5510,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 20 generator
+											Target Name=Fixt Stage Figure 21 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -5405,7 +5556,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 20 generator
+												Target Name=Fixt Stage Figure 21 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -5451,7 +5602,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 20 generator
+													Target Name=Fixt Stage Figure 21 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -5497,7 +5648,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 20 generator
+														Target Name=Fixt Stage Figure 21 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -5543,7 +5694,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 20 generator
+															Target Name=Fixt Stage Figure 21 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -5604,7 +5755,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 21 generator
+											Target Name=Fixt Stage Figure 22 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -5650,7 +5801,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 21 generator
+												Target Name=Fixt Stage Figure 22 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -5696,7 +5847,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 21 generator
+													Target Name=Fixt Stage Figure 22 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -5742,7 +5893,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 21 generator
+														Target Name=Fixt Stage Figure 22 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -5779,7 +5930,7 @@ CLayerSaveData
 														}
 														Action=CActivateAction
 														{
-															Target Name=Fixt Stage Figure 21 generator
+															Target Name=Fixt Stage Figure 22 generator
 															Play Activate Sound=0
 															Delay Between Activations=0
 															Warp Behavior=
@@ -5817,7 +5968,7 @@ CLayerSaveData
 															}
 															Action=CActivateAction
 															{
-																Target Name=Fixt Stage Figure 21 generator
+																Target Name=Fixt Stage Figure 22 generator
 																Play Activate Sound=0
 																Delay Between Activations=0
 																Warp Behavior=
@@ -5881,7 +6032,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 22 generator
+											Target Name=Fixt Stage Figure 23 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -5927,7 +6078,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 22 generator
+												Target Name=Fixt Stage Figure 23 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -5958,7 +6109,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 22 generator
+												Target Name=Fixt Stage Figure 23 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6006,7 +6157,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 23 generator
+											Target Name=Fixt Stage Figure 24 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6052,7 +6203,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 23 generator
+												Target Name=Fixt Stage Figure 24 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6098,7 +6249,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 23 generator
+													Target Name=Fixt Stage Figure 24 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -6157,7 +6308,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 24 generator
+											Target Name=Fixt Stage Figure 25 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6203,7 +6354,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 24 generator
+												Target Name=Fixt Stage Figure 25 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6256,7 +6407,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 24 generator
+														Target Name=Fixt Stage Figure 25 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -6306,7 +6457,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 24 generator
+														Target Name=Fixt Stage Figure 25 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -6367,7 +6518,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 25 generator
+											Target Name=Fixt Stage Figure 26 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6413,7 +6564,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 25 generator
+												Target Name=Fixt Stage Figure 26 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6451,7 +6602,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 25 generator
+													Target Name=Fixt Stage Figure 26 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -6511,7 +6662,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 26 generator
+											Target Name=Fixt Stage Figure 27 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6557,7 +6708,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 26 generator
+												Target Name=Fixt Stage Figure 27 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6615,7 +6766,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 27 generator
+											Target Name=Fixt Stage Figure 28 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6661,7 +6812,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 27 generator
+												Target Name=Fixt Stage Figure 28 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6726,7 +6877,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 28 generator
+												Target Name=Fixt Stage Figure 29 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6757,7 +6908,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 28 generator
+												Target Name=Fixt Stage Figure 29 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -6812,7 +6963,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 28 generator
+													Target Name=Fixt Stage Figure 29 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -6843,7 +6994,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 28 generator
+													Target Name=Fixt Stage Figure 29 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -6903,7 +7054,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 29 generator
+											Target Name=Fixt Stage Figure 30 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -6960,7 +7111,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 30 generator
+											Target Name=Fixt Stage Figure 31 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -7006,7 +7157,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 30 generator
+												Target Name=Fixt Stage Figure 31 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -7064,7 +7215,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 31 generator
+											Target Name=Fixt Stage Figure 32 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -7110,7 +7261,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 31 generator
+												Target Name=Fixt Stage Figure 32 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -7168,7 +7319,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 32 generator
+											Target Name=Fixt Stage Figure 33 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -7214,7 +7365,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 32 generator
+												Target Name=Fixt Stage Figure 33 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -7260,7 +7411,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 32 generator
+													Target Name=Fixt Stage Figure 33 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -7319,7 +7470,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 33 generator
+											Target Name=Fixt Stage Figure 34 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -7365,7 +7516,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 33 generator
+												Target Name=Fixt Stage Figure 34 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -7411,7 +7562,7 @@ CLayerSaveData
 												}
 												Action=CActivateAction
 												{
-													Target Name=Fixt Stage Figure 33 generator
+													Target Name=Fixt Stage Figure 34 generator
 													Play Activate Sound=0
 													Delay Between Activations=0
 													Warp Behavior=
@@ -7470,7 +7621,7 @@ CLayerSaveData
 										}
 										Action=CActivateAction
 										{
-											Target Name=Fixt Stage Figure 34 generator
+											Target Name=Fixt Stage Figure 35 generator
 											Play Activate Sound=0
 											Delay Between Activations=0
 											Warp Behavior=
@@ -7516,7 +7667,7 @@ CLayerSaveData
 											}
 											Action=CActivateAction
 											{
-												Target Name=Fixt Stage Figure 34 generator
+												Target Name=Fixt Stage Figure 35 generator
 												Play Activate Sound=0
 												Delay Between Activations=0
 												Warp Behavior=
@@ -7569,7 +7720,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 34 generator
+														Target Name=Fixt Stage Figure 35 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -7619,7 +7770,7 @@ CLayerSaveData
 													}
 													Action=CActivateAction
 													{
-														Target Name=Fixt Stage Figure 34 generator
+														Target Name=Fixt Stage Figure 35 generator
 														Play Activate Sound=0
 														Delay Between Activations=0
 														Warp Behavior=
@@ -7842,7 +7993,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/3 Montaillou/Character Templates/Inquisitor Fournier
+					Entity=Monster Cans/Undead/Boss Lich
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -7895,7 +8046,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/2 Montserrat/Character Templates/Brother Pau
+					Entity=Levels/3 Montaillou/Character Templates/Inquisitor Fournier
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -7948,7 +8099,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/8 Alamut/Character Templates/Knight of Saladin
+					Entity=Levels/2 Montserrat/Character Templates/Brother Pau
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8054,7 +8205,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/1 Barcelona/Character Templates/Temple District/Prisoner Wielder
+					Entity=Levels/8 Alamut/Character Templates/Knight of Saladin
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8160,6 +8311,59 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
+					Entity=Levels/1 Barcelona/Character Templates/Temple District/Prisoner Wielder
+					New Name=Fixt Stage Figure
+					Remove Default AIs=1
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+					{
+						Target Name=$Instigator
+						New Category=NonInteractiveSequence Actor
+					}
+					New Facing Angle=0.314159
+				}
+			}
+			Category=NonInteractiveSequence Actor
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=640
+			Position Y=480
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Stage Figure 9 generator
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CSimpleGeneratorForCannedEntitiesAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
 					Entity=Monster Cans/English Enemies/Soldier1
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
@@ -8193,7 +8397,7 @@ CLayerSaveData
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt Stage Figure 10 generator
+			Name=Fixt Stage Figure 11 generator
 			Child List=
 			Visible=0
 			Collideable=1
@@ -8246,7 +8450,7 @@ CLayerSaveData
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt Stage Figure 12 generator
+			Name=Fixt Stage Figure 13 generator
 			Child List=
 			Visible=0
 			Collideable=1
@@ -8267,59 +8471,6 @@ CLayerSaveData
 					Publisher=
 					Already Generated=0
 					Entity=Levels/Wilderness/Character Templates/Goblin King
-					New Name=Fixt Stage Figure
-					Remove Default AIs=1
-					AIs to Add=Array
-					{
-						Item Count=0
-					}
-					Canned AIs to Add=Array
-					{
-						Item Count=0
-					}
-					After Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
-					{
-						Target Name=$Instigator
-						New Category=NonInteractiveSequence Actor
-					}
-					New Facing Angle=0.314159
-				}
-			}
-			Category=NonInteractiveSequence Actor
-			Team Number=Nutral
-			Used In=QuestMode
-			Current Target=
-			Publisher=
-			Model=Editor/Character Generator Point
-			Position X=640
-			Position Y=480
-			Rendering Height=0
-			Rendering Height Float=0
-			Cur Sequence=Idle
-		}
-		Level Part=CEntityBase
-		{
-			Name=Fixt Stage Figure 14 generator
-			Child List=
-			Visible=0
-			Collideable=1
-			Half Height=0
-			Full Height=1
-			Tries To Collide=0
-			Has Hit Points=0
-			Stationary=1
-			Active=0
-			Is Temporarily Excluded=0
-			Is Marked For Deletion=0
-			Activity=Array
-			{
-				Item Count=1
-				Activity=CSimpleGeneratorForCannedEntitiesAI
-				{
-					Marked For Deletion=0
-					Publisher=
-					Already Generated=0
-					Entity=Monster Cans/English Enemies/Soldier4
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8372,7 +8523,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/7 English Shrine/Character Templates/Grace OMalley
+					Entity=Monster Cans/English Enemies/Soldier4
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8405,7 +8556,7 @@ CLayerSaveData
 		}
 		Level Part=CEntityBase
 		{
-			Name=Fixt Stage Figure 17 generator
+			Name=Fixt Stage Figure 16 generator
 			Child List=
 			Visible=0
 			Collideable=1
@@ -8425,7 +8576,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/7 English Shrine/Character Templates/Druid Master
+					Entity=Levels/7 English Shrine/Character Templates/Grace OMalley
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8478,7 +8629,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/1 Barcelona/Character Templates/Temple District/Cervantes
+					Entity=Levels/7 English Shrine/Character Templates/Druid Master
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8531,7 +8682,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/Wilderness/Character Templates/Don Quixote
+					Entity=Levels/1 Barcelona/Character Templates/Temple District/Cervantes
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8584,7 +8735,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/1 Barcelona/Character Templates/Port District/Cortez
+					Entity=Levels/Wilderness/Character Templates/Don Quixote
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8637,7 +8788,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/4 Crypt/Character Templates/Joan of Arc
+					Entity=Levels/1 Barcelona/Character Templates/Port District/Cortez
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8690,7 +8841,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/7 English Shrine/Character Templates/Sir Roger Templeton
+					Entity=Levels/4 Crypt/Character Templates/Joan of Arc
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8743,7 +8894,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/Wilderness/Character Templates/Goblin Grumdjum
+					Entity=Levels/7 English Shrine/Character Templates/Sir Roger Templeton
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8796,7 +8947,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/Wilderness/Character Templates/Diego
+					Entity=Levels/Wilderness/Character Templates/Goblin Grumdjum
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8849,7 +9000,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/Wilderness/Character Templates/Inquisitor Darsch
+					Entity=Levels/Wilderness/Character Templates/Diego
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8902,7 +9053,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Monster Cans/Mongol Vendor Village
+					Entity=Levels/Wilderness/Character Templates/Inquisitor Darsch
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -8955,7 +9106,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/8 Alamut/Character Templates/Knight of Saladin
+					Entity=Monster Cans/Mongol Vendor Village
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9008,7 +9159,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/1 Barcelona/Character Templates/Port District/Distressed Sailor
+					Entity=Levels/8 Alamut/Character Templates/Knight of Saladin
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9061,7 +9212,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/7 English Shrine/Character Templates/Grace OMalley
+					Entity=Levels/1 Barcelona/Character Templates/Port District/Distressed Sailor
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9114,7 +9265,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Monster Cans/Animals/Cub Companion
+					Entity=Levels/7 English Shrine/Character Templates/Grace OMalley
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9167,7 +9318,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/Wilderness/Character Templates/Crazy Goblin-Trapped Conquistador
+					Entity=Monster Cans/Animals/Cub Companion
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9220,7 +9371,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Levels/1 Barcelona/Character Templates/Port District/Shakespeare
+					Entity=Levels/Wilderness/Character Templates/Crazy Goblin-Trapped Conquistador
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9273,7 +9424,7 @@ CLayerSaveData
 					Marked For Deletion=0
 					Publisher=
 					Already Generated=0
-					Entity=Monster Cans/English Enemies/Wargolem Deactivated
+					Entity=Levels/1 Barcelona/Character Templates/Port District/Shakespeare
 					New Name=Fixt Stage Figure
 					Remove Default AIs=1
 					AIs to Add=Array
@@ -9307,6 +9458,59 @@ CLayerSaveData
 		Level Part=CEntityBase
 		{
 			Name=Fixt Stage Figure 34 generator
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CSimpleGeneratorForCannedEntitiesAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Entity=Monster Cans/English Enemies/Wargolem Deactivated
+					New Name=Fixt Stage Figure
+					Remove Default AIs=1
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+					{
+						Target Name=$Instigator
+						New Category=NonInteractiveSequence Actor
+					}
+					New Facing Angle=0.314159
+				}
+			}
+			Category=NonInteractiveSequence Actor
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=640
+			Position Y=480
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Stage Figure 35 generator
 			Child List=
 			Visible=0
 			Collideable=1

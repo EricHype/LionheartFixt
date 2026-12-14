@@ -87,6 +87,4905 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt Sergeant duel
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1960
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant knelt
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1980
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant bound
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2000
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant dealt with
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2020
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant answers
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Sergeant duel
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CIsAliveAction
+							{
+								Name To Check For=Revenant Sergeant
+								Desired Minimum Count=1
+							}
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CRemoveAIAction
+									{
+										Target Name=Revenant Sergeant
+										AI=CAIInteractionSpecifier
+										Delay Between Removes=0
+									}
+									Action=CAddAIAction
+									{
+										Target Name=Revenant Sergeant
+										AI=CAIInteractionSpecifier
+										{
+											Marked For Deletion=0
+											Publisher=
+											Trigger Only Once=0
+											Was Triggered=0
+											Auto-Flip Switch=1
+											Trigge Must Have HP=0
+											Triggered By Anything=0
+											Triggered By Players=1
+											Triggered By Player Friends=0
+											Triggered By Enemies=0
+											Triggered By Projectiles=0
+											Triggered By Name=
+											Interaction Description=
+											Interaction Type=Interaction Specifiers/GetCloseThenTalk
+											Action=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt Sergeant bound
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=408 the sergeant answers
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt Sergeant knelt
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=405 the sergeant kneels
+														Speaker=$trigger
+														Player Being Spoken To=$Instigator
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt the horde's master
+															Desired Minimum Count=1
+														}
+														Then=CDisplayDialogTreeAction
+														{
+															Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+															Node ID=400 the sergeant challenged
+															Speaker=$trigger
+															Player Being Spoken To=$Instigator
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=430 not ours
+																Name of Position=$trigger
+																Position Offset=0.000000,-90.000000
+																After Action=
+																Include In Log=1
+															}
+															Else=CIfAction
+															{
+																If=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt hill quiet
+																	Desired Minimum Count=1
+																}
+																Then=CRandomAction
+																{
+																	Action=Array
+																	{
+																		Item Count=3
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=140 the dead keep
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=141 the dead the word
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=142 the dead nothing climbs
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																	}
+																}
+																Else=CIfAction
+																{
+																	If=CCheckExistenceAction
+																	{
+																		Name To Check For=Fixt sworn to the Bonecaller
+																		Desired Minimum Count=1
+																	}
+																	Then=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=135 the dead his now
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=136 the dead the door
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=137 the dead with you
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	Else=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=130 the dead not us
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=131 the dead that way
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=132 the dead told not to
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	Return failure if the If failes=0
+																}
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											X Radius=50
+											Attacker Range Modifier=0
+											YX Ratio=0.712766
+											Highlight Self Time=0
+											Highlight Until Clicked=0
+											Is Locked=0
+											Allow Interact If Has Target=1
+											Lock Pick Adjustment=0
+											Inventory item to use as key=Inventory Items/!None
+											Is Bussy Talking=0
+										}
+										Delay Between Adds=0
+									}
+								}
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1960
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant duel
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=7
+							Action=CGiveHealthToCharacterAction
+							{
+								Character to give health to=Revenant Sergeant
+								Amount of health to give=CSubtract
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/(HP) Hit Points
+									}
+									Operator=
+									Operand2=CExpressionHitPointsRemaining
+									{
+									}
+								}
+								Expression Context=Revenant Sergeant
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Revenant Sergeant
+								Name To Target=
+								Valid Targets=Player,Player Friend
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Revenant Sergeant
+								Categories to add=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+									Action=
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CExpressionAction
+									{
+										Expression=CIsLessThanOrEqual
+										{
+											Operand1=CExpressionHealthPercent
+											{
+											}
+											Operator=
+											Operand2=CConstant
+											{
+												Constant Value=25
+											}
+										}
+										Character to get attributes from=Revenant Sergeant
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Sergeant knelt
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt Sergeant kneels
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=Revenant Sergeant
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=The Revenant Sergeant squares up to you. The dead around it stand back.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1980
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant kneels
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=21
+							Action=CActivateAction
+							{
+								Target Name=Fixt Sergeant knelt
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Revenant Sergeant
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Revenant Sergeant
+								Categories To Remove=Enemy
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=0
+									}
+								}
+								Target Name=Revenant Sergeant
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes with arm
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes with arm
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes with arm
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cervantes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cervantes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cervantes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Lost Knight
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Lost Knight
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Lost Knight
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Bishop Diego
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Bishop Diego
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Bishop Diego
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum2
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum2
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum2
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Darsh
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Darsh
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Darsh
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem 1
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem 1
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem 1
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Girl
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Girl
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Girl
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Fang
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Fang
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Fang
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Distressed Sailor
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Distressed Sailor
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Distressed Sailor
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Joan is a companion
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=2
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Joan of Arc
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CDelayAction
+										{
+											Next Action=CIfExpressionAction
+											{
+												If Expression=CIsEqualTo
+												{
+													Operand1=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+													}
+													Operator=
+													Operand2=CConstant
+													{
+														Constant Value=2
+													}
+												}
+												Character to get attributes from=Joan of Arc
+												Then=
+												Else=CSetTargetTypeAction
+												{
+													Entity Name=Joan of Arc
+													Name To Target=
+													Valid Targets=Enemy
+												}
+											}
+											Delay=2
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Sergeant bound
+											Desired Minimum Count=1
+										}
+										Then=CDisplayDialogBalloonAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+											Node ID=408 the sergeant answers
+											Name of Position=$trigger
+											Position Offset=0.000000,-90.000000
+											After Action=
+											Include In Log=1
+										}
+										Else=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Sergeant knelt
+												Desired Minimum Count=1
+											}
+											Then=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+												Node ID=405 the sergeant kneels
+												Speaker=$trigger
+												Player Being Spoken To=$Instigator
+											}
+											Else=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt the horde's master
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=400 the sergeant challenged
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogBalloonAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=430 not ours
+														Name of Position=$trigger
+														Position Offset=0.000000,-90.000000
+														After Action=
+														Include In Log=1
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt hill quiet
+															Desired Minimum Count=1
+														}
+														Then=CRandomAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=140 the dead keep
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=141 the dead the word
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=142 the dead nothing climbs
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+															}
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=130 the dead not us
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=131 the dead that way
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=132 the dead told not to
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											Return failure if the If failes=0
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CDisplayDialogTreeAction
+							{
+								Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+								Node ID=405 the sergeant kneels
+								Speaker=Revenant Sergeant
+								Player Being Spoken To=Player1
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2000
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant bound
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=11
+							Action=CActivateAction
+							{
+								Target Name=Fixt Sergeant bound
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt Sergeant dealt with
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CDeactivateAction
+							{
+								Target Name=Fixt Sergeant duel
+							}
+							Action=CGiveHealthToCharacterAction
+							{
+								Character to give health to=Revenant Sergeant
+								Amount of health to give=CSubtract
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/(HP) Hit Points
+									}
+									Operator=
+									Operand2=CExpressionHitPointsRemaining
+									{
+									}
+								}
+								Expression Context=Revenant Sergeant
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Revenant Sergeant
+								Name To Target=
+								Valid Targets=Scripted Custom 2
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Revenant Sergeant
+								Categories To Remove=Enemy
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=2
+										Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CActivateAction
+											{
+												Target Name=Fixt dead struck
+												Play Activate Sound=0
+												Delay Between Activations=0
+												Warp Behavior=
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt undead truce
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+									}
+								}
+								Target Name=Revenant Sergeant
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Sergeant bound
+											Desired Minimum Count=1
+										}
+										Then=CDisplayDialogBalloonAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+											Node ID=408 the sergeant answers
+											Name of Position=$trigger
+											Position Offset=0.000000,-90.000000
+											After Action=
+											Include In Log=1
+										}
+										Else=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Sergeant knelt
+												Desired Minimum Count=1
+											}
+											Then=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+												Node ID=405 the sergeant kneels
+												Speaker=$trigger
+												Player Being Spoken To=$Instigator
+											}
+											Else=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt the horde's master
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=400 the sergeant challenged
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogBalloonAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=430 not ours
+														Name of Position=$trigger
+														Position Offset=0.000000,-90.000000
+														After Action=
+														Include In Log=1
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt hill quiet
+															Desired Minimum Count=1
+														}
+														Then=CRandomAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=140 the dead keep
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=141 the dead the word
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=142 the dead nothing climbs
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+															}
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=130 the dead not us
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=131 the dead that way
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=132 the dead told not to
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											Return failure if the If failes=0
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCharacterModifierToCharacterAction
+							{
+								Modifier Description=Crypt war tide
+								Modification is permanent=1
+								Character to modify=Player#1-9#
+								Modifiers=Array
+								{
+									Item Count=1
+									Modifier=CCharacterModifierDerivedAttribute
+									{
+										Modification Amount=CConstant
+										{
+											Constant Value=-1
+										}
+										Modification amount is a percent=0
+										Allow Accumulation=1
+										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+									}
+								}
+								OPTIONAL Duration=
+								Expression Context=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CTriggerRelayAction
+								{
+									Relay Name=Fixt the horde's captains
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2020
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Sergeant destroyed
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CActivateAction
+							{
+								Target Name=Fixt Sergeant duel
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Revenant Sergeant
+								Name To Target=
+								Valid Targets=Player,Player Friend
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Revenant Sergeant
+								Categories to add=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Revenant Sergeant
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+									Action=
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=0
+									}
+								}
+								Target Name=Revenant Sergeant
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2040
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright duel
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2080
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright knelt
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2100
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright bound
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2120
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright dealt with
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2140
+			Position Y=2720
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright answers
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Bonewright duel
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CIsAliveAction
+							{
+								Name To Check For=Bonewright
+								Desired Minimum Count=1
+							}
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CRemoveAIAction
+									{
+										Target Name=Bonewright
+										AI=CAIInteractionSpecifier
+										Delay Between Removes=0
+									}
+									Action=CAddAIAction
+									{
+										Target Name=Bonewright
+										AI=CAIInteractionSpecifier
+										{
+											Marked For Deletion=0
+											Publisher=
+											Trigger Only Once=0
+											Was Triggered=0
+											Auto-Flip Switch=1
+											Trigge Must Have HP=0
+											Triggered By Anything=0
+											Triggered By Players=1
+											Triggered By Player Friends=0
+											Triggered By Enemies=0
+											Triggered By Projectiles=0
+											Triggered By Name=
+											Interaction Description=
+											Interaction Type=Interaction Specifiers/GetCloseThenTalk
+											Action=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt Bonewright bound
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=428 the bonewright answers
+													Name of Position=$trigger
+													Position Offset=0.000000,-90.000000
+													After Action=
+													Include In Log=1
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt Bonewright knelt
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=425 the bonewright kneels
+														Speaker=$trigger
+														Player Being Spoken To=$Instigator
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt the horde's master
+															Desired Minimum Count=1
+														}
+														Then=CDisplayDialogTreeAction
+														{
+															Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+															Node ID=420 the bonewright challenged
+															Speaker=$trigger
+															Player Being Spoken To=$Instigator
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CDisplayDialogBalloonAction
+															{
+																Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																Node ID=430 not ours
+																Name of Position=$trigger
+																Position Offset=0.000000,-90.000000
+																After Action=
+																Include In Log=1
+															}
+															Else=CIfAction
+															{
+																If=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt hill quiet
+																	Desired Minimum Count=1
+																}
+																Then=CRandomAction
+																{
+																	Action=Array
+																	{
+																		Item Count=3
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=140 the dead keep
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=141 the dead the word
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																		Action=CDisplayDialogBalloonAction
+																		{
+																			Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																			Node ID=142 the dead nothing climbs
+																			Name of Position=$trigger
+																			Position Offset=0.000000,-80.000000
+																			After Action=
+																			Include In Log=1
+																		}
+																	}
+																}
+																Else=CIfAction
+																{
+																	If=CCheckExistenceAction
+																	{
+																		Name To Check For=Fixt sworn to the Bonecaller
+																		Desired Minimum Count=1
+																	}
+																	Then=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=135 the dead his now
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=136 the dead the door
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=137 the dead with you
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	Else=CRandomAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=130 the dead not us
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=131 the dead that way
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																			Action=CDisplayDialogBalloonAction
+																			{
+																				Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																				Node ID=132 the dead told not to
+																				Name of Position=$trigger
+																				Position Offset=0.000000,-80.000000
+																				After Action=
+																				Include In Log=1
+																			}
+																		}
+																	}
+																	Return failure if the If failes=0
+																}
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											X Radius=50
+											Attacker Range Modifier=0
+											YX Ratio=0.712766
+											Highlight Self Time=0
+											Highlight Until Clicked=0
+											Is Locked=0
+											Allow Interact If Has Target=1
+											Lock Pick Adjustment=0
+											Inventory item to use as key=Inventory Items/!None
+											Is Bussy Talking=0
+										}
+										Delay Between Adds=0
+									}
+								}
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2080
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright duel
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=7
+							Action=CGiveHealthToCharacterAction
+							{
+								Character to give health to=Bonewright
+								Amount of health to give=CSubtract
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/(HP) Hit Points
+									}
+									Operator=
+									Operand2=CExpressionHitPointsRemaining
+									{
+									}
+								}
+								Expression Context=Bonewright
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright
+								Name To Target=
+								Valid Targets=Player,Player Friend
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Bonewright
+								Categories to add=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+									Action=
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CIfAction
+								{
+									If=CExpressionAction
+									{
+										Expression=CIsLessThanOrEqual
+										{
+											Operand1=CExpressionHealthPercent
+											{
+											}
+											Operator=
+											Operand2=CConstant
+											{
+												Constant Value=25
+											}
+										}
+										Character to get attributes from=Bonewright
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Bonewright knelt
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt Bonewright kneels
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Target Name=Bonewright
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=The Bonewright squares up to you. The dead around it stand back.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2100
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright kneels
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=21
+							Action=CActivateAction
+							{
+								Target Name=Fixt Bonewright knelt
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright
+								Name To Target=
+								Valid Targets=
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Bonewright
+								Categories To Remove=Enemy
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=0
+									}
+								}
+								Target Name=Bonewright
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cortes with arm
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cortes with arm
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cortes with arm
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Cervantes
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Cervantes
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Cervantes
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Lost Knight
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Lost Knight
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Lost Knight
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Bishop Diego
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Bishop Diego
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Bishop Diego
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Grumdjum2
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Grumdjum2
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Grumdjum2
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Darsh
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Darsh
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Darsh
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Golem 1
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Golem 1
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Golem 1
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Goblin Girl
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Goblin Girl
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Goblin Girl
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Fang
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Fang
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Fang
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CSetTargetTypeAction
+									{
+										Entity Name=Distressed Sailor
+										Name To Target=
+										Valid Targets=
+									}
+									Action=CDelayAction
+									{
+										Next Action=CIfExpressionAction
+										{
+											If Expression=CIsEqualTo
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=2
+												}
+											}
+											Character to get attributes from=Distressed Sailor
+											Then=
+											Else=CSetTargetTypeAction
+											{
+												Entity Name=Distressed Sailor
+												Name To Target=
+												Valid Targets=Enemy
+											}
+										}
+										Delay=2
+										Plus or Minus=0
+										Forget Trigger=0
+									}
+								}
+							}
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Joan is a companion
+									Desired Minimum Count=1
+								}
+								Then=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=2
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Joan of Arc
+											Name To Target=
+											Valid Targets=
+										}
+										Action=CDelayAction
+										{
+											Next Action=CIfExpressionAction
+											{
+												If Expression=CIsEqualTo
+												{
+													Operand1=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Companion Stance
+													}
+													Operator=
+													Operand2=CConstant
+													{
+														Constant Value=2
+													}
+												}
+												Character to get attributes from=Joan of Arc
+												Then=
+												Else=CSetTargetTypeAction
+												{
+													Entity Name=Joan of Arc
+													Name To Target=
+													Valid Targets=Enemy
+												}
+											}
+											Delay=2
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+									}
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Bonewright bound
+											Desired Minimum Count=1
+										}
+										Then=CDisplayDialogBalloonAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+											Node ID=428 the bonewright answers
+											Name of Position=$trigger
+											Position Offset=0.000000,-90.000000
+											After Action=
+											Include In Log=1
+										}
+										Else=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Bonewright knelt
+												Desired Minimum Count=1
+											}
+											Then=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+												Node ID=425 the bonewright kneels
+												Speaker=$trigger
+												Player Being Spoken To=$Instigator
+											}
+											Else=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt the horde's master
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=420 the bonewright challenged
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogBalloonAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=430 not ours
+														Name of Position=$trigger
+														Position Offset=0.000000,-90.000000
+														After Action=
+														Include In Log=1
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt hill quiet
+															Desired Minimum Count=1
+														}
+														Then=CRandomAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=140 the dead keep
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=141 the dead the word
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=142 the dead nothing climbs
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+															}
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=130 the dead not us
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=131 the dead that way
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=132 the dead told not to
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											Return failure if the If failes=0
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CDisplayDialogTreeAction
+							{
+								Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+								Node ID=425 the bonewright kneels
+								Speaker=Bonewright
+								Player Being Spoken To=Player1
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2120
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright bound
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=11
+							Action=CActivateAction
+							{
+								Target Name=Fixt Bonewright bound
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt Bonewright dealt with
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CDeactivateAction
+							{
+								Target Name=Fixt Bonewright duel
+							}
+							Action=CGiveHealthToCharacterAction
+							{
+								Character to give health to=Bonewright
+								Amount of health to give=CSubtract
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/(HP) Hit Points
+									}
+									Operator=
+									Operand2=CExpressionHitPointsRemaining
+									{
+									}
+								}
+								Expression Context=Bonewright
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright
+								Name To Target=
+								Valid Targets=Scripted Custom 2
+							}
+							Action=CRemoveCategoryAction
+							{
+								Target Name=Bonewright
+								Categories To Remove=Enemy
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=2
+										Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CActivateAction
+											{
+												Target Name=Fixt dead struck
+												Play Activate Sound=0
+												Delay Between Activations=0
+												Warp Behavior=
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Action=CIfAction
+										{
+											If=CCheckCategoryAction
+											{
+												Target Name=$Instigator
+												Category to check for=Player,Player Friend,Player Shot
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt undead truce
+													Desired Minimum Count=1
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt truce grace
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt truce breaks
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt truce breaks
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+									}
+								}
+								Target Name=Bonewright
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTalk
+									Action=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Bonewright bound
+											Desired Minimum Count=1
+										}
+										Then=CDisplayDialogBalloonAction
+										{
+											Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+											Node ID=428 the bonewright answers
+											Name of Position=$trigger
+											Position Offset=0.000000,-90.000000
+											After Action=
+											Include In Log=1
+										}
+										Else=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Bonewright knelt
+												Desired Minimum Count=1
+											}
+											Then=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+												Node ID=425 the bonewright kneels
+												Speaker=$trigger
+												Player Being Spoken To=$Instigator
+											}
+											Else=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt the horde's master
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=420 the bonewright challenged
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+													Then=CDisplayDialogBalloonAction
+													{
+														Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+														Node ID=430 not ours
+														Name of Position=$trigger
+														Position Offset=0.000000,-90.000000
+														After Action=
+														Include In Log=1
+													}
+													Else=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt hill quiet
+															Desired Minimum Count=1
+														}
+														Then=CRandomAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=140 the dead keep
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=141 the dead the word
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+																Action=CDisplayDialogBalloonAction
+																{
+																	Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																	Node ID=142 the dead nothing climbs
+																	Name of Position=$trigger
+																	Position Offset=0.000000,-80.000000
+																	After Action=
+																	Include In Log=1
+																}
+															}
+														}
+														Else=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+															Then=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=135 the dead his now
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=136 the dead the door
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=137 the dead with you
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Else=CRandomAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=130 the dead not us
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=131 the dead that way
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																	Action=CDisplayDialogBalloonAction
+																	{
+																		Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+																		Node ID=132 the dead told not to
+																		Name of Position=$trigger
+																		Position Offset=0.000000,-80.000000
+																		After Action=
+																		Include In Log=1
+																	}
+																}
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
+												Return failure if the If failes=0
+											}
+											Return failure if the If failes=0
+										}
+										Return failure if the If failes=0
+									}
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCharacterModifierToCharacterAction
+							{
+								Modifier Description=Crypt war tide
+								Modification is permanent=1
+								Character to modify=Player#1-9#
+								Modifiers=Array
+								{
+									Item Count=1
+									Modifier=CCharacterModifierDerivedAttribute
+									{
+										Modification Amount=CConstant
+										{
+											Constant Value=-1
+										}
+										Modification amount is a percent=0
+										Allow Accumulation=1
+										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+									}
+								}
+								OPTIONAL Duration=
+								Expression Context=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CTriggerRelayAction
+								{
+									Relay Name=Fixt the horde's captains
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2140
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt Bonewright destroyed
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CActivateAction
+							{
+								Target Name=Fixt Bonewright duel
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright
+								Name To Target=
+								Valid Targets=Player,Player Friend
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Bonewright
+								Categories to add=Enemy
+							}
+							Action=CRemoveAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								Delay Between Removes=0
+							}
+							Action=CAddAIAction
+							{
+								Target Name=Bonewright
+								AI=CAIInteractionSpecifier
+								{
+									Marked For Deletion=0
+									Publisher=
+									Trigger Only Once=0
+									Was Triggered=0
+									Auto-Flip Switch=1
+									Trigge Must Have HP=0
+									Triggered By Anything=0
+									Triggered By Players=1
+									Triggered By Player Friends=0
+									Triggered By Enemies=0
+									Triggered By Projectiles=0
+									Triggered By Name=
+									Interaction Description=
+									Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+									Action=
+									X Radius=50
+									Attacker Range Modifier=0
+									YX Ratio=0.712766
+									Highlight Self Time=0
+									Highlight Until Clicked=0
+									Is Locked=0
+									Allow Interact If Has Target=1
+									Lock Pick Adjustment=0
+									Inventory item to use as key=Inventory Items/!None
+									Is Bussy Talking=0
+								}
+								Delay Between Adds=0
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=0
+									}
+								}
+								Target Name=Bonewright
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2160
+			Position Y=2740
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the master's task
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CPrintCombatTextAction
+					{
+						Text to print=The horde is yours. The Sergeant in the north and the Bonewright past Jehanne's pillars must each answer to you, by word or by force.
+						Character to show text to=Player1
+						Emphasize=1
+						Suppress Duplicates=0
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1960
+			Position Y=2780
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the instrument's task
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CPrintCombatTextAction
+					{
+						Text to print=The Bonecaller sends you at the knights' line. Jehanne and her knights must fall, and its captains will fight beside you, not for you.
+						Character to show text to=Player1
+						Emphasize=1
+						Suppress Duplicates=0
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=1980
+			Position Y=2780
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the horde's captains
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CIfAction
+					{
+						If=CCheckExistenceAction
+						{
+							Name To Check For=Fixt the horde's master
+							Desired Minimum Count=1
+						}
+						Then=CMultipleActionsAction
+						{
+							Action=Array
+							{
+								Item Count=2
+								Action=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt Sergeant dealt with
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Bonewright dealt with
+											Desired Minimum Count=1
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt the horde pushes
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=2
+													Action=CActivateAction
+													{
+														Target Name=Fixt the horde pushes
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CPrintCombatTextAction
+													{
+														Text to print=Both captains answer to you now. The Bonecaller sends the whole horde at the line: Jehanne and her knights are all that stand.
+														Character to show text to=Player1
+														Emphasize=1
+														Suppress Duplicates=0
+													}
+												}
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Action=CTriggerRelayAction
+								{
+									Relay Name=Fixt the line break check
+								}
+							}
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2000
+			Position Y=2780
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the line break check
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CIfAction
+					{
+						If=CNotAction
+						{
+							Action=CCheckExistenceAction
+							{
+								Name To Check For=Fixt the line broken
+								Desired Minimum Count=1
+							}
+						}
+						Then=CIfAction
+						{
+							If=CCheckExistenceAction
+							{
+								Name To Check For=Fixt Jehanne fallen
+								Desired Minimum Count=1
+							}
+							Then=CIfAction
+							{
+								If=CNotAction
+								{
+									Action=CIsAliveAction
+									{
+										Name To Check For=Knight Joan
+										Desired Minimum Count=1
+									}
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CIsAliveAction
+										{
+											Name To Check For=Knight fight with Joan
+											Desired Minimum Count=1
+										}
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CIsAliveAction
+											{
+												Name To Check For=Knight Joan Forward
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CIsAliveAction
+												{
+													Name To Check For=Knight Joan Reserve
+													Desired Minimum Count=1
+												}
+											}
+											Then=CIfAction
+											{
+												If=CNotAction
+												{
+													Action=CIsAliveAction
+													{
+														Name To Check For=Knight Intro
+														Desired Minimum Count=1
+													}
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CIsAliveAction
+														{
+															Name To Check For=Knight Intro Talker
+															Desired Minimum Count=1
+														}
+													}
+													Then=CIfAction
+													{
+														If=CNotAction
+														{
+															Action=CIsAliveAction
+															{
+																Name To Check For=Knight Claim
+																Desired Minimum Count=1
+															}
+														}
+														Then=CIfAction
+														{
+															If=CCheckExistenceAction
+															{
+																Name To Check For=Fixt the horde's master
+																Desired Minimum Count=1
+															}
+															Then=CIfAction
+															{
+																If=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt Sergeant dealt with
+																	Desired Minimum Count=1
+																}
+																Then=CIfAction
+																{
+																	If=CCheckExistenceAction
+																	{
+																		Name To Check For=Fixt Bonewright dealt with
+																		Desired Minimum Count=1
+																	}
+																	Then=CIfAction
+																	{
+																		If=CCheckExistenceAction
+																		{
+																			Name To Check For=Fixt Sergeant bound
+																			Desired Minimum Count=1
+																		}
+																		Then=CIfAction
+																		{
+																			If=CCheckExistenceAction
+																			{
+																				Name To Check For=Fixt Bonewright bound
+																				Desired Minimum Count=1
+																			}
+																			Then=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=4
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt the line broken
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CAddCharacterModifierToCharacterAction
+																					{
+																						Modifier Description=
+																						Modification is permanent=0
+																						Character to modify=Player#1-9#
+																						Modifiers=Array
+																						{
+																							Item Count=1
+																							Modifier=CCharacterModifierDerivedAttribute
+																							{
+																								Modification Amount=CConstant
+																								{
+																									Constant Value=1
+																								}
+																								Modification amount is a percent=0
+																								Allow Accumulation=0
+																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																							}
+																						}
+																						OPTIONAL Duration=
+																						Expression Context=$Instigator
+																					}
+																					Action=CGiveExperiencePointsToAllPlayersAction
+																					{
+																						Get XP Frome=Fixt The line broken XP
+																						Experience Points To Add=1
+																					}
+																					Action=CPrintCombatTextAction
+																					{
+																						Text to print=The line breaks. Your captains lead the dead through the door, and every one of them was yours by its own word.
+																						Character to show text to=Player1
+																						Emphasize=1
+																						Suppress Duplicates=0
+																					}
+																				}
+																			}
+																			Else=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=4
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt the line broken
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CAddCharacterModifierToCharacterAction
+																					{
+																						Modifier Description=
+																						Modification is permanent=0
+																						Character to modify=Player#1-9#
+																						Modifiers=Array
+																						{
+																							Item Count=1
+																							Modifier=CCharacterModifierDerivedAttribute
+																							{
+																								Modification Amount=CConstant
+																								{
+																									Constant Value=2
+																								}
+																								Modification amount is a percent=0
+																								Allow Accumulation=0
+																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																							}
+																						}
+																						OPTIONAL Duration=
+																						Expression Context=$Instigator
+																					}
+																					Action=CGiveExperiencePointsToAllPlayersAction
+																					{
+																						Get XP Frome=Fixt The line broken XP
+																						Experience Points To Add=1
+																					}
+																					Action=CPrintCombatTextAction
+																					{
+																						Text to print=The line breaks. The horde goes through the door behind you.
+																						Character to show text to=Player1
+																						Emphasize=1
+																						Suppress Duplicates=0
+																					}
+																				}
+																			}
+																			Return failure if the If failes=0
+																		}
+																		Else=CIfAction
+																		{
+																			If=CCheckExistenceAction
+																			{
+																				Name To Check For=Fixt Bonewright bound
+																				Desired Minimum Count=1
+																			}
+																			Then=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=4
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt the line broken
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CAddCharacterModifierToCharacterAction
+																					{
+																						Modifier Description=
+																						Modification is permanent=0
+																						Character to modify=Player#1-9#
+																						Modifiers=Array
+																						{
+																							Item Count=1
+																							Modifier=CCharacterModifierDerivedAttribute
+																							{
+																								Modification Amount=CConstant
+																								{
+																									Constant Value=2
+																								}
+																								Modification amount is a percent=0
+																								Allow Accumulation=0
+																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																							}
+																						}
+																						OPTIONAL Duration=
+																						Expression Context=$Instigator
+																					}
+																					Action=CGiveExperiencePointsToAllPlayersAction
+																					{
+																						Get XP Frome=Fixt The line broken XP
+																						Experience Points To Add=1
+																					}
+																					Action=CPrintCombatTextAction
+																					{
+																						Text to print=The line breaks. The horde goes through the door behind you.
+																						Character to show text to=Player1
+																						Emphasize=1
+																						Suppress Duplicates=0
+																					}
+																				}
+																			}
+																			Else=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=4
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt the line broken
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CAddCharacterModifierToCharacterAction
+																					{
+																						Modifier Description=
+																						Modification is permanent=0
+																						Character to modify=Player#1-9#
+																						Modifiers=Array
+																						{
+																							Item Count=1
+																							Modifier=CCharacterModifierDerivedAttribute
+																							{
+																								Modification Amount=CConstant
+																								{
+																									Constant Value=3
+																								}
+																								Modification amount is a percent=0
+																								Allow Accumulation=0
+																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																							}
+																						}
+																						OPTIONAL Duration=
+																						Expression Context=$Instigator
+																					}
+																					Action=CGiveExperiencePointsToAllPlayersAction
+																					{
+																						Get XP Frome=Fixt The line broken XP
+																						Experience Points To Add=1
+																					}
+																					Action=CPrintCombatTextAction
+																					{
+																						Text to print=The line breaks. You took the Bonecaller's army by force, and it goes through the door behind you.
+																						Character to show text to=Player1
+																						Emphasize=1
+																						Suppress Duplicates=0
+																					}
+																				}
+																			}
+																			Return failure if the If failes=0
+																		}
+																		Return failure if the If failes=0
+																	}
+																	Else=
+																	Return failure if the If failes=0
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Else=CIfAction
+															{
+																If=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt the Bonecaller's instrument
+																	Desired Minimum Count=1
+																}
+																Then=CMultipleActionsAction
+																{
+																	Action=Array
+																	{
+																		Item Count=4
+																		Action=CActivateAction
+																		{
+																			Target Name=Fixt the line broken
+																			Play Activate Sound=0
+																			Delay Between Activations=0
+																			Warp Behavior=
+																		}
+																		Action=CAddCharacterModifierToCharacterAction
+																		{
+																			Modifier Description=
+																			Modification is permanent=0
+																			Character to modify=Player#1-9#
+																			Modifiers=Array
+																			{
+																				Item Count=1
+																				Modifier=CCharacterModifierDerivedAttribute
+																				{
+																					Modification Amount=CConstant
+																					{
+																						Constant Value=4
+																					}
+																					Modification amount is a percent=0
+																					Allow Accumulation=0
+																					Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																				}
+																			}
+																			OPTIONAL Duration=
+																			Expression Context=$Instigator
+																		}
+																		Action=CGiveExperiencePointsToAllPlayersAction
+																		{
+																			Get XP Frome=Fixt The line broken for the Bonecaller XP
+																			Experience Points To Add=1
+																		}
+																		Action=CPrintCombatTextAction
+																		{
+																			Text to print=The line breaks, and the dead go through the door. The Bonecaller owes you nothing.
+																			Character to show text to=Player1
+																			Emphasize=1
+																			Suppress Duplicates=0
+																		}
+																	}
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Return failure if the If failes=0
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
+							Else=
+							Return failure if the If failes=0
+						}
+						Else=
+						Return failure if the If failes=0
+					}
+					Trigger Only Once=0
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=2020
+			Position Y=2780
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the horde's master
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1960
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the Bonecaller's instrument
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=1980
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the horde pushes
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2000
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the line broken
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=2020
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Dynamic Properties=1
+			{
+				Experience Points=4000
+			}
+			Name=Fixt The line broken XP
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=2
+				Activity=CLabelPrinterAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Label=
+					Append Comment to Label=1
+					Append Name to Label=1
+					Display Position=0.000000,0.000000
+				}
+				Activity=CShowExperiencePoints
+				{
+					Marked For Deletion=0
+					Publisher=
+					Audit Entire Level=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Experience
+			Position X=2040
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Dynamic Properties=1
+			{
+				Experience Points=2000
+			}
+			Name=Fixt The line broken for the Bonecaller XP
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=2
+				Activity=CLabelPrinterAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Label=
+					Append Comment to Label=1
+					Append Name to Label=1
+					Display Position=0.000000,0.000000
+				}
+				Activity=CShowExperiencePoints
+				{
+					Marked For Deletion=0
+					Publisher=
+					Audit Entire Level=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Experience
+			Position X=2060
+			Position Y=2800
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt truce companions stand down
 			Child List=
 			Visible=0
@@ -23638,7 +28537,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -23709,6 +28608,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -23818,7 +28731,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -23889,6 +28802,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -24252,7 +29179,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -24323,6 +29250,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -24432,7 +29373,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -24503,6 +29444,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -24866,7 +29821,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -24937,6 +29892,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -25046,7 +30015,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -25117,6 +30086,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -25456,7 +30439,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=30
+							Item Count=31
 							Action=CTriggerRelayAction
 							{
 								Relay Name=Fixt truce companions stand down
@@ -26509,6 +31492,21 @@ CLayerSaveData
 								Character to show text to=Player1
 								Emphasize=1
 								Suppress Duplicates=0
+							}
+							Action=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt Sergeant answers
+									}
+									Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt Bonewright answers
+									}
+								}
 							}
 						}
 					}
@@ -29680,7 +34678,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -29751,6 +34749,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -29860,7 +34872,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -29931,6 +34943,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -30040,7 +35066,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -30111,6 +35137,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -32817,7 +37857,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CDisplayDialogBalloonAction
 							{
 								Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
@@ -32833,86 +37873,121 @@ CLayerSaveData
 								{
 									Action=Array
 									{
-										Item Count=5
-										Action=CIfAction
+										Item Count=2
+										Action=CMultipleActionsAction
 										{
-											If=CNotAction
+											Action=Array
 											{
-												Action=CCheckExistenceAction
+												Item Count=3
+												Action=CActivateAction
 												{
-													Name To Check For=Fixt sworn to the Bonecaller
-													Desired Minimum Count=1
+													Target Name=Fixt Bonewright dealt with
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDeactivateAction
+												{
+													Target Name=Fixt Bonewright duel
+												}
+												Action=CDelayAction
+												{
+													Next Action=CTriggerRelayAction
+													{
+														Relay Name=Fixt the horde's captains
+													}
+													Delay=1
+													Plus or Minus=0
+													Forget Trigger=0
 												}
 											}
-											Then=CMultipleActionsAction
+										}
+										Action=CMultipleActionsAction
+										{
+											Action=Array
 											{
-												Action=Array
+												Item Count=5
+												Action=CIfAction
 												{
-													Item Count=3
-													Action=CActivateAction
+													If=CNotAction
 													{
-														Target Name=Fixt Bonewright fallen
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CActivateAction
-													{
-														Target Name=Fixt claim Bonewright
-														Play Activate Sound=0
-														Delay Between Activations=0
-														Warp Behavior=
-													}
-													Action=CAddCharacterModifierToCharacterAction
-													{
-														Modifier Description=Crypt war tide
-														Modification is permanent=1
-														Character to modify=Player#1-9#
-														Modifiers=Array
+														Action=CCheckExistenceAction
 														{
-															Item Count=1
-															Modifier=CCharacterModifierDerivedAttribute
+															Name To Check For=Fixt sworn to the Bonecaller
+															Desired Minimum Count=1
+														}
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=3
+															Action=CActivateAction
 															{
-																Modification Amount=CConstant
+																Target Name=Fixt Bonewright fallen
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CActivateAction
+															{
+																Target Name=Fixt claim Bonewright
+																Play Activate Sound=0
+																Delay Between Activations=0
+																Warp Behavior=
+															}
+															Action=CAddCharacterModifierToCharacterAction
+															{
+																Modifier Description=Crypt war tide
+																Modification is permanent=1
+																Character to modify=Player#1-9#
+																Modifiers=Array
 																{
-																	Constant Value=1
+																	Item Count=1
+																	Modifier=CCharacterModifierDerivedAttribute
+																	{
+																		Modification Amount=CConstant
+																		{
+																			Constant Value=1
+																		}
+																		Modification amount is a percent=0
+																		Allow Accumulation=1
+																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																	}
 																}
-																Modification amount is a percent=0
-																Allow Accumulation=1
-																Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																OPTIONAL Duration=
+																Expression Context=$Instigator
 															}
 														}
-														OPTIONAL Duration=
-														Expression Context=$Instigator
 													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Action=CPainAction
+												{
+													Hit Points=99999
+													Damage Type=Unavoidable
+													Sound=!None.wav
+													Target=Bonewright Risen
+												}
+												Action=CDeactivateAction
+												{
+													Target Name=Fixt Bonewright raises
+												}
+												Action=CDeactivateAction
+												{
+													Target Name=Fixt Bonewright wave
+												}
+												Action=CDisplayDialogBalloonAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
+													Node ID=101 the bonewright falls
+													Name of Position=$Instigator
+													Position Offset=0.000000,-70.000000
+													After Action=
+													Include In Log=1
 												}
 											}
-											Else=
-											Return failure if the If failes=0
-										}
-										Action=CPainAction
-										{
-											Hit Points=99999
-											Damage Type=Unavoidable
-											Sound=!None.wav
-											Target=Bonewright Risen
-										}
-										Action=CDeactivateAction
-										{
-											Target Name=Fixt Bonewright raises
-										}
-										Action=CDeactivateAction
-										{
-											Target Name=Fixt Bonewright wave
-										}
-										Action=CDisplayDialogBalloonAction
-										{
-											Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
-											Node ID=101 the bonewright falls
-											Name of Position=$Instigator
-											Position Offset=0.000000,-70.000000
-											After Action=
-											Include In Log=1
 										}
 									}
 								}
@@ -33222,6 +38297,20 @@ CLayerSaveData
 										Target Name=$Instigator
 									}
 								}
+							}
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt undead truce
+									Desired Minimum Count=1
+								}
+								Then=CTriggerRelayAction
+								{
+									Relay Name=Fixt Bonewright answers
+								}
+								Else=
+								Return failure if the If failes=0
 							}
 						}
 					}
@@ -33936,7 +39025,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CDisplayDialogBalloonAction
 							{
 								Dialog Tree File=Levels/4 Crypt/Dialog/The Crypt Captains
@@ -34253,63 +39342,112 @@ CLayerSaveData
 							}
 							Action=CSetDestroyedScriptActionAction
 							{
-								New Destroyed Action=CIfAction
+								New Destroyed Action=CMultipleActionsAction
 								{
-									If=CNotAction
+									Action=Array
 									{
-										Action=CCheckExistenceAction
+										Item Count=2
+										Action=CMultipleActionsAction
 										{
-											Name To Check For=Fixt sworn to the Bonecaller
-											Desired Minimum Count=1
-										}
-									}
-									Then=CMultipleActionsAction
-									{
-										Action=Array
-										{
-											Item Count=3
-											Action=CActivateAction
+											Action=Array
 											{
-												Target Name=Fixt Sergeant fallen
-												Play Activate Sound=0
-												Delay Between Activations=0
-												Warp Behavior=
-											}
-											Action=CActivateAction
-											{
-												Target Name=Fixt claim Sergeant
-												Play Activate Sound=0
-												Delay Between Activations=0
-												Warp Behavior=
-											}
-											Action=CAddCharacterModifierToCharacterAction
-											{
-												Modifier Description=Crypt war tide
-												Modification is permanent=1
-												Character to modify=Player#1-9#
-												Modifiers=Array
+												Item Count=3
+												Action=CActivateAction
 												{
-													Item Count=1
-													Modifier=CCharacterModifierDerivedAttribute
+													Target Name=Fixt Sergeant dealt with
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CDeactivateAction
+												{
+													Target Name=Fixt Sergeant duel
+												}
+												Action=CDelayAction
+												{
+													Next Action=CTriggerRelayAction
 													{
-														Modification Amount=CConstant
+														Relay Name=Fixt the horde's captains
+													}
+													Delay=1
+													Plus or Minus=0
+													Forget Trigger=0
+												}
+											}
+										}
+										Action=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CMultipleActionsAction
+											{
+												Action=Array
+												{
+													Item Count=3
+													Action=CActivateAction
+													{
+														Target Name=Fixt Sergeant fallen
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CActivateAction
+													{
+														Target Name=Fixt claim Sergeant
+														Play Activate Sound=0
+														Delay Between Activations=0
+														Warp Behavior=
+													}
+													Action=CAddCharacterModifierToCharacterAction
+													{
+														Modifier Description=Crypt war tide
+														Modification is permanent=1
+														Character to modify=Player#1-9#
+														Modifiers=Array
 														{
-															Constant Value=1
+															Item Count=1
+															Modifier=CCharacterModifierDerivedAttribute
+															{
+																Modification Amount=CConstant
+																{
+																	Constant Value=1
+																}
+																Modification amount is a percent=0
+																Allow Accumulation=1
+																Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+															}
 														}
-														Modification amount is a percent=0
-														Allow Accumulation=1
-														Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+														OPTIONAL Duration=
+														Expression Context=$Instigator
 													}
 												}
-												OPTIONAL Duration=
-												Expression Context=$Instigator
 											}
+											Else=
+											Return failure if the If failes=0
 										}
 									}
-									Else=
-									Return failure if the If failes=0
 								}
 								Target Name=$Instigator
+							}
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt undead truce
+									Desired Minimum Count=1
+								}
+								Then=CTriggerRelayAction
+								{
+									Relay Name=Fixt Sergeant answers
+								}
+								Else=
+								Return failure if the If failes=0
 							}
 						}
 					}
@@ -56644,7 +61782,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CIfAction
 							{
 								If=CCheckExistenceAction
@@ -56736,6 +61874,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -56845,7 +61997,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CIfAction
 							{
 								If=CCheckExistenceAction
@@ -56937,6 +62089,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -57236,7 +62402,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CIfAction
 							{
 								If=CCheckExistenceAction
@@ -57328,6 +62494,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -57737,7 +62917,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CIfAction
 							{
 								If=CCheckExistenceAction
@@ -57829,6 +63009,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -58985,7 +64179,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -59056,6 +64250,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -63116,7 +68324,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -63187,6 +68395,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -64764,9 +69986,26 @@ CLayerSaveData
 							}
 							Action=CSetDestroyedScriptActionAction
 							{
-								New Destroyed Action=CTriggerRelayAction
+								New Destroyed Action=CMultipleActionsAction
 								{
-									Relay Name=Opens up Joan Door Pillars
+									Action=Array
+									{
+										Item Count=2
+										Action=CDelayAction
+										{
+											Next Action=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line break check
+											}
+											Delay=1
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+										Action=CTriggerRelayAction
+										{
+											Relay Name=Opens up Joan Door Pillars
+										}
+									}
 								}
 								Target Name=$Instigator
 							}
@@ -67268,7 +72507,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -67344,6 +72583,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -68769,7 +74022,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -68845,6 +74098,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -69878,7 +75145,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -69954,6 +75221,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -70459,7 +75740,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -70535,6 +75816,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -71259,7 +76554,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -71335,6 +76630,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -73839,7 +79148,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -73915,6 +79224,20 @@ CLayerSaveData
 							{
 								Target Name=$Instigator
 								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -74842,64 +80165,81 @@ CLayerSaveData
 								{
 									Action=Array
 									{
-										Item Count=5
-										Action=CIfAction
+										Item Count=2
+										Action=CDelayAction
 										{
-											If=CCheckCategoryAction
+											Next Action=CTriggerRelayAction
 											{
-												Target Name=$Instigator
-												Category to check for=Player,Player Friend,Player Shot
+												Relay Name=Fixt the line break check
 											}
-											Then=CTriggerRelayAction
+											Delay=1
+											Plus or Minus=0
+											Forget Trigger=0
+										}
+										Action=CMultipleActionsAction
+										{
+											Action=Array
 											{
-												Relay Name=All Knights near Joan pissed at player
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										Action=CActivateAction
-										{
-											Target Name=Fixt Jehanne fallen
-											Play Activate Sound=0
-											Delay Between Activations=0
-											Warp Behavior=
-										}
-										Action=CTriggerRelayAction
-										{
-											Relay Name=Fixt the purge
-										}
-										Action=CTriggerRelayAction
-										{
-											Relay Name=Opens up Joan Door Pillars
-										}
-										Action=CIfAction
-										{
-											If=CCheckExistenceAction
-											{
-												Name To Check For=Fixt sworn to the Bonecaller
-												Desired Minimum Count=1
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
+												Item Count=5
+												Action=CIfAction
 												{
-													Item Count=2
-													Action=CGiveExperiencePointsToAllPlayersAction
+													If=CCheckCategoryAction
 													{
-														Get XP Frome=Fixt The door broken for the Bonecaller XP
-														Experience Points To Add=1
+														Target Name=$Instigator
+														Category to check for=Player,Player Friend,Player Shot
 													}
-													Action=CPrintCombatTextAction
+													Then=CTriggerRelayAction
 													{
-														Text to print=The door is open. Your side of the Bonecaller's bargain is kept.
-														Character to show text to=Player1
-														Emphasize=1
-														Suppress Duplicates=0
+														Relay Name=All Knights near Joan pissed at player
 													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Action=CActivateAction
+												{
+													Target Name=Fixt Jehanne fallen
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt the purge
+												}
+												Action=CTriggerRelayAction
+												{
+													Relay Name=Opens up Joan Door Pillars
+												}
+												Action=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CGiveExperiencePointsToAllPlayersAction
+															{
+																Get XP Frome=Fixt The door broken for the Bonecaller XP
+																Experience Points To Add=1
+															}
+															Action=CPrintCombatTextAction
+															{
+																Text to print=The door is open. Your side of the Bonecaller's bargain is kept.
+																Character to show text to=Player1
+																Emphasize=1
+																Suppress Duplicates=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
 												}
 											}
-											Else=
-											Return failure if the If failes=0
 										}
 									}
 								}
@@ -146626,7 +151966,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -146686,6 +152026,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -147035,7 +152389,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -147095,6 +152449,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -149552,7 +154920,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -149612,6 +154980,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -149931,7 +155313,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -149991,6 +155373,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -152171,7 +157567,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -152231,6 +157627,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -153209,7 +158619,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.1
@@ -153281,6 +158691,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}
@@ -154793,7 +160217,7 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -154853,6 +160277,20 @@ CLayerSaveData
 								Entity Name=$Instigator
 								Name To Target=
 								Valid Targets=Scripted Custom 1
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
 							}
 						}
 					}

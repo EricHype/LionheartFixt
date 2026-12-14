@@ -56,6 +56,7 @@ WIELDER = C % "1 Barcelona" + "Temple District/Prisoner Wielder"
 FIGURES = [
     ("900 order templar", KNIGHT), ("900 order inquisition", C % "3 Montaillou" + "Inquisitor Fournier"),
     ("900 order cult", C % "2 Montserrat" + "Brother Pau"), ("900 order saladin", SALADIN),
+    ("900 order crypt", "Monster Cans/Undead/Boss Lich"),
     ("900 order wielder", WIELDER), ("900 order relican", WIELDER), ("900 order standard", SOLDIER),
     ("900 order pits", None), ("900 order horde", GOBLIN_KHAN), ("900 order savage heart", None),
     ("900 order goblins eyes", None), ("900 order goblins esteban", None), ("900 order goblins", GOBLIN_KHAN),
