@@ -6175,6 +6175,31 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.64 - the horde's master, and its instrument
+
+`tools/build_crypt_master.py` (HO). A Necromancer who swears through *"I raise the dead too..."* masters the horde: the Revenant Sergeant and the Bonewright must each be talked down or beaten to their knees, then bound or destroyed. Anyone else who swears is the Bonecaller's instrument. Either way the line breaks when Jehanne and every knight on the Plateau are dead: 4,000 XP for the master (once both captains are dealt with), 2,000 for the instrument, and an end slide after the Templar ones. Map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The kit's *hard to kill* helps with HO10 and HO13.
+
+Nothing here has been run yet. The bot can reach the Bonecaller but not the Sergeant, the Bonewright or Jehanne, so most rows are yours.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| HO1 | `beforefloor2`, a Necromancer Wielder | Take the herald's truce, then *"I raise the dead too..."* and *"Then follow me."* | The Bonecaller's line names the Sergeant in the north and the Bonewright past the pillars, and the combat text says both must answer to you |
+| HO2 | Same, after HO1 | Click the Revenant Sergeant | Its challenge opens, not one of the dead's lines. Charisma 9 or Speech 100 replies show only if you have them |
+| HO3 | Same | Talk it down (if you can), then *"Hold your section..."* | It goes back to fighting the knights; clicking it again gives *"The section holds. Point, and we go."* |
+| HO4 | Same, on a save from before HO3 | *"Then I will put you on your knees."* and fight it | Only the Sergeant turns on you: no *"You struck one of the dead..."*, and the dead around you stay on your side. It starts at full health |
+| HO5 | Same, during HO4 | Bring it down to about a quarter of its health | It stops, your companions stop, and the kneel conversation opens on its own |
+| HO6 | Same, at HO5 | If you find a way to leave the conversation without choosing, take it, then click the Sergeant | The kneel choice opens again |
+| HO7 | Same, at HO5 | *"No. You end here."* | It stands and fights; killing it pays its XP like any kill |
+| HO8 | Same | Click the Bonewright; with Tribal 80, *"Reach into the ground..."*; without it, fight it to its knees | The same as HO2 to HO5. Destroying it drops its risen, as before |
+| HO9 | Same, both captains dealt with | Watch the combat text | *"Both captains answer to you now..."* prints once |
+| HO10 | Same, after HO9 | Kill Jehanne (her *"Then we draw."*) and every knight left on the Plateau | *"The line breaks..."* prints, with the bound, mixed or by-force wording to match what you did, and 4,000 XP |
+| HO11 | Same as HO10, with a captain still undealt with | Kill Jehanne and every knight, then deal with the last captain | The line breaks when the captain is done, not before |
+| HO12 | `beforefloor2`, not a Necromancer | Swear through the offer (*"Keep your orders..."* or the bargain), then click the Sergeant | *"You are the Bonecaller's, not ours..."* in a balloon, and no challenge |
+| HO13 | Same as HO12 | Kill Jehanne and every knight | *"The line breaks... The Bonecaller owes you nothing."* and 2,000 XP. Taking the Lance still brings the herald for the debt |
+| HO14 | Finish the game after HO10 or HO13 | Watch the end slides | One crypt slide after the Templar slides, with the Bonecaller standing on the stage: master, by force or instrument, matching your route |
+| HO15 | **Regression.** `beforefloor2`, the herald's truce taken but not sworn | Click a captain | One of the dead's ordinary lines, as before |
+| HO16 | **Regression.** Sworn as the master, not dueling | Strike one of the ordinary dead | The truce breaks as before |
+
 ## 0.99.63 - the companions keep the truce
 
 `tools/build_truce_companions.py` (TN). The truce took the Enemy category off the dead, but a companion already fighting one kept it as their target, and their next hit after the 10 second grace broke the truce with your own *"You struck one of the dead..."* line. The truce's start now blanks every companion's target filter, which drops the kept target, and gives it back 2 seconds later unless they were told *Only fight back*. A map change: a save that has not entered the Doomed Plateau, such as `beforefloor2`.
