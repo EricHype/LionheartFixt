@@ -175,7 +175,32 @@ Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=6
+Item Count=7
+Action=CIfAction
+{
+If=CWasQuestEverActivatedAction
+{
+Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+}
+Then=CIfAction
+{
+If=CNotAction
+{
+Action=CIsQuestCompletedAction
+{
+Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+}
+}
+Then=CSetQuestSatusToCompletedAction
+{
+Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+}
+Else=
+Return failure if the If failes=0
+}
+Else=
+Return failure if the If failes=0
+}
 Action=CIfAction
 {
 If=CExpressionAction

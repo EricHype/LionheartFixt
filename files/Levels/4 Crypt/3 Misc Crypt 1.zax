@@ -978,27 +978,44 @@ CLayerSaveData
 								After Action=
 								Include In Log=1
 							}
-							Action=CAddCharacterModifierToCharacterAction
+							Action=CMultipleActionsAction
 							{
-								Modifier Description=Crypt war tide
-								Modification is permanent=1
-								Character to modify=Player#1-9#
-								Modifiers=Array
+								Action=Array
 								{
-									Item Count=1
-									Modifier=CCharacterModifierDerivedAttribute
+									Item Count=2
+									Action=CAddCharacterModifierToCharacterAction
 									{
-										Modification Amount=CConstant
+										Modifier Description=Crypt war tide
+										Modification is permanent=1
+										Character to modify=Player#1-9#
+										Modifiers=Array
 										{
-											Constant Value=1
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+											}
 										}
-										Modification amount is a percent=0
-										Allow Accumulation=1
-										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										OPTIONAL Duration=
+										Expression Context=$Instigator
+									}
+									Action=CDelayAction
+									{
+										Next Action=CUseCannedActionAction
+										{
+											Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+										}
+										Delay=0.5
+										Plus or Minus=0
+										Forget Trigger=0
 									}
 								}
-								OPTIONAL Duration=
-								Expression Context=$Instigator
 							}
 							Action=CCloseDoorAction
 							{

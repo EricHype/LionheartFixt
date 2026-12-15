@@ -217,6 +217,11 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt truce ends
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CAddCharacterModifierToCharacterAction
 {
 Modifier Description=Crypt war tide
@@ -238,6 +243,18 @@ Derived character attribute to modify=Derived Character Attributes/Game Scriptin
 }
 OPTIONAL Duration=
 Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Action=CGiveExperiencePointsToAllPlayersAction
 {
@@ -328,6 +345,11 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt truce begins
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CAddCharacterModifierToCharacterAction
 {
 Modifier Description=Crypt war tide
@@ -349,6 +371,18 @@ Derived character attribute to modify=Derived Character Attributes/Game Scriptin
 }
 OPTIONAL Duration=
 Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Action=CAddCharacterModifierToCharacterAction
 {
@@ -600,6 +634,11 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt truce begins
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CAddCharacterModifierToCharacterAction
 {
 Modifier Description=Crypt war tide
@@ -621,6 +660,18 @@ Derived character attribute to modify=Derived Character Attributes/Game Scriptin
 }
 OPTIONAL Duration=
 Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Action=CAddCharacterModifierToCharacterAction
 {

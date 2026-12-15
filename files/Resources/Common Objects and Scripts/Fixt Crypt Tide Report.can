@@ -1,0 +1,113 @@
+CCannedObject
+{
+	Object=CIfAction
+	{
+		If=CNotAction
+		{
+			Action=CIsQuestCompletedAction
+			{
+				Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+			}
+		}
+		Then=CIfAction
+		{
+			If=CExpressionAction
+			{
+				Expression=CIsGreaterThanOrEqual
+				{
+					Operand1=CVariableDerivedCharacterAttribute
+					{
+						Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+					}
+					Operator=
+					Operand2=CConstant
+					{
+						Constant Value=1
+					}
+				}
+				Character to get attributes from=Player1
+			}
+			Then=CMultipleActionsAction
+			{
+				Action=Array
+				{
+					Item Count=2
+					Action=CPrintCombatTextAction
+					{
+						Text to print=The knights' line stands forward of where it was.
+						Character to show text to=Player1
+						Emphasize=1
+						Suppress Duplicates=0
+					}
+					Action=CActivateQuestStateAction
+					{
+						Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+						State=FXTIDE01
+					}
+				}
+			}
+			Else=CIfAction
+			{
+				If=CExpressionAction
+				{
+					Expression=CIsLessThanOrEqual
+					{
+						Operand1=CVariableDerivedCharacterAttribute
+						{
+							Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+						}
+						Operator=
+						Operand2=CConstant
+						{
+							Constant Value=-1
+						}
+					}
+					Character to get attributes from=Player1
+				}
+				Then=CMultipleActionsAction
+				{
+					Action=Array
+					{
+						Item Count=2
+						Action=CPrintCombatTextAction
+						{
+							Text to print=The knights' line is giving ground.
+							Character to show text to=Player1
+							Emphasize=1
+							Suppress Duplicates=0
+						}
+						Action=CActivateQuestStateAction
+						{
+							Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+							State=FXTIDE03
+						}
+					}
+				}
+				Else=CMultipleActionsAction
+				{
+					Action=Array
+					{
+						Item Count=2
+						Action=CPrintCombatTextAction
+						{
+							Text to print=The knights' line stands where it has always stood.
+							Character to show text to=Player1
+							Emphasize=1
+							Suppress Duplicates=0
+						}
+						Action=CActivateQuestStateAction
+						{
+							Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+							State=FXTIDE02
+						}
+					}
+				}
+				Return failure if the If failes=0
+			}
+			Return failure if the If failes=0
+		}
+		Else=
+		Return failure if the If failes=0
+	}
+	Use=Shared Global Instance
+}

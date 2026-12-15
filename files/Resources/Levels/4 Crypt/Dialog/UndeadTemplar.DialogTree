@@ -109,7 +109,9 @@ Action=CNotAction
 {
 Action=CExpressionAction
 {
-Expression=CIsGreaterThanOrEqual
+Expression=COR
+{
+Operand1=CIsGreaterThanOrEqual
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -119,6 +121,20 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
 }
 }
 Character to get attributes from=$Instigator
@@ -140,7 +156,9 @@ Action=CNotAction
 {
 Action=CExpressionAction
 {
-Expression=CIsGreaterThanOrEqual
+Expression=COR
+{
+Operand1=CIsGreaterThanOrEqual
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -150,6 +168,20 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
 }
 }
 Character to get attributes from=$Instigator
@@ -171,7 +203,9 @@ Action=CNotAction
 {
 Action=CExpressionAction
 {
-Expression=CIsGreaterThanOrEqual
+Expression=COR
+{
+Operand1=CIsGreaterThanOrEqual
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -183,12 +217,110 @@ Operand2=CConstant
 Constant Value=1
 }
 }
+Operator=
+Operand2=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
 Character to get attributes from=$Instigator
 }
 }
 }
 Reply Text=No, but I must help you protect the relic. Let me pass.
 Go to node ID=40 knight
+Action work in progress=(Not a Knight Templar)
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+
+Requirement=Templar IS
+Custom Requirement=CActionExpression
+{
+Action=CExpressionAction
+{
+Expression=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Character to get attributes from=$Instigator
+}
+}
+Reply Text=Yes, I am a Knight Templar.
+Go to node ID=45 the oathbreaker
+Action work in progress=(A Knight Templar)
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+
+Requirement=Templar NOT
+Custom Requirement=CActionExpression
+{
+Action=CExpressionAction
+{
+Expression=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Character to get attributes from=$Instigator
+}
+}
+Reply Text=<Lie> Yes, I am a Knight Templar.
+Go to node ID=45 the oathbreaker
+Action work in progress=(Not a Knight Templar)
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Adds Dialog knight beginning
+}
+
+Requirement=Templar NOT
+Custom Requirement=CActionExpression
+{
+Action=CExpressionAction
+{
+Expression=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Character to get attributes from=$Instigator
+}
+}
+Reply Text=No, but I must help you protect the relic. Let me pass.
+Go to node ID=45 the oathbreaker
 Action work in progress=(Not a Knight Templar)
 Custom Action=CTriggerRelayAction
 {
@@ -254,6 +386,11 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt the line holds
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
 Action=CAddCharacterModifierToCharacterAction
 {
 Modifier Description=Crypt war tide
@@ -275,6 +412,18 @@ Derived character attribute to modify=Derived Character Attributes/Game Scriptin
 }
 OPTIONAL Duration=
 Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Action=CAddCharacterModifierToCharacterAction
 {
@@ -719,4 +868,19 @@ Should Have Voiceover=0
 Node ID=313 i told you
 Text=I told you not to come back. To arms!
 Should Have Voiceover=0
+
+------------------------------------------------------------
+Node ID=45 the oathbreaker
+Text=<He does not lower his blade.> You knelt to that thing, and then you cut it down. I do not know which of those you meant. Fight beside us if you will. Do not ask the order for anything more.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then I will fight where you can see me. Where is Jehanne?
+Go to node ID=
+Custom Action=CActivateQuestStateAction
+{
+Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+State=CRY1KNGT
+}
+Is Default Reply=1
 }

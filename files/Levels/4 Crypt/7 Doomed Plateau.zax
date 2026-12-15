@@ -87,6 +87,970 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt Bonecaller struck
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=6449
+			Position Y=5464
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the oath is broken off
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=26
+							Action=CDeactivateAction
+							{
+								Target Name=Fixt sworn to the Bonecaller
+							}
+							Action=CDeactivateAction
+							{
+								Target Name=Fixt the horde's master
+							}
+							Action=CDeactivateAction
+							{
+								Target Name=Fixt the Bonecaller's instrument
+							}
+							Action=CAddCharacterModifierToCharacterAction
+							{
+								Modifier Description=Sworn to the Bonecaller
+								Modification is permanent=1
+								Character to modify=Player#1-9#
+								Modifiers=Array
+								{
+									Item Count=1
+									Modifier=CCharacterModifierDerivedAttribute
+									{
+										Modification Amount=CConstant
+										{
+											Constant Value=-1
+										}
+										Modification amount is a percent=0
+										Allow Accumulation=1
+										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+									}
+								}
+								OPTIONAL Duration=
+								Expression Context=$Instigator
+							}
+							Action=CAddCharacterModifierToCharacterAction
+							{
+								Modifier Description=
+								Modification is permanent=0
+								Character to modify=Player#1-9#
+								Modifiers=Array
+								{
+									Item Count=1
+									Modifier=CCharacterModifierDerivedAttribute
+									{
+										Modification Amount=CConstant
+										{
+											Constant Value=1
+										}
+										Modification amount is a percent=0
+										Allow Accumulation=0
+										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Oathbreaker
+									}
+								}
+								OPTIONAL Duration=
+								Expression Context=$Instigator
+							}
+							Action=CAddCharacterModifierToCharacterAction
+							{
+								Modifier Description=Crypt war tide
+								Modification is permanent=1
+								Character to modify=Player#1-9#
+								Modifiers=Array
+								{
+									Item Count=1
+									Modifier=CCharacterModifierDerivedAttribute
+									{
+										Modification Amount=CConstant
+										{
+											Constant Value=1
+										}
+										Modification amount is a percent=0
+										Allow Accumulation=1
+										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+									}
+								}
+								OPTIONAL Duration=
+								Expression Context=$Instigator
+							}
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+								}
+								Delay=0.5
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Plateau Dead
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Plateau Dead
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Plateau Dead
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=crypt undead
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=crypt undead
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=crypt undead
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Fixt breach dead
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Fixt breach dead
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Fixt breach dead
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Revenant Sergeant
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Revenant Sergeant
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Revenant Sergeant
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Bonewright
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Bonewright
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=Bonewright Risen
+								Categories to add=Enemy
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=Bonewright Risen
+								Name To Target=
+								Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+							}
+							Action=CGoToCombatAction
+							{
+								Enemy Name=Bonewright Risen
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=The Bonecaller falls, and the oath falls with it. Its dead have no master now, and they turn on everything that moves: the knights, you, and each other.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=6469
+			Position Y=5464
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt line recovered
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=6529
+			Position Y=5344
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt the line recovers
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CRelayAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=7
+							Action=CActivateAction
+							{
+								Target Name=Fixt line recovered
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt line held
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CPainAction
+							{
+								Hit Points=99999
+								Damage Type=Unavoidable
+								Sound=!None.wav
+								Target=Fixt breach dead
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt relief knights 1
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt relief knights 2
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CActivateAction
+							{
+								Target Name=Fixt relief knights 3
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
+							Action=CPrintCombatTextAction
+							{
+								Text to print=Knights come back down the galleries behind the line and cut down the dead that came up through them. The line steadies.
+								Character to show text to=Player1
+								Emphasize=1
+								Suppress Duplicates=0
+							}
+						}
+					}
+					Trigger Only Once=1
+					Was Triggered=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Relay
+			Position X=6429
+			Position Y=5384
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt relief knights 1
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=3
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=12
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=16
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Tough
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=60
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Super
+								}
+							}
+						}
+					}
+					New Name=Knight Joan Reserve
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CFadeToOpacityAction
+							{
+								Opacity To Fade To=0.4
+								Seconds To Fade=0
+								Part To Fade=$Instigator
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CConditionalAction
+								{
+									Try Action=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Succeed Action=CTriggerRelayAction
+									{
+										Relay Name=All Knights near Joan pissed at player
+									}
+									Fail Action=
+									Return failure if the TryAction failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=Scripted Custom 1
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CHandleMessageAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Message To Handle=GoToCombat
+									Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CTriggerRelayAction
+											{
+												Relay Name=All Knights near Joan pissed at player
+											}
+											Action=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Joan is a companion
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Joan leaves party and attacks player
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
+					New Facing Angle=1.97222
+					Angle Variation=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=4299
+			Position Y=2807
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt relief knights 2
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=3
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=12
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=16
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Tough
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=60
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Super
+								}
+							}
+						}
+					}
+					New Name=Knight Joan Reserve
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CFadeToOpacityAction
+							{
+								Opacity To Fade To=0.4
+								Seconds To Fade=0
+								Part To Fade=$Instigator
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CConditionalAction
+								{
+									Try Action=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Succeed Action=CTriggerRelayAction
+									{
+										Relay Name=All Knights near Joan pissed at player
+									}
+									Fail Action=
+									Return failure if the TryAction failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=Scripted Custom 1
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CHandleMessageAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Message To Handle=GoToCombat
+									Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CTriggerRelayAction
+											{
+												Relay Name=All Knights near Joan pissed at player
+											}
+											Action=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Joan is a companion
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Joan leaves party and attacks player
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
+					New Facing Angle=1.97222
+					Angle Variation=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=4285
+			Position Y=3843
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt relief knights 3
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=3
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=12
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=16
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Tough
+								}
+							}
+						}
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=60
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/4 Crypt/Character Templates/Undead Templar 2 Super
+								}
+							}
+						}
+					}
+					New Name=Knight Joan Reserve
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=CMultipleActionsAction
+					{
+						Action=Array
+						{
+							Item Count=6
+							Action=CFadeToOpacityAction
+							{
+								Opacity To Fade To=0.4
+								Seconds To Fade=0
+								Part To Fade=$Instigator
+							}
+							Action=CSetDamagedScriptActionAction
+							{
+								New Damaged Action=CConditionalAction
+								{
+									Try Action=CCheckCategoryAction
+									{
+										Target Name=$Instigator
+										Category to check for=Player,Player Friend,Player Shot
+									}
+									Succeed Action=CTriggerRelayAction
+									{
+										Relay Name=All Knights near Joan pissed at player
+									}
+									Fail Action=
+									Return failure if the TryAction failes=0
+								}
+								Target Name=$Instigator
+							}
+							Action=CSetTargetTypeAction
+							{
+								Entity Name=$Instigator
+								Name To Target=
+								Valid Targets=Scripted Custom 1
+							}
+							Action=CAddAIAction
+							{
+								Target Name=$Instigator
+								AI=CHandleMessageAI
+								{
+									Marked For Deletion=0
+									Publisher=
+									Message To Handle=GoToCombat
+									Action=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=2
+											Action=CTriggerRelayAction
+											{
+												Relay Name=All Knights near Joan pissed at player
+											}
+											Action=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Joan is a companion
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Joan leaves party and attacks player
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+										}
+									}
+								}
+								Delay Between Adds=0
+							}
+							Action=CAddCategoryAction
+							{
+								Target Name=$Instigator
+								Categories to add=Scripted Custom 2
+							}
+							Action=CSetDestroyedScriptActionAction
+							{
+								New Destroyed Action=CDelayAction
+								{
+									Next Action=CTriggerRelayAction
+									{
+										Relay Name=Fixt the line break check
+									}
+									Delay=1
+									Plus or Minus=0
+									Forget Trigger=0
+								}
+								Target Name=$Instigator
+							}
+						}
+					}
+					New Facing Angle=1.97222
+					Angle Variation=0
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Character Generator Point
+			Position X=4084
+			Position Y=2484
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt Sergeant duel
 			Child List=
 			Visible=1
@@ -1935,27 +2899,44 @@ CLayerSaveData
 								}
 								Delay Between Adds=0
 							}
-							Action=CAddCharacterModifierToCharacterAction
+							Action=CMultipleActionsAction
 							{
-								Modifier Description=Crypt war tide
-								Modification is permanent=1
-								Character to modify=Player#1-9#
-								Modifiers=Array
+								Action=Array
 								{
-									Item Count=1
-									Modifier=CCharacterModifierDerivedAttribute
+									Item Count=2
+									Action=CAddCharacterModifierToCharacterAction
 									{
-										Modification Amount=CConstant
+										Modifier Description=Crypt war tide
+										Modification is permanent=1
+										Character to modify=Player#1-9#
+										Modifiers=Array
 										{
-											Constant Value=-1
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=-1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+											}
 										}
-										Modification amount is a percent=0
-										Allow Accumulation=1
-										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										OPTIONAL Duration=
+										Expression Context=$Instigator
+									}
+									Action=CDelayAction
+									{
+										Next Action=CUseCannedActionAction
+										{
+											Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+										}
+										Delay=0.5
+										Plus or Minus=0
+										Forget Trigger=0
 									}
 								}
-								OPTIONAL Duration=
-								Expression Context=$Instigator
 							}
 							Action=CDelayAction
 							{
@@ -3947,27 +4928,44 @@ CLayerSaveData
 								}
 								Delay Between Adds=0
 							}
-							Action=CAddCharacterModifierToCharacterAction
+							Action=CMultipleActionsAction
 							{
-								Modifier Description=Crypt war tide
-								Modification is permanent=1
-								Character to modify=Player#1-9#
-								Modifiers=Array
+								Action=Array
 								{
-									Item Count=1
-									Modifier=CCharacterModifierDerivedAttribute
+									Item Count=2
+									Action=CAddCharacterModifierToCharacterAction
 									{
-										Modification Amount=CConstant
+										Modifier Description=Crypt war tide
+										Modification is permanent=1
+										Character to modify=Player#1-9#
+										Modifiers=Array
 										{
-											Constant Value=-1
+											Item Count=1
+											Modifier=CCharacterModifierDerivedAttribute
+											{
+												Modification Amount=CConstant
+												{
+													Constant Value=-1
+												}
+												Modification amount is a percent=0
+												Allow Accumulation=1
+												Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+											}
 										}
-										Modification amount is a percent=0
-										Allow Accumulation=1
-										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										OPTIONAL Duration=
+										Expression Context=$Instigator
+									}
+									Action=CDelayAction
+									{
+										Next Action=CUseCannedActionAction
+										{
+											Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+										}
+										Delay=0.5
+										Plus or Minus=0
+										Forget Trigger=0
 									}
 								}
-								OPTIONAL Duration=
-								Expression Context=$Instigator
 							}
 							Action=CDelayAction
 							{
@@ -4457,12 +5455,44 @@ CLayerSaveData
 																				Action=Array
 																				{
 																					Item Count=4
-																					Action=CActivateAction
+																					Action=CMultipleActionsAction
 																					{
-																						Target Name=Fixt the line broken
-																						Play Activate Sound=0
-																						Delay Between Activations=0
-																						Warp Behavior=
+																						Action=Array
+																						{
+																							Item Count=2
+																							Action=CActivateAction
+																							{
+																								Target Name=Fixt the line broken
+																								Play Activate Sound=0
+																								Delay Between Activations=0
+																								Warp Behavior=
+																							}
+																							Action=CIfAction
+																							{
+																								If=CWasQuestEverActivatedAction
+																								{
+																									Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																								}
+																								Then=CIfAction
+																								{
+																									If=CNotAction
+																									{
+																										Action=CIsQuestCompletedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																									}
+																									Then=CSetQuestSatusToCompletedAction
+																									{
+																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																									}
+																									Else=
+																									Return failure if the If failes=0
+																								}
+																								Else=
+																								Return failure if the If failes=0
+																							}
+																						}
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
@@ -4505,12 +5535,44 @@ CLayerSaveData
 																				Action=Array
 																				{
 																					Item Count=4
-																					Action=CActivateAction
+																					Action=CMultipleActionsAction
 																					{
-																						Target Name=Fixt the line broken
-																						Play Activate Sound=0
-																						Delay Between Activations=0
-																						Warp Behavior=
+																						Action=Array
+																						{
+																							Item Count=2
+																							Action=CActivateAction
+																							{
+																								Target Name=Fixt the line broken
+																								Play Activate Sound=0
+																								Delay Between Activations=0
+																								Warp Behavior=
+																							}
+																							Action=CIfAction
+																							{
+																								If=CWasQuestEverActivatedAction
+																								{
+																									Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																								}
+																								Then=CIfAction
+																								{
+																									If=CNotAction
+																									{
+																										Action=CIsQuestCompletedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																									}
+																									Then=CSetQuestSatusToCompletedAction
+																									{
+																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																									}
+																									Else=
+																									Return failure if the If failes=0
+																								}
+																								Else=
+																								Return failure if the If failes=0
+																							}
+																						}
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
@@ -4562,12 +5624,44 @@ CLayerSaveData
 																				Action=Array
 																				{
 																					Item Count=4
-																					Action=CActivateAction
+																					Action=CMultipleActionsAction
 																					{
-																						Target Name=Fixt the line broken
-																						Play Activate Sound=0
-																						Delay Between Activations=0
-																						Warp Behavior=
+																						Action=Array
+																						{
+																							Item Count=2
+																							Action=CActivateAction
+																							{
+																								Target Name=Fixt the line broken
+																								Play Activate Sound=0
+																								Delay Between Activations=0
+																								Warp Behavior=
+																							}
+																							Action=CIfAction
+																							{
+																								If=CWasQuestEverActivatedAction
+																								{
+																									Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																								}
+																								Then=CIfAction
+																								{
+																									If=CNotAction
+																									{
+																										Action=CIsQuestCompletedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																									}
+																									Then=CSetQuestSatusToCompletedAction
+																									{
+																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																									}
+																									Else=
+																									Return failure if the If failes=0
+																								}
+																								Else=
+																								Return failure if the If failes=0
+																							}
+																						}
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
@@ -4610,12 +5704,44 @@ CLayerSaveData
 																				Action=Array
 																				{
 																					Item Count=4
-																					Action=CActivateAction
+																					Action=CMultipleActionsAction
 																					{
-																						Target Name=Fixt the line broken
-																						Play Activate Sound=0
-																						Delay Between Activations=0
-																						Warp Behavior=
+																						Action=Array
+																						{
+																							Item Count=2
+																							Action=CActivateAction
+																							{
+																								Target Name=Fixt the line broken
+																								Play Activate Sound=0
+																								Delay Between Activations=0
+																								Warp Behavior=
+																							}
+																							Action=CIfAction
+																							{
+																								If=CWasQuestEverActivatedAction
+																								{
+																									Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																								}
+																								Then=CIfAction
+																								{
+																									If=CNotAction
+																									{
+																										Action=CIsQuestCompletedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																									}
+																									Then=CSetQuestSatusToCompletedAction
+																									{
+																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																									}
+																									Else=
+																									Return failure if the If failes=0
+																								}
+																								Else=
+																								Return failure if the If failes=0
+																							}
+																						}
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
@@ -4675,12 +5801,44 @@ CLayerSaveData
 																	Action=Array
 																	{
 																		Item Count=4
-																		Action=CActivateAction
+																		Action=CMultipleActionsAction
 																		{
-																			Target Name=Fixt the line broken
-																			Play Activate Sound=0
-																			Delay Between Activations=0
-																			Warp Behavior=
+																			Action=Array
+																			{
+																				Item Count=2
+																				Action=CActivateAction
+																				{
+																					Target Name=Fixt the line broken
+																					Play Activate Sound=0
+																					Delay Between Activations=0
+																					Warp Behavior=
+																				}
+																				Action=CIfAction
+																				{
+																					If=CWasQuestEverActivatedAction
+																					{
+																						Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																					}
+																					Then=CIfAction
+																					{
+																						If=CNotAction
+																						{
+																							Action=CIsQuestCompletedAction
+																							{
+																								Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																							}
+																						}
+																						Then=CSetQuestSatusToCompletedAction
+																						{
+																							Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																						}
+																						Else=
+																						Return failure if the If failes=0
+																					}
+																					Else=
+																					Return failure if the If failes=0
+																				}
+																			}
 																		}
 																		Action=CAddCharacterModifierToCharacterAction
 																		{
@@ -28340,7 +29498,68 @@ CLayerSaveData
 									{
 										Action=Array
 										{
-											Item Count=2
+											Item Count=3
+											Action=CIfAction
+											{
+												If=CExpressionAction
+												{
+													Expression=CIsGreaterThanOrEqual
+													{
+														Operand1=CVariableDerivedCharacterAttribute
+														{
+															Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+														}
+														Operator=
+														Operand2=CConstant
+														{
+															Constant Value=1
+														}
+													}
+													Character to get attributes from=Player1
+												}
+												Then=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt line slipped
+														Desired Minimum Count=1
+													}
+													Then=CIfAction
+													{
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt line recovered
+																Desired Minimum Count=1
+															}
+														}
+														Then=CIfAction
+														{
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt sworn to the Bonecaller
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt the line recovers
+															}
+															Else=
+															Return failure if the If failes=0
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
 											Action=CIfAction
 											{
 												If=CExpressionAction
@@ -28982,7 +30201,68 @@ CLayerSaveData
 									{
 										Action=Array
 										{
-											Item Count=2
+											Item Count=3
+											Action=CIfAction
+											{
+												If=CExpressionAction
+												{
+													Expression=CIsGreaterThanOrEqual
+													{
+														Operand1=CVariableDerivedCharacterAttribute
+														{
+															Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+														}
+														Operator=
+														Operand2=CConstant
+														{
+															Constant Value=1
+														}
+													}
+													Character to get attributes from=Player1
+												}
+												Then=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt line slipped
+														Desired Minimum Count=1
+													}
+													Then=CIfAction
+													{
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt line recovered
+																Desired Minimum Count=1
+															}
+														}
+														Then=CIfAction
+														{
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt sworn to the Bonecaller
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt the line recovers
+															}
+															Else=
+															Return failure if the If failes=0
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
 											Action=CIfAction
 											{
 												If=CExpressionAction
@@ -29624,7 +30904,68 @@ CLayerSaveData
 									{
 										Action=Array
 										{
-											Item Count=2
+											Item Count=3
+											Action=CIfAction
+											{
+												If=CExpressionAction
+												{
+													Expression=CIsGreaterThanOrEqual
+													{
+														Operand1=CVariableDerivedCharacterAttribute
+														{
+															Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+														}
+														Operator=
+														Operand2=CConstant
+														{
+															Constant Value=1
+														}
+													}
+													Character to get attributes from=Player1
+												}
+												Then=CIfAction
+												{
+													If=CCheckExistenceAction
+													{
+														Name To Check For=Fixt line slipped
+														Desired Minimum Count=1
+													}
+													Then=CIfAction
+													{
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt line recovered
+																Desired Minimum Count=1
+															}
+														}
+														Then=CIfAction
+														{
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt sworn to the Bonecaller
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CTriggerRelayAction
+															{
+																Relay Name=Fixt the line recovers
+															}
+															Else=
+															Return failure if the If failes=0
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
 											Action=CIfAction
 											{
 												If=CExpressionAction
@@ -32407,7 +33748,14 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=5
+							Item Count=6
+							Action=CActivateAction
+							{
+								Target Name=Fixt Bonecaller struck
+								Play Activate Sound=0
+								Delay Between Activations=0
+								Warp Behavior=
+							}
 							Action=CSetTargetTypeAction
 							{
 								Entity Name=Bonecaller
@@ -33412,7 +34760,68 @@ CLayerSaveData
 							{
 								Action=Array
 								{
-									Item Count=2
+									Item Count=3
+									Action=CIfAction
+									{
+										If=CExpressionAction
+										{
+											Expression=CIsGreaterThanOrEqual
+											{
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=1
+												}
+											}
+											Character to get attributes from=Player1
+										}
+										Then=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line slipped
+												Desired Minimum Count=1
+											}
+											Then=CIfAction
+											{
+												If=CNotAction
+												{
+													Action=CCheckExistenceAction
+													{
+														Name To Check For=Fixt line recovered
+														Desired Minimum Count=1
+													}
+												}
+												Then=CIfAction
+												{
+													If=CNotAction
+													{
+														Action=CCheckExistenceAction
+														{
+															Name To Check For=Fixt sworn to the Bonecaller
+															Desired Minimum Count=1
+														}
+													}
+													Then=CTriggerRelayAction
+													{
+														Relay Name=Fixt the line recovers
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
 									Action=CIfAction
 									{
 										If=CExpressionAction
@@ -33693,7 +35102,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -33970,7 +35440,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -34054,7 +35585,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -34188,7 +35780,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -34272,7 +35925,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -34406,7 +36120,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -34490,7 +36265,68 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=2
+							Item Count=3
+							Action=CIfAction
+							{
+								If=CExpressionAction
+								{
+									Expression=CIsGreaterThanOrEqual
+									{
+										Operand1=CVariableDerivedCharacterAttribute
+										{
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+										}
+										Operator=
+										Operand2=CConstant
+										{
+											Constant Value=1
+										}
+									}
+									Character to get attributes from=Player1
+								}
+								Then=CIfAction
+								{
+									If=CCheckExistenceAction
+									{
+										Name To Check For=Fixt line slipped
+										Desired Minimum Count=1
+									}
+									Then=CIfAction
+									{
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt line recovered
+												Desired Minimum Count=1
+											}
+										}
+										Then=CIfAction
+										{
+											If=CNotAction
+											{
+												Action=CCheckExistenceAction
+												{
+													Name To Check For=Fixt sworn to the Bonecaller
+													Desired Minimum Count=1
+												}
+											}
+											Then=CTriggerRelayAction
+											{
+												Relay Name=Fixt the line recovers
+											}
+											Else=
+											Return failure if the If failes=0
+										}
+										Else=
+										Return failure if the If failes=0
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CIfAction
 							{
 								If=CExpressionAction
@@ -37590,7 +39426,31 @@ CLayerSaveData
 								{
 									Action=Array
 									{
-										Item Count=2
+										Item Count=3
+										Action=CIfAction
+										{
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt Bonecaller struck
+													Desired Minimum Count=1
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Fixt the oath is broken off
+												}
+												Else=
+												Return failure if the If failes=0
+											}
+											Else=
+											Return failure if the If failes=0
+										}
 										Action=CMultipleActionsAction
 										{
 											Action=Array
@@ -37635,27 +39495,44 @@ CLayerSaveData
 																	Delay Between Activations=0
 																	Warp Behavior=
 																}
-																Action=CAddCharacterModifierToCharacterAction
+																Action=CMultipleActionsAction
 																{
-																	Modifier Description=Crypt war tide
-																	Modification is permanent=1
-																	Character to modify=Player#1-9#
-																	Modifiers=Array
+																	Action=Array
 																	{
-																		Item Count=1
-																		Modifier=CCharacterModifierDerivedAttribute
+																		Item Count=2
+																		Action=CAddCharacterModifierToCharacterAction
 																		{
-																			Modification Amount=CConstant
+																			Modifier Description=Crypt war tide
+																			Modification is permanent=1
+																			Character to modify=Player#1-9#
+																			Modifiers=Array
 																			{
-																				Constant Value=1
+																				Item Count=1
+																				Modifier=CCharacterModifierDerivedAttribute
+																				{
+																					Modification Amount=CConstant
+																					{
+																						Constant Value=1
+																					}
+																					Modification amount is a percent=0
+																					Allow Accumulation=1
+																					Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																				}
 																			}
-																			Modification amount is a percent=0
-																			Allow Accumulation=1
-																			Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																			OPTIONAL Duration=
+																			Expression Context=$Instigator
+																		}
+																		Action=CDelayAction
+																		{
+																			Next Action=CUseCannedActionAction
+																			{
+																				Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+																			}
+																			Delay=0.5
+																			Plus or Minus=0
+																			Forget Trigger=0
 																		}
 																	}
-																	OPTIONAL Duration=
-																	Expression Context=$Instigator
 																}
 															}
 														}
@@ -37936,27 +39813,44 @@ CLayerSaveData
 																Delay Between Activations=0
 																Warp Behavior=
 															}
-															Action=CAddCharacterModifierToCharacterAction
+															Action=CMultipleActionsAction
 															{
-																Modifier Description=Crypt war tide
-																Modification is permanent=1
-																Character to modify=Player#1-9#
-																Modifiers=Array
+																Action=Array
 																{
-																	Item Count=1
-																	Modifier=CCharacterModifierDerivedAttribute
+																	Item Count=2
+																	Action=CAddCharacterModifierToCharacterAction
 																	{
-																		Modification Amount=CConstant
+																		Modifier Description=Crypt war tide
+																		Modification is permanent=1
+																		Character to modify=Player#1-9#
+																		Modifiers=Array
 																		{
-																			Constant Value=1
+																			Item Count=1
+																			Modifier=CCharacterModifierDerivedAttribute
+																			{
+																				Modification Amount=CConstant
+																				{
+																					Constant Value=1
+																				}
+																				Modification amount is a percent=0
+																				Allow Accumulation=1
+																				Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																			}
 																		}
-																		Modification amount is a percent=0
-																		Allow Accumulation=1
-																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																		OPTIONAL Duration=
+																		Expression Context=$Instigator
+																	}
+																	Action=CDelayAction
+																	{
+																		Next Action=CUseCannedActionAction
+																		{
+																			Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+																		}
+																		Delay=0.5
+																		Plus or Minus=0
+																		Forget Trigger=0
 																	}
 																}
-																OPTIONAL Duration=
-																Expression Context=$Instigator
 															}
 														}
 													}
@@ -39404,27 +41298,44 @@ CLayerSaveData
 														Delay Between Activations=0
 														Warp Behavior=
 													}
-													Action=CAddCharacterModifierToCharacterAction
+													Action=CMultipleActionsAction
 													{
-														Modifier Description=Crypt war tide
-														Modification is permanent=1
-														Character to modify=Player#1-9#
-														Modifiers=Array
+														Action=Array
 														{
-															Item Count=1
-															Modifier=CCharacterModifierDerivedAttribute
+															Item Count=2
+															Action=CAddCharacterModifierToCharacterAction
 															{
-																Modification Amount=CConstant
+																Modifier Description=Crypt war tide
+																Modification is permanent=1
+																Character to modify=Player#1-9#
+																Modifiers=Array
 																{
-																	Constant Value=1
+																	Item Count=1
+																	Modifier=CCharacterModifierDerivedAttribute
+																	{
+																		Modification Amount=CConstant
+																		{
+																			Constant Value=1
+																		}
+																		Modification amount is a percent=0
+																		Allow Accumulation=1
+																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																	}
 																}
-																Modification amount is a percent=0
-																Allow Accumulation=1
-																Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																OPTIONAL Duration=
+																Expression Context=$Instigator
+															}
+															Action=CDelayAction
+															{
+																Next Action=CUseCannedActionAction
+																{
+																	Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+																}
+																Delay=0.5
+																Plus or Minus=0
+																Forget Trigger=0
 															}
 														}
-														OPTIONAL Duration=
-														Expression Context=$Instigator
 													}
 												}
 											}

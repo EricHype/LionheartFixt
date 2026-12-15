@@ -1,0 +1,24 @@
+CQuestDefinition
+{
+	Name=The Doomed Line
+	States=Array
+	{
+		Item Count=3
+		State=CQuestStateDefinition
+		{
+			Text=The knights' line on the Doomed Plateau stands forward of where it has stood for two hundred years. The garrison commander will know what changed.
+			ID=FXTIDE01
+		}
+		State=CQuestStateDefinition
+		{
+			Text=The knights' line on the Doomed Plateau stands where it has always stood: the dead push, the knights hold, and nothing changes. What the crypt's corridors let through decides which way it moves.
+			ID=FXTIDE02
+		}
+		State=CQuestStateDefinition
+		{
+			Text=The knights' line on the Doomed Plateau is giving ground to the dead.
+			ID=FXTIDE03
+		}
+	}
+	Sub-Quest of=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+}
