@@ -1,6 +1,6 @@
 # Lionheart Fixt - the mod, and its releases
 
-Status: **0.1.0 through 0.99.62 are published** -- 265 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
+Status: **0.1.0 through 0.99.66 are published** -- 266 releases, every one tagged and carrying a zip. Every act is surveyed, built and released, and the 0.21-0.24 line is the first work aimed at how the game plays rather than at what was cut from it. Two exceptions to "published": **0.70.0 is WITHDRAWN** and superseded by 0.71.0 -- its ending prophecies were not in Nostradamus's voice and each faction's future was fixed; do not install it. **0.88.0 was tagged and never published**, superseded by 0.88.1 before any artifact existed. And **0.5.0 was built and never published**; its artifact crashes on entering the vault and is superseded by 0.5.1. Keep this line current when you ship: it stood at 0.74.0 for **29 releases**, which is how a status line stops being read. The sections below are in reverse release order, newest first.
 
 **The newest release is a candidate until someone plays it.** [`qa.md`](qa.md) is the authority on what each one had to pass, and a green Gate 0 only proves the files are well-formed. 0.83.0's thirteen `TK` rows, 0.83.1's nine `WS` rows and 0.83.2's two `QS` rows and 0.83.3's six `ID` rows and 0.83.4's five `WV` rows and 0.83.5's six `WR` rows are unplayed at the time of writing, as are 0.85.1's four `AQ` rows, 0.85.2's nine `VJ` rows, 0.86.0's sixteen `SD` rows, 0.87.1's nine `WP` rows and 0.88.1's fifteen `WE` rows and 0.88.2's five `WI` rows, and 0.89.0's ten `WM` rows -- of which **`WM1` and `WM5` are passed in play**, from five per-base copies rolled into `magicweapons.sav` across five base weapons; `WM2` through `WM8` cover meshes walked in the hand through the Playtest Kit; **`WM1`, `WM2`, `WM3`, `WM5` and `WM8` are passed in play** across three sessions, which between them reached eleven of the twenty-one meshes through real rolls and seven of the per-base pools; `WM4` rests on `BattleAxeBetter`, its rotated sibling, having rolled and rendered; and `WM6`, `WM7`, `WM9` and `WM10` are open -- `WM7` because nothing has rolled a Composite Long Bow, `WM6` and `WM9` because nobody has looked. 0.86.1's `SG4` is the one row in this document that has been walked in play, because it is the defect that drove the release. The same is true of 0.87.0's `WN1`.
 
@@ -141,6 +141,33 @@ Saladin member rather than an initiated one. The path is now corrected to
 `Dialog/Requirements/Faction/Saladin Favored`, which is both resolvable and the gate 0.9.0
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
+
+## 0.99.66 - the horde's master
+
+The undead side of the crypt, given a goal and an ending. 0.99.63 to 0.99.66 ship together as this one release; their
+QA rows keep their own sections in [`qa.md`](qa.md).
+
+- **0.99.63, the companions keep the truce.** A companion already fighting one of the dead kept it as their target, and
+  their next hit after the grace broke the truce in your name. The truce's start now blanks every companion's target
+  filter and gives it back 2 seconds later, unless they were told *Only fight back*. The play bot held the truce four
+  minutes with both companions beside the dead. `tools/build_truce_companions.py`, `TN1`-`TN3`.
+- **0.99.64, the horde's master, and its instrument.** A Necromancer who swears masters the horde: the Revenant Sergeant
+  and the Bonewright must each be talked down or fought to their knees, the way vanilla's Gate District duel ends, then
+  bound to lead their sections or destroyed. Anyone else who swears is the Bonecaller's instrument. The line breaks when
+  Jehanne and every knight on the Plateau are dead: 4,000 XP for the master, 2,000 for the instrument, and an end slide
+  after the Templar ones with the Bonecaller on the stage. `tools/build_crypt_master.py`, `HO1`-`HO16`.
+- **0.99.65, the tide, shown.** Every one of the 13 writes to the war tide now prints where the knights' line stands and
+  sets a new journal entry, *The Doomed Line*, under the crypt's quest. A line that slipped and climbs back recovers,
+  once: the dead behind it fall and relief knights come up. `tools/build_crypt_tide.py`, `TI1`-`TI13`.
+- **0.99.66, the oathbreaker.** Swear to the Bonecaller, then strike it and kill it: the oath comes off, the master and
+  instrument endings close, the tide gets a step back, and its dead turn on everything, each other included. The
+  garrison takes an oathbreaker back, but never offers them the order's word. `tools/build_crypt_oathbreaker.py`,
+  `OB1`-`OB13`.
+
+Existing saves: the map changes need a save that has not entered the Doomed Plateau (and, for the tide's corridor lines,
+the Misc Crypts). Dialogue changes, the journal's finish and the garrison's welcome reach every save.
+
+---
 
 ## 0.99.62 - the dead's auras keep the truce
 
