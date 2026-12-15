@@ -6175,6 +6175,53 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.66 - the oathbreaker
+
+`tools/build_crypt_oathbreaker.py` (OB). Swear to the Bonecaller, then strike it and kill it: the oath comes off, the
+master and instrument roles close, the tide gets +1 back, and its dead go berserk. The garrison takes you back, but not as
+a brother. Needs a save that has not entered the Doomed Plateau.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| OB1 | `beforefloor2`, the Plateau | Swear (either route), then strike the Bonecaller | *"The truce is over. The dead turn towards you."*, as before |
+| OB2 | Same | Kill it | *"The Bonecaller falls, and the oath falls with it..."*, then *"The knights' line stands..."* one step higher than before, and the journal's *Doomed Line* matches |
+| OB3 | Same, just after OB2 | Watch the dead | They attack you and the knights. **The open question:** do they also fight each other? Note which. Dead that spawn later attack you and the knights only |
+| OB4 | Same, bound captains first (the master route) | Kill the Bonecaller | The bound captains turn on you too |
+| OB5 | After OB2 | Kill Jehanne and every knight | **No** *"The line breaks..."* line, no 4,000 or 2,000 XP |
+| OB6 | After OB2 | Finish the game | **No** crypt slide |
+| OB7 | After OB2 | Take the Lance in the Burial Chamber | No herald, no debt (as before, the Bonecaller is dead) |
+| OB8 | After OB2 | Walk into the Ante or Burial Chamber | The dead there fight you: the oath is gone |
+| OB9 | After OB2, at Retreat of Souls | Talk to a garrison knight | The join replies show again. Picking one gives *"You knelt to that thing, and then you cut it down..."*, and the journal advances as joining always did |
+| OB10 | Same, a Templar | Look for *"I bring the order's word..."* | **Not offered.** They do not trust you with it |
+| OB11 | **Regression.** Sworn, the knights kill the Bonecaller without you striking it | Watch | No oath-broken line. You stay sworn |
+| OB12 | **Regression.** Never sworn | Kill the Bonecaller | As before: its ground is claimed, +1 tide, no oath-broken line |
+| OB13 | **Regression.** A normal character at Retreat of Souls | Talk to a garrison knight | Node 40, *"Excellent. We can use more swords."*, as before |
+
+## 0.99.65 - the tide, shown
+
+`tools/build_crypt_tide.py` (TI). Every change to the crypt's war tide now says where the line stands, in the combat text
+and in a new journal entry, *The Doomed Line*, under the crypt's quest. On the Plateau, a line that slipped and then
+climbed back to +1 **recovers**, once: the dead behind it fall, relief knights come up, and a line prints.
+
+The map rows need a save that has not entered the map in question (`beforefloor2` has not entered the Misc Crypts or the
+Plateau only if it was made before them; check first). The dialogue rows reach any save.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| TI1 | Misc Crypt 1 | Bar the rear door | The door's own line, then *"The knights' line stands forward of where it was."* (or where it was, if something else had pulled it down). The journal gains **The Doomed Line** under the crypt's quest |
+| TI2 | Misc Crypt 3 or 4 | Open the protecting walls, or the three crypts | The room's line, then the standing for the new tide. The journal entry changes to match |
+| TI3 | Any save | Ask the Garrison Camp commander *"How does the line stand today?"* | His answer agrees with the journal: forward, where it was, or giving ground |
+| TI4 | The Plateau | Swear to the Bonecaller | *"The knights' line is giving ground."* after the oath, and the journal says so |
+| TI5 | The Plateau, a Templar | Give the order's word at the door | The line holds, then the forward standing |
+| TI6 | The Plateau, a captain cleared | Clear a captain's ground for the knights | *"...This ground is held."*, then the standing |
+| TI7 | **The recovery.** A save that has not entered the Plateau | Open a corridor or two so the line slips, then shut the other two (bar and bolt) and walk back onto the Plateau | The slip first, as before. On returning at +1: *"Knights come back down the galleries behind the line..."*, the dead that came up behind it fall, three knight groups appear behind the line, and no *"Knights come up from the rear of the keep"* line alongside |
+| TI8 | Same, after TI7 | Walk off the Plateau and back on | Nothing more: the recovery and the hold each fire once |
+| TI9 | **Regression.** A save that has not entered the Plateau | Shut both corridors first, then walk onto the Plateau | The hold, as before, and no recovery line |
+| TI10 | Sworn, then pushed back up to +1 (destroy both captains) | Walk back onto the Plateau | **No** recovery: the dead behind the line are the Bonecaller's, on your side |
+| TI11 | Free the knights through the Efreeti | Open the journal | **The Doomed Line** is finished, and any later lever leaves it finished (no new standing line) |
+| TI12 | Break the line (0.99.64, master or instrument) | Open the journal | **The Doomed Line** is finished |
+| TI13 | A save that never touched the tide | Free the knights | No *Doomed Line* entry appears at all |
+
 ## 0.99.64 - the horde's master, and its instrument
 
 `tools/build_crypt_master.py` (HO). A Necromancer who swears through *"I raise the dead too..."* masters the horde: the Revenant Sergeant and the Bonewright must each be talked down or beaten to their knees, then bound or destroyed. Anyone else who swears is the Bonecaller's instrument. Either way the line breaks when Jehanne and every knight on the Plateau are dead: 4,000 XP for the master (once both captains are dealt with), 2,000 for the instrument, and an end slide after the Templar ones. Map changes: a save that has not entered the Doomed Plateau, such as `beforefloor2`. The kit's *hard to kill* helps with HO10 and HO13.
