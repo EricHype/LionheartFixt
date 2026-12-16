@@ -141,6 +141,104 @@ CLayerSaveData
 						Action=Array
 						{
 							Item Count=26
+							Action=CDelayAction
+							{
+								Next Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=6
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Plateau Dead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=crypt undead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Fixt breach dead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Revenant Sergeant
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright Risen
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+									}
+								}
+								Delay=2
+								Plus or Minus=0
+								Forget Trigger=0
+							}
+							Action=CDelayAction
+							{
+								Next Action=CMultipleActionsAction
+								{
+									Action=Array
+									{
+										Item Count=6
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Plateau Dead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=crypt undead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Fixt breach dead
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Revenant Sergeant
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright Risen
+											Name To Target=
+											Valid Targets=Player,Player Friend,Scripted Custom 1,Scripted Custom 2
+										}
+									}
+								}
+								Delay=6
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CDeactivateAction
 							{
 								Target Name=Fixt sworn to the Bonecaller
@@ -196,38 +294,6 @@ CLayerSaveData
 								}
 								OPTIONAL Duration=
 								Expression Context=$Instigator
-							}
-							Action=CAddCharacterModifierToCharacterAction
-							{
-								Modifier Description=Crypt war tide
-								Modification is permanent=1
-								Character to modify=Player#1-9#
-								Modifiers=Array
-								{
-									Item Count=1
-									Modifier=CCharacterModifierDerivedAttribute
-									{
-										Modification Amount=CConstant
-										{
-											Constant Value=1
-										}
-										Modification amount is a percent=0
-										Allow Accumulation=1
-										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
-									}
-								}
-								OPTIONAL Duration=
-								Expression Context=$Instigator
-							}
-							Action=CDelayAction
-							{
-								Next Action=CUseCannedActionAction
-								{
-									Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
-								}
-								Delay=0.5
-								Plus or Minus=0
-								Forget Trigger=0
 							}
 							Action=CAddCategoryAction
 							{
@@ -5496,8 +5562,8 @@ CLayerSaveData
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
-																						Modifier Description=
-																						Modification is permanent=0
+																						Modifier Description=Crypt line broken
+																						Modification is permanent=1
 																						Character to modify=Player#1-9#
 																						Modifiers=Array
 																						{
@@ -5509,7 +5575,7 @@ CLayerSaveData
 																									Constant Value=1
 																								}
 																								Modification amount is a percent=0
-																								Allow Accumulation=0
+																								Allow Accumulation=1
 																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
 																							}
 																						}
@@ -5576,8 +5642,8 @@ CLayerSaveData
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
-																						Modifier Description=
-																						Modification is permanent=0
+																						Modifier Description=Crypt line broken
+																						Modification is permanent=1
 																						Character to modify=Player#1-9#
 																						Modifiers=Array
 																						{
@@ -5589,7 +5655,7 @@ CLayerSaveData
 																									Constant Value=2
 																								}
 																								Modification amount is a percent=0
-																								Allow Accumulation=0
+																								Allow Accumulation=1
 																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
 																							}
 																						}
@@ -5665,8 +5731,8 @@ CLayerSaveData
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
-																						Modifier Description=
-																						Modification is permanent=0
+																						Modifier Description=Crypt line broken
+																						Modification is permanent=1
 																						Character to modify=Player#1-9#
 																						Modifiers=Array
 																						{
@@ -5678,7 +5744,7 @@ CLayerSaveData
 																									Constant Value=2
 																								}
 																								Modification amount is a percent=0
-																								Allow Accumulation=0
+																								Allow Accumulation=1
 																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
 																							}
 																						}
@@ -5745,8 +5811,8 @@ CLayerSaveData
 																					}
 																					Action=CAddCharacterModifierToCharacterAction
 																					{
-																						Modifier Description=
-																						Modification is permanent=0
+																						Modifier Description=Crypt line broken
+																						Modification is permanent=1
 																						Character to modify=Player#1-9#
 																						Modifiers=Array
 																						{
@@ -5758,7 +5824,7 @@ CLayerSaveData
 																									Constant Value=3
 																								}
 																								Modification amount is a percent=0
-																								Allow Accumulation=0
+																								Allow Accumulation=1
 																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
 																							}
 																						}
@@ -5842,8 +5908,8 @@ CLayerSaveData
 																		}
 																		Action=CAddCharacterModifierToCharacterAction
 																		{
-																			Modifier Description=
-																			Modification is permanent=0
+																			Modifier Description=Crypt line broken
+																			Modification is permanent=1
 																			Character to modify=Player#1-9#
 																			Modifiers=Array
 																			{
@@ -5855,7 +5921,7 @@ CLayerSaveData
 																						Constant Value=4
 																					}
 																					Modification amount is a percent=0
-																					Allow Accumulation=0
+																					Allow Accumulation=1
 																					Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
 																				}
 																			}
@@ -6048,7 +6114,7 @@ CLayerSaveData
 		{
 			Dynamic Properties=1
 			{
-				Experience Points=4000
+				Experience Points=9000
 			}
 			Name=Fixt The line broken XP
 			Child List=
@@ -6097,7 +6163,7 @@ CLayerSaveData
 		{
 			Dynamic Properties=1
 			{
-				Experience Points=2000
+				Experience Points=7000
 			}
 			Name=Fixt The line broken for the Bonecaller XP
 			Child List=
@@ -29588,9 +29654,22 @@ CLayerSaveData
 															Desired Minimum Count=1
 														}
 													}
-													Then=CTriggerRelayAction
+													Then=CIfAction
 													{
-														Relay Name=Fixt the line holds
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt the line holds
+														}
+														Else=
+														Return failure if the If failes=0
 													}
 													Else=
 													Return failure if the If failes=0
@@ -30291,9 +30370,22 @@ CLayerSaveData
 															Desired Minimum Count=1
 														}
 													}
-													Then=CTriggerRelayAction
+													Then=CIfAction
 													{
-														Relay Name=Fixt the line holds
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt the line holds
+														}
+														Else=
+														Return failure if the If failes=0
 													}
 													Else=
 													Return failure if the If failes=0
@@ -30994,9 +31086,22 @@ CLayerSaveData
 															Desired Minimum Count=1
 														}
 													}
-													Then=CTriggerRelayAction
+													Then=CIfAction
 													{
-														Relay Name=Fixt the line holds
+														If=CNotAction
+														{
+															Action=CCheckExistenceAction
+															{
+																Name To Check For=Fixt sworn to the Bonecaller
+																Desired Minimum Count=1
+															}
+														}
+														Then=CTriggerRelayAction
+														{
+															Relay Name=Fixt the line holds
+														}
+														Else=
+														Return failure if the If failes=0
 													}
 													Else=
 													Return failure if the If failes=0
@@ -34850,9 +34955,22 @@ CLayerSaveData
 													Desired Minimum Count=1
 												}
 											}
-											Then=CTriggerRelayAction
+											Then=CIfAction
 											{
-												Relay Name=Fixt the line holds
+												If=CNotAction
+												{
+													Action=CCheckExistenceAction
+													{
+														Name To Check For=Fixt sworn to the Bonecaller
+														Desired Minimum Count=1
+													}
+												}
+												Then=CTriggerRelayAction
+												{
+													Relay Name=Fixt the line holds
+												}
+												Else=
+												Return failure if the If failes=0
 											}
 											Else=
 											Return failure if the If failes=0
@@ -35192,9 +35310,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -35530,9 +35661,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -35675,9 +35819,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -35870,9 +36027,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -36015,9 +36185,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -36210,9 +36393,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -36355,9 +36551,22 @@ CLayerSaveData
 											Desired Minimum Count=1
 										}
 									}
-									Then=CTriggerRelayAction
+									Then=CIfAction
 									{
-										Relay Name=Fixt the line holds
+										If=CNotAction
+										{
+											Action=CCheckExistenceAction
+											{
+												Name To Check For=Fixt sworn to the Bonecaller
+												Desired Minimum Count=1
+											}
+										}
+										Then=CTriggerRelayAction
+										{
+											Relay Name=Fixt the line holds
+										}
+										Else=
+										Return failure if the If failes=0
 									}
 									Else=
 									Return failure if the If failes=0
@@ -82128,24 +82337,50 @@ CLayerSaveData
 														Name To Check For=Fixt sworn to the Bonecaller
 														Desired Minimum Count=1
 													}
-													Then=CMultipleActionsAction
+													Then=CIfAction
 													{
-														Action=Array
+														If=CNotAction
 														{
-															Item Count=2
-															Action=CGiveExperiencePointsToAllPlayersAction
+															Action=CCheckExistenceAction
 															{
-																Get XP Frome=Fixt The door broken for the Bonecaller XP
-																Experience Points To Add=1
-															}
-															Action=CPrintCombatTextAction
-															{
-																Text to print=The door is open. Your side of the Bonecaller's bargain is kept.
-																Character to show text to=Player1
-																Emphasize=1
-																Suppress Duplicates=0
+																Name To Check For=Fixt the horde's master
+																Desired Minimum Count=1
 															}
 														}
+														Then=CIfAction
+														{
+															If=CNotAction
+															{
+																Action=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt the Bonecaller's instrument
+																	Desired Minimum Count=1
+																}
+															}
+															Then=CMultipleActionsAction
+															{
+																Action=Array
+																{
+																	Item Count=2
+																	Action=CGiveExperiencePointsToAllPlayersAction
+																	{
+																		Get XP Frome=Fixt The door broken for the Bonecaller XP
+																		Experience Points To Add=1
+																	}
+																	Action=CPrintCombatTextAction
+																	{
+																		Text to print=The door is open. Your side of the Bonecaller's bargain is kept.
+																		Character to show text to=Player1
+																		Emphasize=1
+																		Suppress Duplicates=0
+																	}
+																}
+															}
+															Else=
+															Return failure if the If failes=0
+														}
+														Else=
+														Return failure if the If failes=0
 													}
 													Else=
 													Return failure if the If failes=0

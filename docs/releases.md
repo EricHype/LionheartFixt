@@ -167,6 +167,20 @@ QA rows keep their own sections in [`qa.md`](qa.md).
 Existing saves: the map changes need a save that has not entered the Doomed Plateau (and, for the tide's corridor lines,
 the Misc Crypts). Dialogue changes, the journal's finish and the garrison's welcome reach every save.
 
+### 0.99.67 - the crypt's bot QA fixes (built, not yet released)
+
+Five defects the overnight bot pass found in 0.99.66. `tools/build_crypt_qa66_fixes.py`, `QF1`-`QF6`.
+
+- **The dead go berserk now.** The oath's break set their targets and something reset them a moment later. The targets
+  are set again 2 and 6 seconds after the break, which is when the bot's probes saw the dead fight each other.
+- **The oath's break moves the tide one step, not two,** and reports it once.
+- **The instrument's ending records the instrument,** not the master's "by force", so the end slide is the right one.
+- **One payout for the door.** On the master or instrument route, Jehanne's death no longer pays the door's 5,000 XP
+  and line; the line break pays it instead, 9,000 for the master and 7,000 for the instrument.
+- **A sworn player no longer gets the garrison's hold** when the tide climbs back to +1.
+
+Existing saves: needs a save that has not entered the Doomed Plateau.
+
 ---
 
 ## 0.99.62 - the dead's auras keep the truce

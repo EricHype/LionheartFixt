@@ -6175,6 +6175,20 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
 
+## 0.99.67 - the crypt's bot QA fixes
+
+`tools/build_crypt_qa66_fixes.py` (QF). Five defects from the 0.99.66 overnight bot pass. Needs a save that has not
+entered the Doomed Plateau.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| QF1 | `beforefloor2`, the Plateau | Swear, strike the Bonecaller, kill it, watch for 10 seconds | The dead fight each other as well as you and the knights: the combat log shows one of the dead hitting another. Fixes OB3 |
+| QF2 | Same | Read the tide before and after the kill | One step only (-3 to -2), and *"The knights' line is giving ground."* once. Fixes OB2 |
+| QF3 | Same, the instrument route | Kill Jehanne and every knight | *"The line breaks... The Bonecaller owes you nothing."*, 7,000 XP, no door line, and `Fixt Crypt Line Broken` is 4 in the save |
+| QF4 | Same, the master route | Both captains dealt with, then kill Jehanne and every knight | One payout of 9,000 XP with the master's line; no *"The door is open..."* |
+| QF5 | Sworn, the tide pushed back to +1 | Walk onto the Plateau | No *"Knights come up from the rear of the keep..."* and no reserve knights. Fixes TI10 |
+| QF6 | **Regression.** Never sworn, the tide at +1 | Walk onto the Plateau | The hold line and the reserve knights, as before (TI9) |
+
 ## 0.99.66 - the oathbreaker
 
 `tools/build_crypt_oathbreaker.py` (OB). Swear to the Bonecaller, then strike it and kill it: the oath comes off, the
