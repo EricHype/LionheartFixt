@@ -6189,6 +6189,26 @@ entered the Doomed Plateau.
 | QF5 | Sworn, the tide pushed back to +1 | Walk onto the Plateau | No *"Knights come up from the rear of the keep..."* and no reserve knights. Fixes TI10 |
 | QF6 | **Regression.** Never sworn, the tide at +1 | Walk onto the Plateau | The hold line and the reserve knights, as before (TI9) |
 
+### The Slave Pits captives, penned, and the buyer
+
+`tools/build_slave_pits_buyer.py` (PY). **New game only**: every save holds the Slave Pits from the first minute.
+Leave the pits, come back through `From Slave Pit Exterior`.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| PY1 | The yard, by the slave wagon | Look | Five captives in a row between the wagon's cage and the fence north-east of it, none hidden by the cage or stuck in the fence. The buyer and his man stand at the pen's open end |
+| PY2 | Same | Click each captive | Each one's conversation opens. If one cannot be reached, note which spot |
+| PY3 | Same | Click the buyer first | *"I know that face. The one the spirit came out of..."*, then *"Bring me something worth the walk..."*. Clicking again gives only the second line |
+| PY4 | New game, sell before speaking to him | *"<Call the buyer over.>"* on a captive | His recognition line, *"<Go on.>"*, then his price; *"<Take the gold.>"* pays once, and the captive's last line ends *"The buyer's man takes the chain..."* |
+| PY5 | After PY4 | Watch | The captive and the buyer's man walk off toward the yard's entrance; the captive is gone, the man comes back to his post |
+| PY6 | While his man is out | Sell another | The price shows *"<He is waiting on his man.>"* in place of *"<Take the gold.>"*, and it leads to *"My man is still out..."*. Once he is back, the sale goes through |
+| PY7 | Barter 30 or more | Sell, choose *"<Haggle.>"* | His concession, then 950 / 250 / 95 instead of 750 / 200 / 75. Below Barter 30 the reply is not offered |
+| PY8 | Same | Free the far goblin (the one deepest in the pen) | He walks out past the others. If he is stuck, he is gone within 30 seconds anyway; note which |
+| PY9 | **The double payout.** Free a captive, then chase and click them as they walk | - | No conversation opens, and no second payout |
+| PY10 | Same | *"<Not today.>"* at his price | Nothing changes: no gold, no karma, the captive stays |
+| PY11 | Kill a Sylvant, then a goblin, by the reply | - | *"<Kill him quickly, before the priests can have him.>"*; karma -25 and -10. Don Alfonso's kill is still -100 and his slide reads killed |
+| PY12 | A character the Inquisition hunts | Come back to the pits | **The buyer is there**: gold is gold to him |
+
 ## 0.99.66 - the oathbreaker
 
 `tools/build_crypt_oathbreaker.py` (OB). Swear to the Bonecaller, then strike it and kill it: the oath comes off, the

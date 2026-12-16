@@ -181,6 +181,14 @@ Five defects the overnight bot pass found in 0.99.66. `tools/build_crypt_qa66_fi
 
 Existing saves: needs a save that has not entered the Doomed Plateau.
 
+**The Slave Pits captives, penned.** They stood on the opening's actor marks, two of them on the auction stage, with
+nothing holding them. They now stand together between the slave wagon's cage and its fence. The buyer is no longer the
+opening's silent scene actor but a mercenary the Inquisition uses. He knows you as the one the spirit came out of, names
+his price, and with Barter 30 can be haggled up a quarter. Gold is gold to him, so he is there for a character the
+Inquisition hunts too. His hired man walks each sold captive out of the yard; freed captives walk out on their own. A
+quick death is now the lesser sin for a Sylvant (-25 karma, selling is -100) or a goblin (-10, selling is -25).
+`tools/build_slave_pits_buyer.py`, `PY1`-`PY12`. New game only.
+
 ---
 
 ## 0.99.62 - the dead's auras keep the truce

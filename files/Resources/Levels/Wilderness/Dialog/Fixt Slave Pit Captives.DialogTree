@@ -12,7 +12,23 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=<Break the chain.> Go.
 Go to node ID=noble freed
-Custom Action=CMultipleActionsAction
+Custom Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Captive Noble Gone
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Character to get attributes from=Player1
+Then=
+Else=CMultipleActionsAction
 {
 Action=Array
 {
@@ -93,6 +109,7 @@ Expression Context=$Instigator
 }
 }
 }
+}
 Is Default Reply=1
 
 Requirement=!None
@@ -104,87 +121,36 @@ Name To Check For=Fixt Slave Buyer
 Desired Minimum Count=1
 }
 }
-Reply Text=<Call the Inquisition's buyer over.>
-Go to node ID=noble sold
-Custom Action=CMultipleActionsAction
+Reply Text=<Call the buyer over.>
+Go to node ID=
+Custom Action=CIfExpressionAction
 {
-Action=Array
+If Expression=CIsGreaterThan
 {
-Item Count=4
-Action=CForEachPlayerAction
+Operand1=CVariableDerivedCharacterAttribute
 {
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
 }
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Captive Noble Gone
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
 }
 }
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-}
-Action=CAddCharacterModifierToCharacterAction
+Character to get attributes from=Player1
+Then=CDisplayDialogTreeAction
 {
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=noble price
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
 {
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-75
-}
-Modification amount is a percent=0
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Karma
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CGiveMoneyAction
-{
-Give to=$instigator
-Value to give=750
-}
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
-}
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Noble Sold
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=noble buyer knows you
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
 }
 }
 
@@ -218,28 +184,226 @@ Go to node ID=
 Icon=Exit Icon
 ------------------------------------------------------------
 Node ID=noble freed
-Text=You have the word of a Cardona. That is worth more than you know. <He presses a hidden purse into your hand, and he is gone.>
+Text=You have the word of a Cardona. That is worth more than you know. <He presses a hidden purse into your hand, and he makes for the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Noble
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Noble
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Noble
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Noble
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=noble sold
-Text=You cannot. Do you know who I am? Do you know what they will do to--
+Text=You cannot. Do you know who I am? Do you know what they will do to me? <The buyer's man takes the chain and leads him toward the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Noble
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Noble
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Noble
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Noble
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
@@ -250,7 +414,23 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=<Break the chain.> Go.
 Go to node ID=sylvant1 freed
-Custom Action=CMultipleActionsAction
+Custom Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Captive Sylvant1 Gone
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Character to get attributes from=Player1
+Then=
+Else=CMultipleActionsAction
 {
 Action=Array
 {
@@ -304,6 +484,7 @@ Expression Context=$Instigator
 }
 }
 }
+}
 Is Default Reply=1
 
 Requirement=!None
@@ -315,70 +496,41 @@ Name To Check For=Fixt Slave Buyer
 Desired Minimum Count=1
 }
 }
-Reply Text=<Call the Inquisition's buyer over.>
-Go to node ID=sylvant1 sold
-Custom Action=CMultipleActionsAction
+Reply Text=<Call the buyer over.>
+Go to node ID=
+Custom Action=CIfExpressionAction
 {
-Action=Array
+If Expression=CIsGreaterThan
 {
-Item Count=3
-Action=CForEachPlayerAction
+Operand1=CVariableDerivedCharacterAttribute
 {
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
 }
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Captive Sylvant1 Gone
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
 }
 }
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-}
-Action=CAddCharacterModifierToCharacterAction
+Character to get attributes from=Player1
+Then=CDisplayDialogTreeAction
 {
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=sylvant1 price
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
 {
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-100
-}
-Modification amount is a percent=0
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Karma
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CGiveMoneyAction
-{
-Give to=$instigator
-Value to give=200
-}
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=sylvant1 buyer knows you
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
 }
 }
 
 Requirement=!None
-Reply Text=<Kill him where he stands.>
+Reply Text=<Kill him quickly, before the priests can have him.>
 Go to node ID=
 Custom Action=CActionDoDamage
 {
@@ -413,22 +565,220 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Sylvant 1
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Sylvant 1
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 1
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 1
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=sylvant1 sold
-Text=Of course. The Inquisition pays by the head, and it is always my kind.
+Text=Of course. The Inquisition pays by the head, and it is always my kind. <The buyer's man takes the chain and leads him toward the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Sylvant 1
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Sylvant 1
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 1
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 1
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
@@ -439,7 +789,23 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=<Break the chain.> Go.
 Go to node ID=sylvant2 freed
-Custom Action=CMultipleActionsAction
+Custom Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Captive Sylvant2 Gone
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Character to get attributes from=Player1
+Then=
+Else=CMultipleActionsAction
 {
 Action=Array
 {
@@ -493,6 +859,7 @@ Expression Context=$Instigator
 }
 }
 }
+}
 Is Default Reply=1
 
 Requirement=!None
@@ -504,70 +871,41 @@ Name To Check For=Fixt Slave Buyer
 Desired Minimum Count=1
 }
 }
-Reply Text=<Call the Inquisition's buyer over.>
-Go to node ID=sylvant2 sold
-Custom Action=CMultipleActionsAction
+Reply Text=<Call the buyer over.>
+Go to node ID=
+Custom Action=CIfExpressionAction
 {
-Action=Array
+If Expression=CIsGreaterThan
 {
-Item Count=3
-Action=CForEachPlayerAction
+Operand1=CVariableDerivedCharacterAttribute
 {
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
 }
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Captive Sylvant2 Gone
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
 }
 }
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-}
-Action=CAddCharacterModifierToCharacterAction
+Character to get attributes from=Player1
+Then=CDisplayDialogTreeAction
 {
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=sylvant2 price
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
 {
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-100
-}
-Modification amount is a percent=0
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Karma
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CGiveMoneyAction
-{
-Give to=$instigator
-Value to give=200
-}
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=sylvant2 buyer knows you
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
 }
 }
 
 Requirement=!None
-Reply Text=<Kill her where she stands.>
+Reply Text=<Kill her quickly, before the priests can have her.>
 Go to node ID=
 Custom Action=CActionDoDamage
 {
@@ -602,33 +940,247 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Sylvant 2
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Sylvant 2
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 2
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 2
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=sylvant2 sold
-Text=<She says nothing at all, and looks at you until you look away.>
+Text=<She says nothing at all, and looks at you until you look away.> <The buyer's man takes the chain and leads her toward the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Sylvant 2
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Sylvant 2
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 2
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Sylvant 2
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=goblin1 hello
-Text=Morsel, mind this chain of mine. I was told on brains I soon would dine. Now a priest has come to name my price. Break it, and I shall call you nice.
+Text=Morsel, mind this chain of mine. I was told on brains I soon would dine. Now a buyer comes to name my price. Break it, and I shall call you nice.
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=<Break the chain.> Go.
 Go to node ID=goblin1 freed
-Custom Action=CMultipleActionsAction
+Custom Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Captive Goblin1 Gone
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Character to get attributes from=Player1
+Then=
+Else=CMultipleActionsAction
 {
 Action=Array
 {
@@ -682,6 +1234,7 @@ Expression Context=$Instigator
 }
 }
 }
+}
 Is Default Reply=1
 
 Requirement=!None
@@ -693,70 +1246,41 @@ Name To Check For=Fixt Slave Buyer
 Desired Minimum Count=1
 }
 }
-Reply Text=<Call the Inquisition's buyer over.>
-Go to node ID=goblin1 sold
-Custom Action=CMultipleActionsAction
+Reply Text=<Call the buyer over.>
+Go to node ID=
+Custom Action=CIfExpressionAction
 {
-Action=Array
+If Expression=CIsGreaterThan
 {
-Item Count=3
-Action=CForEachPlayerAction
+Operand1=CVariableDerivedCharacterAttribute
 {
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
 }
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Captive Goblin1 Gone
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
 }
 }
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-}
-Action=CAddCharacterModifierToCharacterAction
+Character to get attributes from=Player1
+Then=CDisplayDialogTreeAction
 {
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=goblin1 price
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
 {
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-25
-}
-Modification amount is a percent=0
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Karma
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CGiveMoneyAction
-{
-Give to=$instigator
-Value to give=75
-}
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=goblin1 buyer knows you
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
 }
 }
 
 Requirement=!None
-Reply Text=<Kill him where he stands.>
+Reply Text=<Kill him quickly, before the priests can have him.>
 Go to node ID=
 Custom Action=CActionDoDamage
 {
@@ -791,22 +1315,220 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Goblin 1
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Goblin 1
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 1
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 1
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=goblin1 sold
-Text=The Holy Office has no taste. Such a fine brain, gone to waste.
+Text=The Holy Office has no taste. Such a fine brain, gone to waste. <The buyer's man takes the chain and leads him toward the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Goblin 1
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Goblin 1
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 1
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 1
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
@@ -817,7 +1539,23 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=<Break the chain.> Go.
 Go to node ID=goblin2 freed
-Custom Action=CMultipleActionsAction
+Custom Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Captive Goblin2 Gone
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
+}
+}
+Character to get attributes from=Player1
+Then=
+Else=CMultipleActionsAction
 {
 Action=Array
 {
@@ -871,6 +1609,7 @@ Expression Context=$Instigator
 }
 }
 }
+}
 Is Default Reply=1
 
 Requirement=!None
@@ -882,70 +1621,41 @@ Name To Check For=Fixt Slave Buyer
 Desired Minimum Count=1
 }
 }
-Reply Text=<Call the Inquisition's buyer over.>
-Go to node ID=goblin2 sold
-Custom Action=CMultipleActionsAction
+Reply Text=<Call the buyer over.>
+Go to node ID=
+Custom Action=CIfExpressionAction
 {
-Action=Array
+If Expression=CIsGreaterThan
 {
-Item Count=3
-Action=CForEachPlayerAction
+Operand1=CVariableDerivedCharacterAttribute
 {
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=1
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
 }
-Modification amount is a percent=0
-Allow Accumulation=0
-Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Captive Goblin2 Gone
+Operator=
+Operand2=CConstant
+{
+Constant Value=0
 }
 }
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-}
-Action=CAddCharacterModifierToCharacterAction
+Character to get attributes from=Player1
+Then=CDisplayDialogTreeAction
 {
-Modifier Description=
-Modification is permanent=0
-Character to modify=$Instigator
-Modifiers=Array
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=goblin2 price
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
 {
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-25
-}
-Modification amount is a percent=0
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Karma
-}
-}
-OPTIONAL Duration=
-Expression Context=$Instigator
-}
-Action=CGiveMoneyAction
-{
-Give to=$instigator
-Value to give=75
-}
+Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+Node ID=goblin2 buyer knows you
+Speaker=Fixt Slave Buyer
+Player Being Spoken To=$Instigator
 }
 }
 
 Requirement=!None
-Reply Text=<Kill him where he stands.>
+Reply Text=<Kill him quickly, before the priests can have him.>
 Go to node ID=
 Custom Action=CActionDoDamage
 {
@@ -980,22 +1690,220 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Goblin 2
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Goblin 2
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 2
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 2
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=goblin2 sold
-Text=Sold twice this year, for less each time. A falling price is the only crime.
+Text=Sold twice this year, for less each time. A falling price is the only crime. <The buyer's man takes the chain and leads him toward the gate.>
 Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=
 Go to node ID=
-Custom Action=CDeleteAction
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
 {
 Target Name=Fixt Captive Goblin 2
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAssignTemporaryTaskAction
+{
+Target=Fixt Captive Goblin 2
+Temporary Task AI=CGoToAI
+{
+Marked For Deletion=0
+Publisher=
+Destination=From Slave Pit Exterior
+Offset=0.000000,0.000000
+Starting Action=
+Finished=0
+Move Finished=0
+Failed Path=0
+Target Was Set By Goto AI=0
+Move Behavior=CEntityBehaviorMoveToPos
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+Idle Behavior=CEntityBehaviorIdle
+{
+Num Seconds=1
+Seconds Have Transitioned=0
+Override Fidget Options=
+Current Fidget Data=
+Time Until Next Fidget=0
+Fidgeting=0
+}
+Play Ratio=1
+Smooth Turning=0
+Do Path Finding=1
+Finished=1
+Failed Last Path=0
+Idle Begin Called=0
+Move To Rate=0
+CurTargetNormalX=0
+CurTargetNormalY=0
+Path Finding Params=CWayPointPath
+{
+Start Point=0,0
+End Point=0,0
+Length=0
+Max Dist To Travel=0
+Num Failed Paths=0
+Max Failed Paths=0
+Pos To Move Index=0
+Dist So Far=0
+Path=
+}
+Pos Moving From=0.000000,0.000000
+Final Dest=0.000000,0.000000
+Dest Radius=0
+Cur Dest Move To=0.000000,0.000000
+Last Neg Dist=0
+NumTimesLostGound=0
+Sequence=Walk
+Planed Path For=
+}
+Done action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 2
+}
+Run=0
+Make New Home=0
+Play Ratio=0
+Time To Try To Move=0
+Set Facing Angle=0
+Turn Sequence Name=Idle
+Facing Angle=CEntityBehaviorTurnToAngle
+{
+Old Stationary Flag=0
+Angle To Turn To=0
+Facing Backwards=0
+}
+Need to Call Start=1
+}
+Original AI Type=CSkeletonAI
+Completion Message to wait for=AI Done
+Suppress can't assign error=1
+}
+Action=CDelayAction
+{
+Next Action=CDeleteAction
+{
+Target Name=Fixt Captive Goblin 2
+}
+Delay=30
+Plus or Minus=0
+Forget Trigger=0
+}
+}
 }
 Is Default Reply=1
 }

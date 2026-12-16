@@ -87,6 +87,139 @@ CLayerSaveData
 	{
 		Level Part=CEntityBase
 		{
+			Name=Fixt Buyer's Man generator
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=1
+				Activity=CGeneratorAI
+				{
+					Marked For Deletion=0
+					Publisher=
+					Already Generated=0
+					Area=COvalGeneratorArea
+					{
+						Radius=11
+					}
+					Has Started Generating=0
+					Groups=Array
+					{
+						Item Count=1
+						Group=CGeneratorAIGroup
+						{
+							Max Party Mojo=40
+							Quantity to generate min=1
+							Quantity to generate max=1
+							Things to Generate=Array
+							{
+								Item Count=1
+								Thing to Generate=CSpawnableCannedEntity
+								{
+									Weight=1
+									Entity=Levels/Wilderness/Character Templates/Fixt Buyer's Man
+								}
+							}
+						}
+					}
+					New Name=Fixt Buyer's Man
+					Remove Default AIs=0
+					AIs to Add=Array
+					{
+						Item Count=0
+					}
+					Canned AIs to Add=Array
+					{
+						Item Count=0
+					}
+					After Action=
+					New Facing Angle=Any Direction
+					Angle Variation=0.785398
+				}
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Enemy Generator Spot
+			Position X=680
+			Position Y=1222
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt buyer's man post
+			Child List=
+			Visible=0
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=1
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Position Marker
+			Position X=680
+			Position Y=1222
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
+			Name=Fixt buyer's man away
+			Child List=
+			Visible=1
+			Collideable=1
+			Half Height=0
+			Full Height=1
+			Tries To Collide=0
+			Has Hit Points=0
+			Stationary=1
+			Active=0
+			Is Temporarily Excluded=0
+			Is Marked For Deletion=0
+			Activity=Array
+			{
+				Item Count=0
+			}
+			Category=
+			Team Number=Nutral
+			Used In=QuestMode
+			Current Target=
+			Publisher=
+			Model=Editor/Checker
+			Position X=680
+			Position Y=1192
+			Rendering Height=0
+			Rendering Height Float=0
+			Cur Sequence=Idle
+		}
+		Level Part=CEntityBase
+		{
 			Name=Fixt Captive generator
 			Child List=
 			Visible=0
@@ -187,8 +320,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=1248
-			Position Y=1288
+			Position X=740
+			Position Y=1271
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -295,8 +428,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=1075
-			Position Y=1216
+			Position X=774
+			Position Y=1286
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -403,8 +536,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=1376
-			Position Y=1200
+			Position X=807
+			Position Y=1301
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -511,8 +644,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=1412
-			Position Y=1206
+			Position X=841
+			Position Y=1316
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -619,8 +752,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=894
-			Position Y=1156
+			Position X=875
+			Position Y=1331
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -666,7 +799,7 @@ CLayerSaveData
 								Thing to Generate=CSpawnableCannedEntity
 								{
 									Weight=1
-									Entity=Levels/Start Game/Character Templates/Inquisitor Buying Player
+									Entity=Levels/Wilderness/Character Templates/Fixt Slave Buyer
 								}
 							}
 						}
@@ -675,7 +808,65 @@ CLayerSaveData
 					Remove Default AIs=0
 					AIs to Add=Array
 					{
-						Item Count=0
+						Item Count=1
+						AI=CAIInteractionSpecifier
+						{
+							Marked For Deletion=0
+							Publisher=
+							Trigger Only Once=0
+							Was Triggered=0
+							Auto-Flip Switch=1
+							Trigge Must Have HP=0
+							Triggered By Anything=0
+							Triggered By Players=1
+							Triggered By Player Friends=0
+							Triggered By Enemies=0
+							Triggered By Projectiles=0
+							Triggered By Companions=0
+							Triggered By Name=
+							Interaction Description=
+							Interaction Type=Interaction Specifiers/GetCloseThenTalk
+							Action=CIfExpressionAction
+							{
+								If Expression=CIsGreaterThan
+								{
+									Operand1=CVariableDerivedCharacterAttribute
+									{
+										Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Slave Buyer Met
+									}
+									Operator=
+									Operand2=CConstant
+									{
+										Constant Value=0
+									}
+								}
+								Character to get attributes from=Player1
+								Then=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+									Node ID=buyer hello
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+								Else=CDisplayDialogTreeAction
+								{
+									Dialog Tree File=Levels/Wilderness/Dialog/Fixt Slave Buyer
+									Node ID=buyer first
+									Speaker=$trigger
+									Player Being Spoken To=$Instigator
+								}
+							}
+							X Radius=100
+							Attacker Range Modifier=0
+							YX Ratio=0.712766
+							Highlight Self Time=0
+							Highlight Until Clicked=0
+							Is Locked=0
+							Allow Interact If Has Target=1
+							Lock Pick Adjustment=0
+							Inventory item to use as key=Inventory Items/!None
+							Is Bussy Talking=0
+						}
 					}
 					Canned AIs to Add=Array
 					{
@@ -692,8 +883,8 @@ CLayerSaveData
 			Current Target=
 			Publisher=
 			Model=Editor/Enemy Generator Spot
-			Position X=1304
-			Position Y=1276
+			Position X=705
+			Position Y=1240
 			Rendering Height=0
 			Rendering Height Float=0
 			Cur Sequence=Idle
@@ -26800,28 +26991,25 @@ CLayerSaveData
 											Delay Between Activations=0
 											Warp Behavior=
 										}
-										Action=CIfExpressionAction
+										Action=CMultipleActionsAction
 										{
-											If Expression=CIsGreaterThan
+											Action=Array
 											{
-												Operand1=CVariableDerivedCharacterAttribute
+												Item Count=2
+												Action=CActivateAction
 												{
-													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Inquisition Hostile
+													Target Name=Fixt Slave Buyer generator
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
 												}
-												Operator=
-												Operand2=CConstant
+												Action=CActivateAction
 												{
-													Constant Value=0
+													Target Name=Fixt Buyer's Man generator
+													Play Activate Sound=0
+													Delay Between Activations=0
+													Warp Behavior=
 												}
-											}
-											Character to get attributes from=Player1
-											Then=
-											Else=CActivateAction
-											{
-												Target Name=Fixt Slave Buyer generator
-												Play Activate Sound=0
-												Delay Between Activations=0
-												Warp Behavior=
 											}
 										}
 									}
