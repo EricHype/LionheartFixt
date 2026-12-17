@@ -201,85 +201,17 @@ Target Name=Fixt Captive Noble
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Noble
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Noble
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Noble
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -287,7 +219,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Noble
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -296,7 +228,7 @@ Forget Trigger=0
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=noble sold
-Text=You cannot. Do you know who I am? Do you know what they will do to me? <The buyer's man takes the chain and leads him toward the gate.>
+Text=You cannot. Do you know who I am? Do you know what they will do to me? <The buyer's man takes the chain and leads him away.>
 Should Have Voiceover=0
 
 Requirement=!None
@@ -313,85 +245,17 @@ Target Name=Fixt Captive Noble
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Noble
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Noble
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Noble
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -399,7 +263,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Noble
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -576,85 +440,17 @@ Target Name=Fixt Captive Sylvant 1
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Sylvant 1
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Sylvant 1
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Sylvant 1
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -662,7 +458,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Sylvant 1
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -671,7 +467,7 @@ Forget Trigger=0
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=sylvant1 sold
-Text=Of course. The Inquisition pays by the head, and it is always my kind. <The buyer's man takes the chain and leads him toward the gate.>
+Text=Of course. The Inquisition pays by the head, and it is always my kind. <The buyer's man takes the chain and leads him away.>
 Should Have Voiceover=0
 
 Requirement=!None
@@ -688,85 +484,17 @@ Target Name=Fixt Captive Sylvant 1
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Sylvant 1
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Sylvant 1
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Sylvant 1
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -774,7 +502,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Sylvant 1
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -951,85 +679,17 @@ Target Name=Fixt Captive Sylvant 2
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Sylvant 2
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Sylvant 2
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Sylvant 2
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1037,7 +697,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Sylvant 2
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -1046,7 +706,7 @@ Forget Trigger=0
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=sylvant2 sold
-Text=<She says nothing at all, and looks at you until you look away.> <The buyer's man takes the chain and leads her toward the gate.>
+Text=<She says nothing at all, and looks at you until you look away.> <The buyer's man takes the chain and leads her away.>
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1063,85 +723,17 @@ Target Name=Fixt Captive Sylvant 2
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Sylvant 2
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Sylvant 2
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Sylvant 2
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1149,7 +741,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Sylvant 2
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -1326,85 +918,17 @@ Target Name=Fixt Captive Goblin 1
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Goblin 1
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Goblin 1
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Goblin 1
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1412,7 +936,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Goblin 1
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -1421,7 +945,7 @@ Forget Trigger=0
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=goblin1 sold
-Text=The Holy Office has no taste. Such a fine brain, gone to waste. <The buyer's man takes the chain and leads him toward the gate.>
+Text=The Holy Office has no taste. Such a fine brain, gone to waste. <The buyer's man takes the chain and leads him away.>
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1438,85 +962,17 @@ Target Name=Fixt Captive Goblin 1
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Goblin 1
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Goblin 1
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Goblin 1
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1524,7 +980,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Goblin 1
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -1701,85 +1157,17 @@ Target Name=Fixt Captive Goblin 2
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Goblin 2
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Goblin 2
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Goblin 2
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1787,7 +1175,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Goblin 2
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }
@@ -1796,7 +1184,7 @@ Forget Trigger=0
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=goblin2 sold
-Text=Sold twice this year, for less each time. A falling price is the only crime. <The buyer's man takes the chain and leads him toward the gate.>
+Text=Sold twice this year, for less each time. A falling price is the only crime. <The buyer's man takes the chain and leads him away.>
 Should Have Voiceover=0
 
 Requirement=!None
@@ -1813,85 +1201,17 @@ Target Name=Fixt Captive Goblin 2
 AI=CAIInteractionSpecifier
 Delay Between Removes=0
 }
-Action=CAssignTemporaryTaskAction
+Action=CDelayAction
 {
-Target=Fixt Captive Goblin 2
-Temporary Task AI=CGoToAI
+Next Action=CFadeToOpacityAction
 {
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
+Opacity To Fade To=0
+Seconds To Fade=1.5
+Part To Fade=Fixt Captive Goblin 2
 }
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CDeleteAction
-{
-Target Name=Fixt Captive Goblin 2
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
 }
 Action=CDelayAction
 {
@@ -1899,7 +1219,7 @@ Next Action=CDeleteAction
 {
 Target Name=Fixt Captive Goblin 2
 }
-Delay=30
+Delay=3
 Plus or Minus=0
 Forget Trigger=0
 }

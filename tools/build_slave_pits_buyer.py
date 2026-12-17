@@ -16,15 +16,16 @@ the pen's mouth. Gold is gold to him, so he is there for every character, the hu
 them). The first time you deal with him, by a click or a sale, he says he knows you. A sale is his scene: he names a
 price, and with Barter 30 you can haggle it up about a quarter. Then the captive has their last word.
 
-**His hired hand** (`Fixt Buyer's Man`, the buyer's passive can on the slavers' thug model) stands beside him and walks
-each sold captive to the yard's entrance, then comes back. While he is out the buyer will not close another sale.
+**His hired hand** (`Fixt Buyer's Man`, the buyer's passive can on the slavers' thug model) stands beside him.
 
 **Mercy.** Killing a Sylvant or a goblin is now the lesser sin than selling them to the pyre: -25 karma for a Sylvant
 (selling is -100), -10 for a goblin (selling is -25). The reply says so. Don Alfonso is unchanged: his family pays.
 
-**They walk out.** A freed or sold captive walks to the yard's entrance (`From Slave Pit Exterior`) and is removed
-there, or after 30 seconds if the path fails. Their talk click goes as they start walking, and every payout checks the
-captive's Gone flag, so nobody is freed or sold twice (0.97.0's instant delete made that impossible; a walk does not).
+**They fade out.** A freed or sold captive loses their talk click, fades over a second and a half, and is removed, as
+vanilla's goblin at the Woodcutter's daughter leaves. Every payout checks the captive's Gone flag, so nobody is freed or
+sold twice. A walk out was built and playtested first (2026-12-17) and dropped: the CGoToAI task was taken (a missing
+destination ran its Done at once) but with a real one neither the captive nor the hand ever moved, by any destination,
+sequence or delay tried.
 
 New game only, as 0.97.0: the Slave Pits are in every save from the first minute. The dialogue reaches any save, but
 there is nobody in an old save to speak it. A tree naming its own file hangs the loader, and so do two trees naming
@@ -39,12 +40,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lhbuild
-from lhbuild import B, CR, FX, activate, deactivate, balanced, delay, exists, multi
+from lhbuild import B, CR, FX, activate, balanced, multi
 from build_shrine_druids import parts
 from build_shrine_repairs import register
-from build_crypt_front import name_of, set_xy, not_
+from build_crypt_front import name_of, set_xy
 from build_crossroads_standard import forget_specifier
-from build_montserrat_speakers_approach import darsh_walk
 from build_inquisition_slides import VARS, flag, var_if, write_var
 from build_inquisition_turns import HOSTILE
 from build_slave_pens import MAP, TREE, TREE_PATH, GEN, BUYER, FOLDER, CAPTIVES, SOLD, gone_var, karma, pay
@@ -54,8 +54,6 @@ CAN = FOLDER + "Fixt Slave Buyer"
 HAND = "Fixt Buyer's Man"
 HAND_CAN = FOLDER + "Fixt Buyer's Man"
 HAND_MODEL = "Characters/Monsters/Thugs/Thug03Mace"
-HAND_POST = "Fixt buyer's man post"
-AWAY = "Fixt buyer's man away"
 MET = VARS + "Fixt Slave Buyer Met"
 EXIT = "From Slave Pit Exterior"
 BUYER_TREE_PATH = "Levels/Wilderness/Dialog/Fixt Slave Buyer"
@@ -89,12 +87,11 @@ CONCEDE = {
     "goblin": "<He spits.> Ninety-five. For a goblin. I must be getting old.",
 }
 HELLO = "Bring me something worth the walk. I pay on the spot, and I never ask where it came from."
-BUSY = "<He nods toward the gate.> My man is still out with the last one. Wait."
 OLD_GOBLIN = "Now a priest has come to name my price."
 NEW_GOBLIN = "Now a buyer comes to name my price."
 LINE_FIXES = [("and he is gone.>", "and he makes for the gate.>"),
               ("Do you know what they will do to--", "Do you know what they will do to me?")]
-for s in [KNOWS, HELLO, BUSY, NEW_GOBLIN, HAGGLE_SYLVANT_HIM] + list(PRICE.values()) + list(HAGGLE.values()) + list(CONCEDE.values()):
+for s in [KNOWS, HELLO, NEW_GOBLIN, HAGGLE_SYLVANT_HIM] + list(PRICE.values()) + list(HAGGLE.values()) + list(CONCEDE.values()):
     assert "--" not in s and chr(8212) not in s
 
 
@@ -126,21 +123,6 @@ def last_word(key):
     return ("CUseCannedActionAction", [("Canned Object", canned_path(key))])
 
 
-def walk(name, dest, done):
-    """Darsh's walk-off task to a named marker, with `done` (raw action text) run on arrival."""
-    t = darsh_walk()
-    t = re.sub(r"(\n\s*)Target=Darsh\r", lambda m: m.group(1) + "Target=" + name + chr(13), t)
-    assert t.count("Destination=Companion goto spot for deletion" + CR) == 1
-    t = t.replace("Destination=Companion goto spot for deletion", "Destination=" + dest)
-    a = t.index("Done action=CDeleteAction")
-    t = t[:a] + "Done action=" + done.rstrip(CR) + t[balanced(t, a):]
-    t = t.replace("Suppress can't assign error=0", "Suppress can't assign error=1")
-    assert t.count("Sequence=Run" + CR) == 1
-    t = t.replace("Sequence=Run" + CR, "Sequence=Walk" + CR)
-    assert "Darsh" not in t and "Original AI Type=CSkeletonAI" in t
-    return re.sub(r"\r\n\t+", CR, re.sub(r"[\t ]*Object ID=[^\r\n]*\r\n", "", t)) + CR
-
-
 def raw_multi(items):
     return ("CMultipleActionsAction" + CR + "{" + CR + "Action=Array" + CR + "{" + CR + "Item Count=" + str(len(items)) + CR +
             "".join("Action=" + i.rstrip(CR) + CR for i in items) + "}" + CR + "}" + CR)
@@ -151,17 +133,11 @@ def raw_delay(secs, nxt):
             "Plus or Minus=0" + CR + "Forget Trigger=0" + CR + "}" + CR)
 
 
-def walk_off(name):
-    """A freed or sold captive: no more talk, walk to the yard's entrance, removed there or after 30 s."""
-    gone = B(*("CDeleteAction", [("Target Name", name)]))
-    return raw_multi([B(*forget_specifier(name)), walk(name, EXIT, gone), raw_delay("30", gone)])
-
-
-def escort():
-    """The hired hand walks to the yard's entrance and back to his post. Out for 45 s at most, if a path fails."""
-    back = walk(HAND, HAND_POST, B(*multi([("CSendAIDoneMessage", [("Target", "$Trigger")]), deactivate(AWAY)])))
-    out = walk(HAND, EXIT, raw_multi([B(*("CSendAIDoneMessage", [("Target", "$Trigger")])), raw_delay("0.5", back)]))
-    return raw_multi([B(*activate(AWAY)), out, raw_delay("45", B(*deactivate(AWAY)))])
+def fade_out(name):
+    """A freed or sold captive: no more talk, a fade once the line has closed, then gone."""
+    fade = ("CFadeToOpacityAction", [("Opacity To Fade To", "0"), ("Seconds To Fade", "1.5"), ("Part To Fade", name)])
+    gone = ("CDeleteAction", [("Target Name", name)])
+    return raw_multi([B(*forget_specifier(name)), raw_delay("1", B(*fade)), raw_delay("3", B(*gone))])
 
 
 def sold_actions(key, gold=None):
@@ -172,12 +148,8 @@ def sold_actions(key, gold=None):
 
 def sale(key, gold=None):
     """Paid once: the whole sale is skipped if the captive is already gone."""
-    inner = raw_multi([B(*a) for a in sold_actions(key, gold)] + [B(*last_word(key)), escort()])
+    inner = raw_multi([B(*a) for a in sold_actions(key, gold)] + [B(*last_word(key))])
     return B(*var_if(gone_var(key), "", "@@")).replace("Else=@@", "Else=" + inner.rstrip(CR))
-
-
-def action_expr(action):
-    return "CActionExpression" + CR + "{" + CR + "Action=" + B(*action) + "}" + CR
 
 
 # ---------------------------------------------------------------- the cans
@@ -250,16 +222,16 @@ def build_trees():
             old = "Reply Text=<Kill %s where %s stands.>" % (him(key), "she" if him(key) == "her" else "he")
             r = t.index(old + CR, h)
             t = t[:r] + "Reply Text=<Kill %s quickly, before the priests can have %s.>" % (him(key), him(key)) + t[r + len(old):]
-        # freed and sold: walk out instead of vanishing
+        # freed and sold: fade out instead of vanishing
         for end in ("freed", "sold"):
             i = t.index("Node ID=" + key + " " + end + CR)
             gone = "Custom Action=CDeleteAction" + CR + "{" + CR + "Target Name=" + name + CR + "}" + CR
             j = t.index(gone, i)
             assert j - i < 600
-            t = t[:j] + "Custom Action=" + walk_off(name) + t[j + len(gone):]
+            t = t[:j] + "Custom Action=" + fade_out(name) + t[j + len(gone):]
         i = t.index("Node ID=" + key + " sold" + CR + "Text=")
         k = t.index(CR, i + len("Node ID=" + key + " sold" + CR))
-        t = t[:k] + " <The buyer's man takes the chain and leads %s toward the gate.>" % him(key) + t[k:]
+        t = t[:k] + " <The buyer's man takes the chain and leads %s away.>" % him(key) + t[k:]
     assert t.count(OLD_GOBLIN) == 1
     t = t.replace(OLD_GOBLIN, NEW_GOBLIN)
     for old, new in LINE_FIXES:
@@ -268,12 +240,9 @@ def build_trees():
     assert t.count(CR) == t.count("\n") and TREE_PATH not in t and "--" not in t.replace("-" * 60, "")
     (FX / TREE).write_bytes(t.encode("latin-1"))
 
-    here = action_expr(not_(exists(AWAY)))
-    out = action_expr(exists(AWAY))
     nodes = [
         lhbuild.node("buyer first", KNOWS + " " + HELLO, [{"text": "<Leave.>", "icon": "Exit Icon", "action": flag(MET), "default": True}]),
         lhbuild.node("buyer hello", HELLO, [{"text": "<Leave.>", "icon": "Exit Icon", "default": True}]),
-        lhbuild.node("buyer busy", BUSY, [{"text": "<Leave.>", "icon": "Exit Icon", "default": True}]),
     ]
     raws = {}
 
@@ -288,13 +257,11 @@ def build_trees():
         haggle = HAGGLE_SYLVANT_HIM if key == "sylvant1" else HAGGLE[k]
         nodes.append(lhbuild.node(key + " buyer knows you", KNOWS, [{"text": "<Go on.>", "go": key + " price", "action": flag(MET), "default": True}]))
         nodes.append(lhbuild.node(key + " price", PRICE[k], [
-            {"creq": here, "text": "<Take the gold.>", "action": raw(sale(key)), "default": True},
-            {"req": HAGGLE_REQ, "creq": here, "text": haggle, "go": key + " haggled", "icon": "Barter Skill Icon"},
-            {"creq": out, "text": "<He is waiting on his man.>", "go": "buyer busy"},
+            {"text": "<Take the gold.>", "action": raw(sale(key)), "default": True},
+            {"req": HAGGLE_REQ, "text": haggle, "go": key + " haggled", "icon": "Barter Skill Icon"},
             {"text": "<Not today.>", "icon": "Exit Icon"}]))
         nodes.append(lhbuild.node(key + " haggled", CONCEDE[k], [
-            {"creq": here, "text": "<Take the gold.>", "action": raw(sale(key, HAGGLED[k])), "default": True},
-            {"creq": out, "text": "<He is waiting on his man.>", "go": "buyer busy"},
+            {"text": "<Take the gold.>", "action": raw(sale(key, HAGGLED[k])), "default": True},
             {"text": "<Not today.>", "icon": "Exit Icon"}]))
     b = lhbuild.tree("Slave Buyer", nodes)
     for ph, text in raws.items():
@@ -335,9 +302,7 @@ def build_map():
     e = balanced(z, c)
     assert HOSTILE.split("/")[-1] in z[c:e] and z[c:e].count("Target Name=") == 1
     z = z[:c] + B(*multi([activate(BUYER + " generator"), activate(HAND + " generator")])).rstrip(CR) + z[e:]
-    z = lhbuild.add_parts(z, [lhbuild.generator(HAND + " generator", "0", HAND_CAN, HAND, "", HAND_SPOT[0], HAND_SPOT[1]),
-                              lhbuild.marker(HAND_POST, HAND_SPOT[0], HAND_SPOT[1]),
-                              lhbuild.checker(AWAY, HAND_SPOT[0], HAND_SPOT[1] - 30)])
+    z = lhbuild.add_parts(z, [lhbuild.generator(HAND + " generator", "0", HAND_CAN, HAND, "", HAND_SPOT[0], HAND_SPOT[1])])
     lhbuild.write_map(MAP, z)
     register([MAP])
     return 1

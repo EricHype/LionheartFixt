@@ -47,16 +47,6 @@ Go to node ID=
 Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
-Node ID=buyer busy
-Text=<He nods toward the gate.> My man is still out with the last one. Wait.
-Should Have Voiceover=0
-
-Requirement=!None
-Reply Text=<Leave.>
-Go to node ID=
-Icon=Exit Icon
-Is Default Reply=1
-------------------------------------------------------------
 Node ID=noble buyer knows you
 Text=<He looks at you for a long moment.> I know that face. The one the spirit came out of. You cost me a fat purse that night. No matter. You carry a sword now, and I have a living to make. Gold is gold.
 Should Have Voiceover=0
@@ -93,17 +83,6 @@ Text=A Cardona. The priests will call him a heretic, his family will call it a r
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -126,7 +105,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=6
+Item Count=5
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -205,246 +184,15 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Noble Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
 
 Requirement=Barter moreequal 30
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Haggle.> His family will pay ten times that to whoever holds him. You know it, and so do I.
 Go to node ID=noble haggled
 Icon=Barter Skill Icon
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -456,17 +204,6 @@ Text=<He laughs.> You learned something on that stage. Nine hundred and fifty, a
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -489,7 +226,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=6
+Item Count=5
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -568,230 +305,10 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Noble Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -834,17 +351,6 @@ Text=Tainted. The priests take those by the head and never ask a second question
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -867,7 +373,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -924,246 +430,15 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Sylvant1 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
 
 Requirement=Barter moreequal 30
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Haggle.> A Sylvant with the fire still in his blood. The priests will pay you double for the show.
 Go to node ID=sylvant1 haggled
 Icon=Barter Skill Icon
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -1175,17 +450,6 @@ Text=<He shrugs.> Two hundred and fifty. Do not make a habit of it.
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -1208,7 +472,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -1265,230 +529,10 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Sylvant1 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -1531,17 +575,6 @@ Text=Tainted. The priests take those by the head and never ask a second question
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -1564,7 +597,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -1621,246 +654,15 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Sylvant2 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
 
 Requirement=Barter moreequal 30
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Haggle.> A Sylvant with the fire still in her blood. The priests will pay you double for the show.
 Go to node ID=sylvant2 haggled
 Icon=Barter Skill Icon
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -1872,17 +674,6 @@ Text=<He shrugs.> Two hundred and fifty. Do not make a habit of it.
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -1905,7 +696,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -1962,230 +753,10 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Sylvant2 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -2228,17 +799,6 @@ Text=A goblin. The priests burn them for practice. Seventy-five, and that is gen
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -2261,7 +821,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -2318,246 +878,15 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Goblin1 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
 
 Requirement=Barter moreequal 30
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Haggle.> Seventy-five buys a goblin. This one talks. The priests will want to hear it.
 Go to node ID=goblin1 haggled
 Icon=Barter Skill Icon
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -2569,17 +898,6 @@ Text=<He spits.> Ninety-five. For a goblin. I must be getting old.
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -2602,7 +920,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -2659,230 +977,10 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Goblin1 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -2925,17 +1023,6 @@ Text=A goblin. The priests burn them for practice. Seventy-five, and that is gen
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -2958,7 +1045,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -3015,246 +1102,15 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Goblin2 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
 
 Requirement=Barter moreequal 30
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Haggle.> Seventy-five buys a goblin. This one talks. The priests will want to hear it.
 Go to node ID=goblin2 haggled
 Icon=Barter Skill Icon
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>
@@ -3266,17 +1122,6 @@ Text=<He spits.> Ninety-five. For a goblin. I must be getting old.
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CNotAction
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-}
 Reply Text=<Take the gold.>
 Go to node ID=
 Custom Action=CIfExpressionAction
@@ -3299,7 +1144,7 @@ Else=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=5
+Item Count=4
 Action=CForEachPlayerAction
 {
 Action=CAddCharacterModifierToCharacterAction
@@ -3356,230 +1201,10 @@ Action=CUseCannedActionAction
 {
 Canned Object=Common Objects and Scripts/Fixt Captive Goblin2 Sold
 }
-Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=3
-Action=CActivateAction
-{
-Target Name=Fixt buyer's man away
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
-Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=From Slave Pit Exterior
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDelayAction
-{
-Next Action=CAssignTemporaryTaskAction
-{
-Target=Fixt Buyer's Man
-Temporary Task AI=CGoToAI
-{
-Marked For Deletion=0
-Publisher=
-Destination=Fixt buyer's man post
-Offset=0.000000,0.000000
-Starting Action=
-Finished=0
-Move Finished=0
-Failed Path=0
-Target Was Set By Goto AI=0
-Move Behavior=CEntityBehaviorMoveToPos
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-Idle Behavior=CEntityBehaviorIdle
-{
-Num Seconds=1
-Seconds Have Transitioned=0
-Override Fidget Options=
-Current Fidget Data=
-Time Until Next Fidget=0
-Fidgeting=0
-}
-Play Ratio=1
-Smooth Turning=0
-Do Path Finding=1
-Finished=1
-Failed Last Path=0
-Idle Begin Called=0
-Move To Rate=0
-CurTargetNormalX=0
-CurTargetNormalY=0
-Path Finding Params=CWayPointPath
-{
-Start Point=0,0
-End Point=0,0
-Length=0
-Max Dist To Travel=0
-Num Failed Paths=0
-Max Failed Paths=0
-Pos To Move Index=0
-Dist So Far=0
-Path=
-}
-Pos Moving From=0.000000,0.000000
-Final Dest=0.000000,0.000000
-Dest Radius=0
-Cur Dest Move To=0.000000,0.000000
-Last Neg Dist=0
-NumTimesLostGound=0
-Sequence=Walk
-Planed Path For=
-}
-Done action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=2
-Action=CSendAIDoneMessage
-{
-Target=$Trigger
-}
-Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Delay=0.5
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
-Run=0
-Make New Home=0
-Play Ratio=0
-Time To Try To Move=0
-Set Facing Angle=0
-Turn Sequence Name=Idle
-Facing Angle=CEntityBehaviorTurnToAngle
-{
-Old Stationary Flag=0
-Angle To Turn To=0
-Facing Backwards=0
-}
-Need to Call Start=1
-}
-Original AI Type=CSkeletonAI
-Completion Message to wait for=AI Done
-Suppress can't assign error=1
-}
-Action=CDelayAction
-{
-Next Action=CDeactivateAction
-{
-Target Name=Fixt buyer's man away
-}
-Delay=45
-Plus or Minus=0
-Forget Trigger=0
-}
-}
-}
 }
 }
 }
 Is Default Reply=1
-
-Requirement=!None
-Custom Requirement=CActionExpression
-{
-Action=CCheckExistenceAction
-{
-Name To Check For=Fixt buyer's man away
-Desired Minimum Count=1
-}
-}
-Reply Text=<He is waiting on his man.>
-Go to node ID=buyer busy
 
 Requirement=!None
 Reply Text=<Not today.>

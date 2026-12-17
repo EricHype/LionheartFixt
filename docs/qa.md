@@ -6196,15 +6196,15 @@ Leave the pits, come back through `From Slave Pit Exterior`.
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| PY1 | The yard, by the slave wagon | Look | Five captives in a row between the wagon's cage and the fence north-east of it, none hidden by the cage or stuck in the fence. The buyer and his man stand at the pen's open end |
+| PY1 | The yard, by the slave wagon | Look | Five captives in a row between the wagon's cage and the fence north-east of it, none hidden by the cage or stuck in the fence. The buyer and his man stand at the pen's open end. **PASSED** on a new game (bot, 2026-12-17) |
 | PY2 | Same | Click each captive | Each one's conversation opens. If one cannot be reached, note which spot |
 | PY3 | Same | Click the buyer first | *"I know that face. The one the spirit came out of..."*, then *"Bring me something worth the walk..."*. Clicking again gives only the second line |
-| PY4 | New game, sell before speaking to him | *"<Call the buyer over.>"* on a captive | His recognition line, *"<Go on.>"*, then his price; *"<Take the gold.>"* pays once, and the captive's last line ends *"The buyer's man takes the chain..."* |
-| PY5 | After PY4 | Watch | The captive and the buyer's man walk off toward the yard's entrance; the captive is gone, the man comes back to his post |
-| PY6 | While his man is out | Sell another | The price shows *"<He is waiting on his man.>"* in place of *"<Take the gold.>"*, and it leads to *"My man is still out..."*. Once he is back, the sale goes through |
+| PY4 | New game, sell before speaking to him | *"<Call the buyer over.>"* on a captive | His recognition line, *"<Go on.>"*, then his price; *"<Take the gold.>"* pays once, and the captive's last line ends *"The buyer's man takes the chain and leads him away."* Recognition, price and last line **PASSED** in play (bot, 2026-12-17); the gold is not yet checked |
+| PY5 | After PY4 | Watch | About a second after the line closes the captive fades out and is gone; the buyer's man stays at his post |
+| PY6 | Straight after PY5 | Sell another | The sale goes through at once: there is no wait between sales |
 | PY7 | Barter 30 or more | Sell, choose *"<Haggle.>"* | His concession, then 950 / 250 / 95 instead of 750 / 200 / 75. Below Barter 30 the reply is not offered |
-| PY8 | Same | Free the far goblin (the one deepest in the pen) | He walks out past the others. If he is stuck, he is gone within 30 seconds anyway; note which |
-| PY9 | **The double payout.** Free a captive, then chase and click them as they walk | - | No conversation opens, and no second payout |
+| PY8 | Same | Free the far goblin (the one deepest in the pen) | He fades out where he stands, like the others |
+| PY9 | **The double payout.** Free a captive, then click them as they fade | - | No conversation opens, and no second payout |
 | PY10 | Same | *"<Not today.>"* at his price | Nothing changes: no gold, no karma, the captive stays |
 | PY11 | Kill a Sylvant, then a goblin, by the reply | - | *"<Kill him quickly, before the priests can have him.>"*; karma -25 and -10. Don Alfonso's kill is still -100 and his slide reads killed |
 | PY12 | A character the Inquisition hunts | Come back to the pits | **The buyer is there**: gold is gold to him |
