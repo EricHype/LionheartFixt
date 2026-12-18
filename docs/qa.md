@@ -6199,8 +6199,8 @@ Leave the pits, come back through `From Slave Pit Exterior`.
 | PY1 | The yard, by the slave wagon | Look | Five captives in a row between the wagon's cage and the fence north-east of it, none hidden by the cage or stuck in the fence. The buyer and his man stand at the pen's open end. **PASSED** on a new game (bot, 2026-12-17) |
 | PY2 | Same | Click each captive | Each one's conversation opens. If one cannot be reached, note which spot |
 | PY3 | Same | Click the buyer first | *"I know that face. The one the spirit came out of..."*, then *"Bring me something worth the walk..."*. Clicking again gives only the second line |
-| PY4 | New game, sell before speaking to him | *"<Call the buyer over.>"* on a captive | His recognition line, *"<Go on.>"*, then his price; *"<Take the gold.>"* pays once, and the captive's last line ends *"The buyer's man takes the chain and leads him away."* Recognition, price and last line **PASSED** in play (bot, 2026-12-17); the gold is not yet checked |
-| PY5 | After PY4 | Watch | About a second after the line closes the captive fades out and is gone; the buyer's man stays at his post |
+| PY4 | New game, sell before speaking to him | *"<Call the buyer over.>"* on a captive | His recognition line, *"<Go on.>"*, then his price; *"<Take the gold.>"* pays once, and the captive's last line ends *"The buyer's man takes the chain and leads him away."* **PASSED** in play (bot, 2026-12-17): the gold went 0 to 200, paid once |
+| PY5 | After PY4 | Watch | About a second after the line closes the captive fades out and is gone; the buyer's man stays at his post. **PASSED** (bot, 2026-12-17): visible at 1.7 s, gone at 2.9 s, the man did not move |
 | PY6 | Straight after PY5 | Sell another | The sale goes through at once: there is no wait between sales |
 | PY7 | Barter 30 or more | Sell, choose *"<Haggle.>"* | His concession, then 950 / 250 / 95 instead of 750 / 200 / 75. Below Barter 30 the reply is not offered |
 | PY8 | Same | Free the far goblin (the one deepest in the pen) | He fades out where he stands, like the others |
