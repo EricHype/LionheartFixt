@@ -1,0 +1,159 @@
+CDialogTree
+{
+Name=Revenant Sergeant
+Portrait=!None
+Should Have Voiceovers=0
+Default Canceled Node Action=
+------------------------------------------------------------
+Node ID=110 the sergeant
+Text=This one has kept its rank. It moves its section with its off hand -- two fingers and they wheel -- and it has not once looked at you, because you are not yet the problem.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=111 the sergeant rallies
+Text=It whistles through the hole where its jaw was. As the dull whistle echoes, every undead in earshot turns towards you. You are the problem now.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=112 the sergeant fixates
+Text=It drops the hand signals. Whatever held the rank together has finally gone out of it, and it comes for you alone, straight through its own dead.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=400 the sergeant challenged
+Text=<The Revenant Sergeant turns its skull towards you and does not lower its blade.> The Bonecaller says you lead now. The Bonecaller says a great many things. I have held this section for two hundred years, and a living hand does not take it by being pointed at me.
+Should Have Voiceover=0
+
+Requirement=CH 9+
+Reply Text=Your section dies at that line every night and gets up every morning. I am the first thing in two hundred years that can end it. Kneel.
+Go to node ID=401 the sergeant yields
+Custom Action=CActivateAction
+{
+Target Name=Fixt Sergeant knelt
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+
+Requirement=Speech moreequal 100
+Reply Text=You know a soldier's sums. Their dead stay dead. Yours get up. Which side of that do you want to be on when it ends?
+Go to node ID=401 the sergeant yields
+Custom Action=CActivateAction
+{
+Target Name=Fixt Sergeant knelt
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+
+Requirement=!None
+Reply Text=Then I will put you on your knees.
+Go to node ID=402 the sergeant draws
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Sergeant is dueling
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant duel
+}
+}
+}
+Icon=Fight Icon
+
+Requirement=!None
+Reply Text=Not yet.
+Go to node ID=
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=401 the sergeant yields
+Text=<It is quiet for a long moment. Then the blade goes down, point first, into the shale.> Two hundred years, and nobody ever put it to me like that. Say what I am to be.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Hold your section. Fight the knights for me.
+Go to node ID=406 the sergeant bound
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant bound
+}
+Is Default Reply=1
+
+Requirement=!None
+Reply Text=No. You end here.
+Go to node ID=407 the sergeant stands
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant destroyed
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+------------------------------------------------------------
+Node ID=402 the sergeant draws
+Text=Good. That, I understand. <It whistles once, and the dead around it step back to give you room.>
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=405 the sergeant kneels
+Text=<The Sergeant goes down on one knee in the shale, its blade across its thighs.> Enough. You have the arm for it. Say what I am to be.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Hold your section. Fight the knights for me.
+Go to node ID=406 the sergeant bound
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant bound
+}
+Is Default Reply=1
+
+Requirement=!None
+Reply Text=No. You end here.
+Go to node ID=407 the sergeant stands
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant destroyed
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+------------------------------------------------------------
+Node ID=406 the sergeant bound
+Text=Then the section is yours, and so am I. Point us at the knights.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=407 the sergeant stands
+Text=<It gets back to its feet and raises the blade.> Then do it properly.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=408 the sergeant answers
+Text=The section holds. Point, and we go.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=430 not ours
+Text=You are the Bonecaller's, not ours. Go and do what you were sold for.
+Should Have Voiceover=0
+}

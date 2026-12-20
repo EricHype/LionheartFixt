@@ -370,6 +370,23 @@ can only ever reach a corpse -- vanilla does install specifiers from death scrip
 but every one names a different object (a chest, two doors, a map), never the dying entity.
 `validate.py` A0.18 gates the self-targeting case.
 
+### A corpse has its own click, and a name broadcast strips it
+
+At death the engine gives every corpse a specifier of type `GetCloseThenFightWhenDead`, described in its own data
+as "allows dead entities to still be interactable. (for spells on the dead)", `X Radius=30`. 1,255 of 1,260 corpses
+in one save carry it; Absorb Spirit aims through it. A corpse keeps its spawn name, its `CAIInventory`, its profile and
+any `CHandleMessageAI`. Nothing in a name broadcast skips the dead: the resolver (`0x41e8e0`) knows `$touching`,
+`$trigger`, `$instigator`, `$target(...)`, `$caster`, `$instigatorcaster`, `$triggercaster` and `Name#1-#5` ranges, and
+the plain lookup (`0x62bc00`) returns every part of that name with no alive test. No action renames a creature (198
+action classes; only `CSetCharacterDisplayNameAction`). So a `CRemoveAIAction` of `CAIInteractionSpecifier` on a shared
+name takes the corpse click away. The fix is at the click: check `Corpse` on `$trigger` and put the corpse click back
+(`tools/build_crypt_corpse_click_068.py`). A balloon node runs no action (trees have reply actions only), so a dialogue
+file cannot repair a corpse already broken in a save.
+
+**`CTeleportAction` moves the player only.** Vanilla uses it 6 times, every one on `$Instigator` (the player) to a map
+and location. Pointed at a creature (`Who To Switch=Bonecaller Herald`, `New Location=Player1`, same map), the bot's
+next save had no `Player1` in the layer and the screen went black. To put a creature somewhere, spawn it there.
+
 ## Skills, spells and the skill window
 
 **A branch needs a real `Maximum Value` or its spells are not drawn at all.** Of 92 vanilla skills, `Maximum Value` is 300 eighty times, 5700 eleven times and 100 once, and `Amount To Increase Value By With Each Upgrade` is 1 eighty-six times; **neither field is ever 0**. A branch built with a maximum of 0, to make it unspendable, renders itself and nothing under it. All 21 vanilla branches are `Normal` at `-300/300` with upgrade 1. A negative spell value is no obstacle: a branch reading 1 still draws its spells at -23, -48 and -88.

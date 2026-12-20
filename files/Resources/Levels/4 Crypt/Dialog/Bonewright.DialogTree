@@ -1,0 +1,144 @@
+CDialogTree
+{
+Name=Bonewright
+Portrait=!None
+Should Have Voiceovers=0
+Default Canceled Node Action=
+------------------------------------------------------------
+Node ID=100 the bonewright
+Text=The Bonewright stops on the shale, and behind you the fallen begin to sit up. It is not raising them from anywhere. It is raising them from here, from what is already on this ground, and it will go on doing it while it stands.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=101 the bonewright falls
+Text=The Bonewright falls, and the dead it raised fall with it. For the first time since you came up here, nothing new is getting to its feet.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=420 the bonewright challenged
+Text=<The Bonewright does not stop working. Behind it, something half-made pulls itself up out of the shale.> You raise them too. I can smell it on you. But I raise them here, from this ground, and the ground has never once asked me whom I follow.
+Should Have Voiceover=0
+
+Requirement=Tribal 80+
+Reply Text=<Reach into the ground beside it and raise one of its fallen yourself.> Ask it now.
+Go to node ID=421 the bonewright yields
+Custom Action=CActivateAction
+{
+Target Name=Fixt Bonewright knelt
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+
+Requirement=!None
+Reply Text=Then I will take this ground from you.
+Go to node ID=422 the bonewright rises
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CActivateAction
+{
+Target Name=Fixt Bonewright is dueling
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright duel
+}
+}
+}
+Icon=Fight Icon
+
+Requirement=!None
+Reply Text=Not yet.
+Go to node ID=
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=421 the bonewright yields
+Text=<The half-made thing turns its head away from the Bonewright, towards you, and waits.> It answers you before it answers me. Then I am yours, or I am nothing. Choose.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Raise them for me.
+Go to node ID=426 the bonewright bound
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright bound
+}
+Is Default Reply=1
+
+Requirement=!None
+Reply Text=No. You end here, and they end with you.
+Go to node ID=427 the bonewright stands
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright destroyed
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+------------------------------------------------------------
+Node ID=422 the bonewright rises
+Text=Then take it. <It straightens, and the half-made things around it settle back into the shale to watch.>
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=425 the bonewright kneels
+Text=<The Bonewright sinks down among its own fallen and stops.> The ground is still mine, for a little while. Say what I am to be.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Raise them for me.
+Go to node ID=426 the bonewright bound
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright bound
+}
+Is Default Reply=1
+
+Requirement=!None
+Reply Text=No. You end here, and they end with you.
+Go to node ID=427 the bonewright stands
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright destroyed
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+------------------------------------------------------------
+Node ID=426 the bonewright bound
+Text=Then I raise them for you. There is a great deal of ground between here and that door.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=427 the bonewright stands
+Text=<It stands up out of its fallen.> Then they come down with me.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=428 the bonewright answers
+Text=Every one that falls, I raise for you.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=430 not ours
+Text=You are the Bonecaller's, not ours. Go and do what you were sold for.
+Should Have Voiceover=0
+}

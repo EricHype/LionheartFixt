@@ -1,0 +1,116 @@
+CCannedObject
+{
+	Object=CDelayAction
+	{
+		Next Action=CMultipleActionsAction
+		{
+			Action=Array
+			{
+				Item Count=2
+				Action=CRemoveAIAction
+				{
+					Target Name=Bonecaller
+					AI=CAIInteractionSpecifier
+					Delay Between Removes=0
+				}
+				Action=CAddAIAction
+				{
+					Target Name=Bonecaller
+					AI=CAIInteractionSpecifier
+					{
+						Marked For Deletion=0
+						Publisher=
+						Trigger Only Once=0
+						Was Triggered=0
+						Auto-Flip Switch=1
+						Trigge Must Have HP=0
+						Triggered By Anything=0
+						Triggered By Players=1
+						Triggered By Player Friends=0
+						Triggered By Enemies=0
+						Triggered By Projectiles=0
+						Triggered By Name=
+						Interaction Description=
+						Interaction Type=Interaction Specifiers/GetCloseThenTalk
+						Action=CIfAction
+						{
+							If=CCheckCategoryAction
+							{
+								Target Name=$trigger
+								Category to check for=Corpse
+							}
+							Then=CMultipleActionsAction
+							{
+								Action=Array
+								{
+									Item Count=2
+									Action=CRemoveAIAction
+									{
+										Target Name=$trigger
+										AI=CAIInteractionSpecifier
+										Delay Between Removes=0
+									}
+									Action=CAddAIAction
+									{
+										Target Name=$trigger
+										AI=CAIInteractionSpecifier
+										{
+											Marked For Deletion=0
+											Publisher=
+											Trigger Only Once=0
+											Was Triggered=0
+											Auto-Flip Switch=1
+											Trigge Must Have HP=0
+											Triggered By Anything=0
+											Triggered By Players=1
+											Triggered By Player Friends=0
+											Triggered By Enemies=0
+											Triggered By Projectiles=0
+											Triggered By Name=
+											Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+											Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+											Action=
+											X Radius=30
+											Attacker Range Modifier=0
+											YX Ratio=0.712766
+											Highlight Self Time=0
+											Highlight Until Clicked=0
+											Is Locked=0
+											Allow Interact If Has Target=1
+											Lock Pick Adjustment=0
+											Inventory item to use as key=Inventory Items/!None
+											Is Bussy Talking=0
+										}
+										Delay Between Adds=0
+									}
+								}
+							}
+							Else=CDisplayDialogTreeAction
+							{
+								Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+								Node ID=28 the oath kept
+								Speaker=$trigger
+								Player Being Spoken To=$Instigator
+							}
+							Return failure if the If failes=0
+						}
+						X Radius=50
+						Attacker Range Modifier=0
+						YX Ratio=0.712766
+						Highlight Self Time=0
+						Highlight Until Clicked=0
+						Is Locked=0
+						Allow Interact If Has Target=1
+						Lock Pick Adjustment=0
+						Inventory item to use as key=Inventory Items/!None
+						Is Bussy Talking=0
+					}
+					Delay Between Adds=0
+				}
+			}
+		}
+		Delay=1
+		Plus or Minus=0
+		Forget Trigger=0
+	}
+}

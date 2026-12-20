@@ -66,7 +66,8 @@ class Captain:
     def __init__(self, short, name, gen, nodes):
         self.short, self.name, self.gen = short, name, gen
         self.challenge, self.yields, self.duel_line, self.kneels, self.bound_line, self.destroy_line, self.answers = nodes
-        self.duel, self.knelt, self.bound, self.dealt = ("Fixt %s %s" % (short, s) for s in ("duel", "knelt", "bound", "dealt with"))
+        # the checkers. "duel" and "bound" once shared their relays' names, so an existence check found the relay (0.99.68)
+        self.duel, self.knelt, self.bound, self.dealt = ("Fixt %s %s" % (short, s) for s in ("is dueling", "knelt", "is bound", "dealt with"))
 
 
 SERGEANT = Captain("Sergeant", "Revenant Sergeant", "Fixt Sergeant generator",

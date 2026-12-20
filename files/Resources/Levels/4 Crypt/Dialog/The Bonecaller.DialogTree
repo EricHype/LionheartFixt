@@ -1,0 +1,1173 @@
+CDialogTree
+{
+Name=Bonecaller
+Portrait=!None
+Should Have Voiceovers=0
+Default Canceled Node Action=
+------------------------------------------------------------
+Node ID=1 the bonecaller
+Text=A living guest. How rare. The knights have not killed you, and I have not troubled to. Speak. I have time. You do not.
+Should Have Voiceover=0
+
+Requirement=Wielder IS
+Reply Text=Something rides behind my eyes. It says you are bound too.
+Go to node ID=10 bound
+
+Requirement=General Divine Skills moreequal 80
+Reply Text=I have unpicked bindings on lesser dead. Yours is still knotted.
+Go to node ID=10 bound
+Icon=Attribute Icon
+
+Requirement=Speech moreequal 80
+Reply Text=Who gave your order? Do they still live to lift it?
+Go to node ID=10 bound
+Icon=Speach Skill Icon
+
+Requirement=Inquisitor NOT
+Reply Text=You want something. Say it.
+Go to node ID=15 the offer
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+Reply Text=I raise the dead too. You will follow me.
+Go to node ID=25 the new hand
+
+Requirement=!None
+Custom Requirement=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Reply Text=I have come back.
+Go to node ID=28 the oath kept
+
+Requirement=Inquisitor IS
+Reply Text=The Holy Office has a writ for every dead thing on this hill.
+Go to node ID=27 the church
+
+Requirement=!None
+Reply Text=What are you?
+Go to node ID=5 the answer
+
+Requirement=!None
+Reply Text=I have nothing to say to the dead.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonecaller fights
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=5 the answer
+Text=The Bonecaller. Everything that falls on this hill rises for me. The knights cut it down. I raise it again. They grow old. I do not.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Why keep doing it?
+Go to node ID=1 the bonecaller
+
+Requirement=!None
+Reply Text=Because you were told to.
+Go to node ID=10 bound
+
+Requirement=!None
+Reply Text=Enough talk.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonecaller fights
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=10 bound
+Text=You see the chain. Few have. A hand long since dust set me on the spear behind that door. Its order still pulls. That is an insult, and I keep a long account of insults.
+Should Have Voiceover=0
+
+Requirement=Speech moreequal 110
+Reply Text=The hand is gone. Its order died with it. Take your will back.
+Go to node ID=20 stands down
+Icon=Speach Skill Icon
+
+Requirement=General Divine Skills moreequal 80
+Reply Text=It is a knot, not a chain. Hold still and I will cut it.
+Go to node ID=20 stands down
+Icon=Attribute Icon
+
+Requirement=Karma LESS 600
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Inquisitor NOT
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+Reply Text=Keep your order. I will open the door, and you will owe me.
+Go to node ID=21 the bargain
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Faction/Wielder IS
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CHasPerkExpression
+{
+Perks To Check For=Array
+{
+Item Count=1
+Perk To Check For=Perks/!Event Title Perks/Necromancer
+}
+}
+}
+}
+Reply Text=Your order says take the spear. Change one word. Keep.
+Go to node ID=26 keep it
+
+Requirement=!None
+Reply Text=Then you die with it.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonecaller fights
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=15 the offer
+Text=My terms, then. Open the knights' door. My dead will part for you while you walk this hill. Refuse, and you will walk it among them.
+Should Have Voiceover=0
+
+Requirement=Karma LESS 600
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Reply Text=Keep your order, then. I will open the door, and you will owe me.
+Go to node ID=21 the bargain
+
+Requirement=!None
+Reply Text=There may be another way. Let me see what binds you.
+Go to node ID=10 bound
+
+Requirement=!None
+Reply Text=No.
+Go to node ID=16 then go
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce ends
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=16 then go
+Text=As you wish. I will not hold them back again.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=20 stands down
+Text=Gone. After two centuries. No hand commands me now. The knights first. The rest of this hill after, and then whatever lies beneath it.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then go to war.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=6
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce ends
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Talked the Bonecaller Down XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Scripted Custom 2,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Enemy
+}
+Action=CActivateAction
+{
+Target Name=Fixt Bonecaller has turned
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=21 the bargain
+Text=Owe? I owe nothing to a thing that will be dust in fifty years. But open the door, and the spear is mine, and you may leave this hill alive. Consider it a courtesy.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then follow me.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=11
+Action=CActivateAction
+{
+Target Name=Fixt the Bonecaller's instrument
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt the instrument's task
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Joan is a companion
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=Joan leaves party and attacks player
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-3
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Bonecaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Sworn to the Bonecaller XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Player Friend,Scripted Custom 1,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Scripted Custom 2
+}
+Action=CActivateAction
+{
+Target Name=Fixt sworn to the Bonecaller
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=25 the new hand
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. And two of my captains will not take you on my word: the Sergeant holds the north, the Bonewright the ground past her pillars. Make each of them answer to you, and then we will see about that door.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then follow me.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=12
+Action=CActivateAction
+{
+Target Name=Fixt the horde's master
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt the master's task
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Master of the Bonecaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Joan is a companion
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=Joan leaves party and attacks player
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-3
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Bonecaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Sworn to the Bonecaller XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Player Friend,Scripted Custom 1,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Scripted Custom 2
+}
+Action=CActivateAction
+{
+Target Name=Fixt sworn to the Bonecaller
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=26 keep it
+Text=Keep. One word, and two centuries change. The spear stays where it lies. The knights may guard their door. The hill is mine.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then keep it well.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt the hill goes quiet
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt The order rewritten XP
+Experience Points To Add=1
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=The hill is quiet
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+}
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=27 the church
+Text=A church court. The last thing they judged on this hill still burns in the keep. Serve your writ, then. You may burn beside her.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then the writ is served.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonecaller fights
+}
+Action=CGoToCombatAction
+{
+Enemy Name=$Trigger
+}
+}
+}
+Icon=Fight Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=28 the oath kept
+Text=You again. The line still stands, and my dead are waiting on you. Go and break it.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I am going.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=2
+}
+}
+Character to get attributes from=Player1
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CMultiply
+{
+Operand1=CConstant
+{
+Constant Value=3
+}
+Operator=
+Operand2=CSubtract
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=Player1
+}
+Action=CIfExpressionAction
+{
+If Expression=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=2
+}
+}
+Character to get attributes from=Player1
+Then=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Master of the Bonecaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CSubtract
+{
+Operand1=CConstant
+{
+Constant Value=1
+}
+Operator=
+Operand2=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=Player1
+}
+Else=
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Bonecaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CSubtract
+{
+Operand1=CConstant
+{
+Constant Value=1
+}
+Operator=
+Operand2=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=Player1
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Else=
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt the horde's master
+Desired Minimum Count=1
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt undead truce
+Desired Minimum Count=1
+}
+Then=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt captains mended
+Desired Minimum Count=1
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Then=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Sergeant answers
+}
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+Then=CDelayAction
+{
+Next Action=CTriggerRelayAction
+{
+Relay Name=Fixt Bonewright answers
+}
+Delay=1
+Plus or Minus=0
+Forget Trigger=0
+}
+Else=
+Return failure if the If failes=0
+}
+}
+}
+Else=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Then=CIfAction
+{
+If=CIsAliveAction
+{
+Name To Check For=Revenant Sergeant
+Desired Minimum Count=1
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CRemoveAIAction
+{
+Target Name=Revenant Sergeant
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAddAIAction
+{
+Target Name=Revenant Sergeant
+AI=CAIInteractionSpecifier
+{
+Marked For Deletion=0
+Publisher=
+Trigger Only Once=0
+Was Triggered=0
+Auto-Flip Switch=1
+Trigge Must Have HP=0
+Triggered By Anything=0
+Triggered By Players=1
+Triggered By Player Friends=0
+Triggered By Enemies=0
+Triggered By Projectiles=0
+Triggered By Name=
+Interaction Description=
+Interaction Type=Interaction Specifiers/GetCloseThenTalk
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant knelt
+Desired Minimum Count=1
+}
+Then=CDisplayDialogTreeAction
+{
+Dialog Tree File=Levels/4 Crypt/Dialog/Revenant Sergeant
+Node ID=405 the sergeant kneels
+Speaker=$trigger
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
+{
+Dialog Tree File=Levels/4 Crypt/Dialog/Revenant Sergeant
+Node ID=400 the sergeant challenged
+Speaker=$trigger
+Player Being Spoken To=$Instigator
+}
+Return failure if the If failes=0
+}
+X Radius=50
+Attacker Range Modifier=0
+YX Ratio=0.712766
+Highlight Self Time=0
+Highlight Until Clicked=0
+Is Locked=0
+Allow Interact If Has Target=1
+Lock Pick Adjustment=0
+Inventory item to use as key=Inventory Items/!None
+Is Bussy Talking=0
+}
+Delay Between Adds=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+Then=CIfAction
+{
+If=CIsAliveAction
+{
+Name To Check For=Bonewright
+Desired Minimum Count=1
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CRemoveAIAction
+{
+Target Name=Bonewright
+AI=CAIInteractionSpecifier
+Delay Between Removes=0
+}
+Action=CAddAIAction
+{
+Target Name=Bonewright
+AI=CAIInteractionSpecifier
+{
+Marked For Deletion=0
+Publisher=
+Trigger Only Once=0
+Was Triggered=0
+Auto-Flip Switch=1
+Trigge Must Have HP=0
+Triggered By Anything=0
+Triggered By Players=1
+Triggered By Player Friends=0
+Triggered By Enemies=0
+Triggered By Projectiles=0
+Triggered By Name=
+Interaction Description=
+Interaction Type=Interaction Specifiers/GetCloseThenTalk
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright knelt
+Desired Minimum Count=1
+}
+Then=CDisplayDialogTreeAction
+{
+Dialog Tree File=Levels/4 Crypt/Dialog/Bonewright
+Node ID=425 the bonewright kneels
+Speaker=$trigger
+Player Being Spoken To=$Instigator
+}
+Else=CDisplayDialogTreeAction
+{
+Dialog Tree File=Levels/4 Crypt/Dialog/Bonewright
+Node ID=420 the bonewright challenged
+Speaker=$trigger
+Player Being Spoken To=$Instigator
+}
+Return failure if the If failes=0
+}
+X Radius=50
+Attacker Range Modifier=0
+YX Ratio=0.712766
+Highlight Self Time=0
+Highlight Until Clicked=0
+Is Locked=0
+Allow Interact If Has Target=1
+Lock Pick Adjustment=0
+Inventory item to use as key=Inventory Items/!None
+Is Bussy Talking=0
+}
+Delay Between Adds=0
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+Else=
+Return failure if the If failes=0
+}
+}
+}
+Return failure if the If failes=0
+}
+Else=
+Return failure if the If failes=0
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Fixt the line broken
+Desired Minimum Count=1
+}
+Then=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Line Broken
+}
+Else=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+Return failure if the If failes=0
+}
+}
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=29 the line broken
+Text=The line is broken. My dead go through the door, and nothing on this hill is waiting on you now. Go.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then I am done here.
+Go to node ID=
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=120 the bonecaller calls
+Text=You. Breathing one. Come here. I have an offer, and I will not make it twice.
+Should Have Voiceover=0
+}

@@ -5500,6 +5500,11 @@ Act 3, Montaillou. Needs a **Knight of Saladin** who has not yet spoken to the B
 | RG5 | Repeat RG2 as a sylvant, a feralkin and a demokin | - | The introduction is offered on all four openings, including the untainted one, which offers no order introduction at all in vanilla |
 | RG6 | As a Knight of Saladin, never speak to the Bishop, and use the guard repeatedly | - | The warm welcome every time. The cost is only paid if you introduce yourself |
 | RG7 | As a **Templar** or an **Inquisitor**, do RG2 | - | Their own introductions, unchanged, and no register entry |
+| CC1 | Corpses on the Plateau, then the truce begins (the herald in a fight, or the oath) | Click a corpse once, then cast Absorb Spirit on it | The first click does nothing; the spell then takes the corpse. Bot, 2026-12-19, twice: 20 corpses had the talk click after the truce began; one click put the corpse click (`GetCloseThenFightWhenDead`) back. The spell itself is not tested |
+| CC2 | Same, after the truce ends or breaks | Same | Same. Bot, 2026-12-19, twice: not restored, but the player never reached the corpse either time; inconclusive |
+| CC3 | **Regression.** Under the truce | Click a living dead, a captain, the Bonecaller | Their lines and challenges, as before |
+| HF1 | `beforefloor2`, leave the arrival door any way | Watch the scene start | A flash beside you, *"Bone-light flares..."*, and the offer about 1.5 seconds later with the herald a step or two away. Bot, 2026-12-19, teleported into each: ring 7 mid-fight (8 second wait, offer at 11 s, 35 from the player), ring 6 mid-fight (11 s, 48), Misc Crypt 4 calm (3 s, 10), Ante Chamber gate mid-fight (11 s, 21). One herald each time, Enemy removed, no targets, its click; the follow-up line plays after "I will hear him." |
+| HF2 | **Negative.** Same, in a fight, and at the Ante Chamber gate's narrow approach | Watch the scene | One herald, inside the walls, not an enemy: nobody attacks him and he attacks nobody until you answer |
 | RG8 | Carrying no order, talk to the Bishop | - | His vanilla openings, unchanged |
 | RG9 | After RG3, check the Bishop's other business still works -- the witch, the mayor, the gem | - | All unchanged. The register is a flag, not a gate |
 | TB1 | As a **Knight Templar** with 150+ gold, eat in the Montaillou tavern and let the Cathar toughs start on you | - | The line *"I'm not a priest, nor are they my friends"* is **absent** |
@@ -6174,6 +6179,42 @@ list is frozen on first visit. The speech itself is a dialogue edit and works on
 | HH57 | Finish the game, HH51's, then an outsider who never reached him | - | `donated`, then `broken` |
 | HH58 | Finish the game, HH55's, member and outsider. Then one who served the cult | - | `dark sede` and `broken sede`. The cult slide is `inherited` only here, and `contested` when Raphael lives |
 | HH59 | Finish the slavers, by force and by talk, and be knighted by Javier | - | The Templar theme starts under *"I am proud to bestow upon you the title of Knight"* on every route, and the game's music returns normally afterwards |
+
+## 0.99.68 - the crypt, played
+
+From the user's 0.99.67 playthrough. BC: `build_crypt_captains_068.py` and `build_crypt_bonecaller_068.py`. HQ and KT: `build_crypt_tide_kills_068.py`.
+RG: `build_relic_guard_hostile.py`. Map rows need a save that has not entered the Doomed Plateau.
+
+| # | Where | Steps | Pass |
+|---|---|---|---|
+| BC1 | Necromancer, the Plateau | Swear, then click the Bonecaller again | Node 28; no second oath offered. **PASSED** (bot, 2026-12-19, `beforefloor2`): one oath, then a click gives node 28 with one reply; Sworn 1, Master 1, tide -3 |
+| BC2 | Not a Necromancer | Swear (the bargain), click again | Node 28 |
+| BC3 | Master, a fresh Plateau, under the truce | Click the Revenant Sergeant, then the Bonewright | Each one's challenge opens (about a second after the dead's lines), under the captain's own name. **PASSED** for the challenge (bot, 2026-12-19): the Sergeant's 4 replies and the Bonewright's 3, each under its own name |
+| BC3a | Same | Bind a captain | Its own bound line (408 / 428) on every click after |
+| BC3b | Same | Duel a captain to 25% | The kneel choice; cancel it and a click reopens it |
+| BC3c | Same | Bind one, destroy the other, kill Jehanne and every knight | The "one of each" ending |
+| BC4 | Any | Talk to the Bonecaller, meet the herald, hear the dead | Each shows its own name, never "The Crypt Captains". Bonecaller, Herald of the Bonecaller, Revenant Sergeant and Bonewright **PASSED** (bot screenshots, 2026-12-19); the dead's barks not seen |
+| BC5 | `afterlance`, or any save sworn twice | *"I have come back."*, then leave | Sworn 1, Master 1, the tide 3 higher, and the standing line prints. **PASSED** (bot, 2026-12-19): 2 / 2 / -6 became 1 / 1 / -3. That first talk still names "The Crypt Captains" (the old tree), as expected |
+| BC6 | Same, after BC5 | Click each captain | The challenge opens; dealing with both and with Jehanne dead breaks the line. The Sergeant's challenge **PASSED** on `afterlance` (bot); the Bonewright's click hit Fernand, so not seen there; the line break not played |
+| BC9 | After the line breaks | Click the Bonecaller | `29 the line broken` |
+| BC7 | Sworn | Strike and kill the Bonecaller | Sworn is 0 in the save |
+| BC8 | **Regression.** Never sworn, under the truce | Click a captain | The dead's lines, as before |
+| HQ1 | With companions fighting the dead | Cross the ring round the door | The herald comes within about 8 seconds. The herald came on the bot's walk west (2026-12-19); whether the companions were fighting is not known |
+| HQ2 | Same | Keep hitting the dead yourself | The herald waits until 8 seconds in the oval; a companion's blows alone do not hold it |
+| HQ3 | Sworn, or holding the writ | Stand 10 seconds in a herald oval | No herald |
+| KT1 | Sworn | Wipe out one knight group | The tide moves 1 toward the dead, once, with the standing line |
+| KT2 | Sworn | Kill Jehanne | The tide moves 2; `Fixt Jehanne Fallen` is 1 in the save |
+| KT3 | Never sworn, or an oathbreaker | Wipe out a group, kill Jehanne | The tide does not move; `Fixt Jehanne Fallen` is still 1 |
+| KT4 | Sworn (tide -3) | Kill more knights | The tide keeps falling below -3 (floor -10) and the line keeps printing |
+| KT5 | The line slips (a corridor opened) | Then shut the other two and walk back on | Only the slip's own step; TI7's recovery still reaches +1 |
+| KT6 | **Regression** | Rerun QF5, QF6 and TI7 | As before |
+| RG1 | Sworn, the Burial Chamber | Walk in from the Ante Chamber | Only *"Out of my way, or I'll kill you twice."*. **PASSED** (bot, 2026-12-19, sworn): one reply, and the fight began |
+| RG2 | Same | Click a guard again | Only the fight reply |
+| RG3 | Never sworn, Jehanne killed | Enter the Burial Chamber | Only the fight reply |
+| RG4 | The line broken | Enter | Only the fight reply |
+| RG5 | Oathbreaker, Jehanne alive | Enter | All three replies; *"I mean no harm"* reaches the join offer |
+| RG6 | **Regression.** Never sworn, Jehanne alive | Enter, *"I will leave. Goodbye."* | The talk ends peacefully, as in vanilla. **PASSED** for the replies (bot, 2026-12-19, truce accepted, never sworn): all three offered |
+| RG7 | `afterlance` (sworn twice) | Enter | Only the fight reply |
 
 ## 0.99.67 - the crypt's bot QA fixes
 

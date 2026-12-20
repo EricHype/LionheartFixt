@@ -142,6 +142,53 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## 0.99.68 - the crypt, played (built, not yet released)
+
+From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in this order after every other crypt builder:
+`tools/build_relic_guard_hostile.py`, `tools/build_crypt_tide_kills_068.py`, `tools/build_crypt_captains_068.py`,
+`tools/build_crypt_bonecaller_068.py` (it rebuilds the per-speaker trees from `The Crypt Captains`), then
+`tools/build_crypt_corpse_click_068.py` and `tools/build_herald_flash_068.py` (last).
+
+- **One oath.** Clicking the Bonecaller always reopened his first node, and the oath could be sworn again: twice gave
+  Sworn 2, Master 2 and the tide -6. The oath replies now need Sworn below 1, and after swearing his click opens
+  `28 the oath kept`. A save that swore twice is repaired there: *"I have come back."* puts Sworn and Master back to 1,
+  the tide up 3 per extra oath, and gives the captains their challenge.
+- **The captains answer.** A defect since 0.99.64: each captain's duel marker and duel relay shared one name (and the
+  same for "bound"), so the check that gives the master the challenge ("no duel under way") always found the relay and
+  never gave it. The markers are now `Fixt <captain> is dueling` and `is bound`, and `build_crypt_master.py` uses the new
+  names. The challenge comes a second after the truce's click, so it replaces it. A fresh-context review caught that the
+  first fix (taking the captains out of the truce's lists) misread this and would have let a click attack them.
+- **The Bonecaller after the line.** Breaking the line moves his click to `29 the line broken`.
+- **Each speaker has a name.** The dialog box prints the tree's name, and the Bonecaller, the herald, both captains and
+  every dead bark shared `The Crypt Captains`. Five trees now: The Bonecaller, Herald of the Bonecaller, Revenant
+  Sergeant, Bonewright and The Plateau Dead. The old tree stays for saved maps.
+- **The oath's break clears it.** Sworn is set to 0 instead of lowered by 1, so a double oath cannot leave an
+  oathbreaker sworn.
+- **The herald comes.** Its calm gate counted every hit by companions and summons, so a party in a fight never let it
+  out. Only the player's own blows and spells count now, and 8 seconds in a herald oval brings it regardless.
+- **The herald appears before you.** In play it never walked: rings 6 and 7 shared a spawn spot it could not path out
+  of, so the offer opened with the speaker 430 units off. Now it is made beside you, the way vanilla makes a summons,
+  with the Raise Undead effect: *"Bone-light flares, and one of the dead stands before you, an empty hand raised."*
+  The offer opens 1.5 seconds later. The 12 ovals' herald spawners and meeting markers are gone.
+- **Kills move the tide, for a sworn player.** Each knight group wiped out moves the line 1 toward the dead, Jehanne's
+  death 2, with the standing line; floor -10. The slip's own pain kills do not count, or the line could never recover.
+  Jehanne's death sets `Fixt Jehanne Fallen` whoever killed her.
+- **The relic guards fight a hostile player.** Sworn and not an oathbreaker, the line broken, or Jehanne fallen: the
+  Burial Chamber guards offer only *"Out of my way, or I'll kill you twice."*
+- **Corpses can be absorbed again.** At death the engine gives every corpse its own click, `GetCloseThenFightWhenDead`,
+  which Absorb Spirit and the other spells on the dead aim through. The truce's broadcasts strip every click from
+  everything named `Plateau Dead` and add a talk or fight click, corpses included, so a corpse talked and could not be
+  absorbed. The engine cannot skip the dead in a broadcast (Ghidra), so each of the truce's 211 talk and fight clicks
+  now checks whether the clicked one is a corpse and, if so, puts the corpse click back: one wasted click, then the
+  spells work. Corpses already broken in a save stay as they are.
+
+Existing saves: the dialogue changes (one oath, the repair, the relic guards) reach every save. On a Plateau entered
+before this, the repair sets the captains' challenge itself; that save's line still reads every master ending as "both
+bound", and a cancelled kneel answers with the bound line. The herald, the tide on
+kills, the captains' truce fix and the new speaker names need a save that has not entered the Doomed Plateau.
+
+---
+
 ## 0.99.67 - the Slave Pits captives
 
 The Slave Pits captives penned and given a buyer, and five crypt fixes from the bot's pass.

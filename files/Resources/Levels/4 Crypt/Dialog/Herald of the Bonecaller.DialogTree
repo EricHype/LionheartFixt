@@ -1,0 +1,431 @@
+CDialogTree
+{
+Name=Herald of the Bonecaller
+Portrait=!None
+Should Have Voiceovers=0
+Default Canceled Node Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+------------------------------------------------------------
+Node ID=200 the herald
+Text=My master would speak with you. He waits close by, behind his dead. Come and hear him, and no dead hand will touch you until you have.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will hear him.
+Go to node ID=201 the herald steps aside
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+
+Requirement=Templar IS
+Reply Text=I am a Knight of the Temple. Tell your master no.
+Go to node ID=202 the herald turns
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+
+Requirement=!None
+Reply Text=No. Get out of my way.
+Go to node ID=202 the herald turns
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=201 the herald steps aside
+Text=Walk, then. They will not touch you. Do not touch them.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=202 the herald turns
+Text=Then you will meet him another way.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=203 the herald at the door
+Text=The knights have spoken. Now my master. He waits a short walk from this door, behind his dead, away from the knights' line. Come, and no dead hand will touch you until you have heard him.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will hear him.
+Go to node ID=201 the herald steps aside
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+}
+}
+
+Requirement=Templar IS
+Reply Text=I am a Knight of the Temple. Tell your master no.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+
+Requirement=!None
+Reply Text=No. Get out of my way.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=204 the herald at the side crypt
+Text=My master would speak with you. He waits back toward the door you came down by, behind his dead. Come, and no dead hand will touch you until you have heard him.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will hear him.
+Go to node ID=201 the herald steps aside
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+}
+}
+
+Requirement=Templar IS
+Reply Text=I am a Knight of the Temple. Tell your master no.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+
+Requirement=!None
+Reply Text=No. Get out of my way.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=205 the herald past the line
+Text=You have walked far past him. My master waits at the far end of this hill, near the door you came down by, behind his dead. Go back past the knights. No dead hand will touch you until you have heard him.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I will hear him.
+Go to node ID=201 the herald steps aside
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+}
+}
+
+Requirement=Templar IS
+Reply Text=I am a Knight of the Temple. Tell your master no.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+
+Requirement=!None
+Reply Text=No. Get out of my way.
+Go to node ID=202 the herald turns
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=4
+Action=CRemoveAIAction
+{
+Target Name=Bonecaller Herald
+AI=CAIAttractCamera
+Delay Between Removes=0
+}
+Action=CRemoveCategoryAction
+{
+Target Name=Bonecaller Herald
+Categories To Remove=NonInteractiveSequence Actor
+}
+Action=CDelayAction
+{
+Next Action=CEndNonInteractiveSequenceAction
+{
+}
+Delay=0.2
+Plus or Minus=0
+Forget Trigger=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt herald refused
+}
+}
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=210 the debt
+Text=My master kept his word. Not one of his dead lifted a hand to you on that hill. Now the spear.
+Should Have Voiceover=0
+
+Requirement=Speech moreequal 110
+Reply Text=<Lie> He will have it, when I have finished what it is for. Tell him that.
+Go to node ID=211 he can wait
+Custom Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt The debt put off XP
+Experience Points To Add=1
+}
+Icon=Speach Skill Icon
+
+Requirement=!None
+Reply Text=The spear is mine. He was a fool to bargain with me.
+Go to node ID=212 a thing that breaks its word
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt the debt is refused
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=211 he can wait
+Text=He has waited two centuries. He can wait for you. He will always know where you are.
+Should Have Voiceover=0
+------------------------------------------------------------
+Node ID=212 a thing that breaks its word
+Text=Then you break your word. My master does not forget. Carry it out, if you can.
+Should Have Voiceover=0
+}
