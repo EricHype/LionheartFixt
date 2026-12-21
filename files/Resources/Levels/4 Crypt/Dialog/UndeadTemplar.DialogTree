@@ -8,10 +8,21 @@ Default Canceled Node Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -510,10 +521,21 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=2
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -539,10 +561,21 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt garrison takes up arms
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -568,10 +601,21 @@ Action=CTriggerRelayAction
 {
 Relay Name=Fixt garrison takes up arms
 }
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -593,10 +637,21 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=3
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -800,10 +855,21 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=3
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -829,10 +895,21 @@ Custom Action=CMultipleActionsAction
 Action=Array
 {
 Item Count=3
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt door scene ends
+}
 Action=CRemoveCategoryAction
 {
 Target Name=Knight Intro Talker
 Categories To Remove=NonInteractiveSequence Actor
+}
+}
 }
 Action=CDelayAction
 {
@@ -856,7 +933,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=311 the servant at the line
-Text=To arms! The Bonecaller's servant is at the line!
+Text=To arms! The Deadcaller's servant is at the line!
 Should Have Voiceover=0
 
 ------------------------------------------------------------

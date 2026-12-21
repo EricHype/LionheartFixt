@@ -147,7 +147,8 @@ before concluding a resource does not exist.
 From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in this order after every other crypt builder:
 `tools/build_relic_guard_hostile.py`, `tools/build_crypt_tide_kills_068.py`, `tools/build_crypt_captains_068.py`,
 `tools/build_crypt_bonecaller_068.py` (it rebuilds the per-speaker trees from `The Crypt Captains`), then
-`tools/build_crypt_corpse_click_068.py` and `tools/build_herald_flash_068.py` (last).
+`tools/build_crypt_corpse_click_068.py`, `tools/build_herald_flash_068.py`, `tools/build_door_ground_068.py`,
+`tools/build_door_camera_068.py` and `tools/build_deadcaller_name_068.py` (last).
 
 - **One oath.** Clicking the Bonecaller always reopened his first node, and the oath could be sworn again: twice gave
   Sworn 2, Master 2 and the tide -6. The oath replies now need Sworn below 1, and after swearing his click opens
@@ -170,6 +171,17 @@ From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in thi
   of, so the offer opened with the speaker 430 units off. Now it is made beside you, the way vanilla makes a summons,
   with the Raise Undead effect: *"Bone-light flares, and one of the dead stands before you, an empty hand raised."*
   The offer opens 1.5 seconds later. The 12 ovals' herald spawners and meeting markers are gone.
+- **The knights stop you on the Bonecaller's side too.** 0.99.67's challenge for a sworn player sat on ovals 850
+  out from the door, placed only where the door knight had a clear walk, and none was placed on the south-west, so a
+  player coming back from the Bonecaller walked in among the knights unchallenged. A new oval over the intro knights'
+  own ground catches any way in; the door knight walks 260 units into his knights to meet you.
+- **The camera goes to the door knight.** From the west the challenge opened with him 550 units off and off screen,
+  and walking him to the player never worked (he never moved). Each door scene now switches on a camera marker and a
+  fog pusher halfway between his post and where he stops, in vanilla's shape (cloned from Joan's), and every way out
+  switches them off. Bot: from the west and the south he is in frame while he speaks. Afterwards the view stays
+  there until you scroll, as after vanilla's scenes, since the camera never follows the player.
+- **The Bonecaller is the Deadcaller.** Every line, print, effect name and shown name, and the dialog box's title for
+  it and its herald. Files, flags and other internal names keep the old name, so saves and builders still find them.
 - **Kills move the tide, for a sworn player.** Each knight group wiped out moves the line 1 toward the dead, Jehanne's
   death 2, with the standing line; floor -10. The slip's own pain kills do not count, or the line could never recover.
   Jehanne's death sets `Fixt Jehanne Fallen` whoever killed her.
@@ -185,7 +197,8 @@ From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in thi
 Existing saves: the dialogue changes (one oath, the repair, the relic guards) reach every save. On a Plateau entered
 before this, the repair sets the captains' challenge itself; that save's line still reads every master ending as "both
 bound", and a cancelled kneel answers with the bound line. The herald, the tide on
-kills, the captains' truce fix and the new speaker names need a save that has not entered the Doomed Plateau.
+kills, the captains' truce fix, the new speaker names, the door knights' ground and camera, and the lich's shown name
+need a save that has not entered the Doomed Plateau. The rest of the Deadcaller's name reaches every save.
 
 ---
 

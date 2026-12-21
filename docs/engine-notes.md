@@ -387,6 +387,15 @@ file cannot repair a corpse already broken in a save.
 and location. Pointed at a creature (`Who To Switch=Bonecaller Herald`, `New Location=Player1`, same map), the bot's
 next save had no `Player1` in the layer and the screen went black. To put a creature somewhere, spawn it there.
 
+**A scripted walk (`CAssignTemporaryTaskAction` + `CGoToAI`) is reliable only short and straight.** Bot, 0.99.68, the
+Plateau's door knight (an Undead Templar) in a paused scene: to a placed marker 260 away on a line no wall crosses, he
+arrives; to a `CCloneAction` copy of that marker on the same spot, he arrives too, so a copy works as a destination.
+To a copy made on the player 420 to 1,100 away round corners, with or without an `Offset`, he never moves, and the
+`Done action` fires at once. With `Sequence=Run` he never moves even to the marker he walks to (Jehanne's skeletons do
+run). The same scene started from a kit order did not move him at all, so test walks in the scene that will run them.
+The herald's 0.99.59 walk (430 units, from a shared spawn) failed the same way. Choose destinations by a clear
+straight line from where the walker stands, and keep a fallback that opens the conversation regardless.
+
 ## Skills, spells and the skill window
 
 **A branch needs a real `Maximum Value` or its spells are not drawn at all.** Of 92 vanilla skills, `Maximum Value` is 300 eighty times, 5700 eleven times and 100 once, and `Amount To Increase Value By With Each Upgrade` is 1 eighty-six times; **neither field is ever 0**. A branch built with a maximum of 0, to make it unspendable, renders itself and nothing under it. All 21 vanilla branches are `Normal` at `-300/300` with upgrade 1. A negative spell value is no obstacle: a branch reading 1 still draws its spells at -23, -48 and -88.
@@ -1163,7 +1172,7 @@ one up leaves a gap. Use the can on one side and an inline comparison on the oth
 
 ## Following a moving character with the camera
 
-`CAIAttractCamera` is on a fixed marker in all 125 vanilla uses, but it reads its owner's position every tick (`0x4ab080`), so added to a character with `CAddAIAction` it is a follow camera. Keep `Disable Self When Camera Arrives=0`: on arrival it deactivates the owner, which is harmless on a marker and not on a person. Remove it with `CRemoveAIAction` when the scene ends. `CCameraTrakerAI` is the player's own tracker, which the attractor switches off each tick, and no data file names it. With `Pause Characters=1` only a `NonInteractiveSequence Actor` moves.
+`CAIAttractCamera` is on a fixed marker in all 125 vanilla uses, but it reads its owner's position every tick (`0x4ab080`), so added to a character with `CAddAIAction` it is a follow camera. Keep `Disable Self When Camera Arrives=0`: on arrival it deactivates the owner, which is harmless on a marker and not on a person. Remove it with `CRemoveAIAction` when the scene ends. **Nothing brings the view back afterwards.** The camera never follows the player (it moves only by edge scrolling, `playbot.centre_on_player`), so when an attractor lets go the view stays where it was. Bot, 0.99.68: after the Plateau's door scene the view stayed on the knight's spot, both with a follow camera removed on the reply and with vanilla's self-disabling marker, after 13 seconds and after a click that walked the player off screen. Do not read that as a stuck camera. `CCameraTrakerAI` is the player's own tracker, which the attractor switches off each tick, and no data file names it. With `Pause Characters=1` only a `NonInteractiveSequence Actor` moves.
 
 **Arrival needs a reachable centre.** The attract camera (`FUN_0061bdb0`) steers the view's top-left toward the
 target minus half the screen. It counts as arrived within 10 px, and only then fires `Camera Arrived Action`, which

@@ -5504,6 +5504,7 @@ Act 3, Montaillou. Needs a **Knight of Saladin** who has not yet spoken to the B
 | CC2 | Same, after the truce ends or breaks | Same | Same. Bot, 2026-12-19, twice: not restored, but the player never reached the corpse either time; inconclusive |
 | CC3 | **Regression.** Under the truce | Click a living dead, a captain, the Bonecaller | Their lines and challenges, as before |
 | HF1 | `beforefloor2`, leave the arrival door any way | Watch the scene start | A flash beside you, *"Bone-light flares..."*, and the offer about 1.5 seconds later with the herald a step or two away. Bot, 2026-12-19, teleported into each: ring 7 mid-fight (8 second wait, offer at 11 s, 35 from the player), ring 6 mid-fight (11 s, 48), Misc Crypt 4 calm (3 s, 10), Ante Chamber gate mid-fight (11 s, 21). One herald each time, Enemy removed, no targets, its click; the follow-up line plays after "I will hear him." |
+| DG1 | `beforefloor2`, sworn to the Bonecaller | Walk back north from the Bonecaller into the intro knights' ground | The door knight steps out and gives *"Stop there. They have stopped pretending with you..."*. Bot, 2026-12-19: fired on entering at 6974,4367; the knight reached his marker, 283 from the player. 2026-12-20, with the camera: in frame while he speaks |
 | HF2 | **Negative.** Same, in a fight, and at the Ante Chamber gate's narrow approach | Watch the scene | One herald, inside the walls, not an enemy: nobody attacks him and he attacks nobody until you answer |
 | RG8 | Carrying no order, talk to the Bishop | - | His vanilla openings, unchanged |
 | RG9 | After RG3, check the Bishop's other business still works -- the witch, the mayor, the gem | - | All unchanged. The register is a flag, not a gate |
@@ -6225,7 +6226,7 @@ entered the Doomed Plateau.
 |---|---|---|---|
 | QF1 | `beforefloor2`, the Plateau | Swear, strike the Bonecaller, kill it, watch for 10 seconds | The dead fight each other as well as you and the knights: the combat log shows one of the dead hitting another. Fixes OB3 |
 | QF2 | Same | Read the tide before and after the kill | One step only (-3 to -2), and *"The knights' line is giving ground."* once. Fixes OB2 |
-| QF3 | Same, the instrument route | Kill Jehanne and every knight | *"The line breaks... The Bonecaller owes you nothing."*, 7,000 XP, no door line, and `Fixt Crypt Line Broken` is 4 in the save |
+| QF3 | Same, the instrument route | Kill Jehanne and every knight | *"The line breaks... The Deadcaller owes you nothing."*, 7,000 XP, no door line, and `Fixt Crypt Line Broken` is 4 in the save |
 | QF4 | Same, the master route | Both captains dealt with, then kill Jehanne and every knight | One payout of 9,000 XP with the master's line; no *"The door is open..."* |
 | QF5 | Sworn, the tide pushed back to +1 | Walk onto the Plateau | No *"Knights come up from the rear of the keep..."* and no reserve knights. Fixes TI10 |
 | QF6 | **Regression.** Never sworn, the tide at +1 | Walk onto the Plateau | The hold line and the reserve knights, as before (TI9) |
@@ -6259,7 +6260,7 @@ a brother. Needs a save that has not entered the Doomed Plateau.
 | # | Where | Steps | Pass |
 |---|---|---|---|
 | OB1 | `beforefloor2`, the Plateau | Swear (either route), then strike the Bonecaller | *"The truce is over. The dead turn towards you."*, as before |
-| OB2 | Same | Kill it | *"The Bonecaller falls, and the oath falls with it..."*, then *"The knights' line stands..."* one step higher than before, and the journal's *Doomed Line* matches |
+| OB2 | Same | Kill it | *"The Deadcaller falls, and the oath falls with it..."*, then *"The knights' line stands..."* one step higher than before, and the journal's *Doomed Line* matches |
 | OB3 | Same, just after OB2 | Watch the dead | They attack you and the knights. **The open question:** do they also fight each other? Note which. Dead that spawn later attack you and the knights only |
 | OB4 | Same, bound captains first (the master route) | Kill the Bonecaller | The bound captains turn on you too |
 | OB5 | After OB2 | Kill Jehanne and every knight | **No** *"The line breaks..."* line, no 4,000 or 2,000 XP |
@@ -6316,8 +6317,8 @@ Nothing here has been run yet. The bot can reach the Bonecaller but not the Serg
 | HO9 | Same, both captains dealt with | Watch the combat text | *"Both captains answer to you now..."* prints once |
 | HO10 | Same, after HO9 | Kill Jehanne (her *"Then we draw."*) and every knight left on the Plateau | *"The line breaks..."* prints, with the bound, mixed or by-force wording to match what you did, and 4,000 XP |
 | HO11 | Same as HO10, with a captain still undealt with | Kill Jehanne and every knight, then deal with the last captain | The line breaks when the captain is done, not before |
-| HO12 | `beforefloor2`, not a Necromancer | Swear through the offer (*"Keep your orders..."* or the bargain), then click the Sergeant | *"You are the Bonecaller's, not ours..."* in a balloon, and no challenge |
-| HO13 | Same as HO12 | Kill Jehanne and every knight | *"The line breaks... The Bonecaller owes you nothing."* and 2,000 XP. Taking the Lance still brings the herald for the debt |
+| HO12 | `beforefloor2`, not a Necromancer | Swear through the offer (*"Keep your orders..."* or the bargain), then click the Sergeant | *"You are the Deadcaller's, not ours..."* in a balloon, and no challenge |
+| HO13 | Same as HO12 | Kill Jehanne and every knight | *"The line breaks... The Deadcaller owes you nothing."* and 2,000 XP. Taking the Lance still brings the herald for the debt |
 | HO14 | Finish the game after HO10 or HO13 | Watch the end slides | One crypt slide after the Templar slides, with the Bonecaller standing on the stage: master, by force or instrument, matching your route |
 | HO15 | **Regression.** `beforefloor2`, the herald's truce taken but not sworn | Click a captain | One of the dead's ordinary lines, as before |
 | HO16 | **Regression.** Sworn as the master, not dueling | Strike one of the ordinary dead | The truce breaks as before |
@@ -6356,10 +6357,10 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 
 | # | Where | Steps | Pass |
 |---|---|---|---|
-| CK1 | `beforefloor2`, sworn to the Bonecaller | Walk back to the arrival door, in through the west opening | Controls lock, the door knight walks out into your path and says *"Stop there. They have stopped pretending with you..."*; nothing else moves while he does |
+| CK1 | `beforefloor2`, sworn to the Bonecaller | Walk back to the arrival door, in through the west opening | Controls lock, the door knight walks out into your path and says *"Stop there. They have stopped pretending with you..."*; nothing else moves while he does Bot, 2026-12-19 (0.99.68), from the west: the challenge fired on entering ring 13 at 6257,4043, but the door knight stopped at his marker on the oval's inner edge, 546 away and off screen. Bot, 2026-12-20, with `build_door_camera_068.py`: the view goes to the knight's ground (fog cleared) and he is in frame, 562 from the player; afterwards the view stays there until scrolled |
 | CK2 | Same | *"I will go."* | *"Then go, and do not come back. If I see you at this line again, I will not ask."* The scene ends and you can move |
 | CK3 | After CK2 | Walk back in | *"I told you not to come back. To arms!"* over him, and the door's knights and Jehanne take up arms |
-| CK4 | Same as CK1 | *"Then I draw."* | *"To arms! The Bonecaller's servant is at the line!"*; the alarm goes up the line |
+| CK4 | Same as CK1 | *"Then I draw."* | *"To arms! The Deadcaller's servant is at the line!"*; the alarm goes up the line |
 | CK5 | `beforefloor2`, the herald's truce accepted, not sworn | Walk back to the door | He walks out to meet you and opens *"Stand there. I watched you come up through that gallery..."* (the truce's challenge, no longer only on a click) |
 | CK6 | Same as CK1 or CK5 | Leave his conversation with **Escape** | The scene ends and your controls return |
 | CK7 | **Negative.** `beforefloor2`, never met the herald | Walk out of the door area and back | Nothing stops you; the knights greet you as before |
