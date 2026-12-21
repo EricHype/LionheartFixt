@@ -950,62 +950,93 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=14
-							Action=CDeactivateAction
+							Item Count=3
+							Action=CMultipleActionsAction
 							{
-								Target Name=Fixt door ground cam
+								Action=Array
+								{
+									Item Count=14
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ground cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ground fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 2 cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 2 fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 13 cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 13 fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 14 cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 14 fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 15 cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 15 fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 16 cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring 16 fog
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring arrival cam
+									}
+									Action=CDeactivateAction
+									{
+										Target Name=Fixt door ring arrival fog
+									}
+								}
 							}
-							Action=CDeactivateAction
+							Action=CAddAIAction
 							{
-								Target Name=Fixt door ground fog
+								Target Name=Player1
+								AI=CAIAttractCamera
+								{
+									Marked For Deletion=0
+									Publisher=
+									Camera Arrived Action=
+									Disable Self When Camera Arrives=0
+								}
+								Delay Between Adds=0
 							}
-							Action=CDeactivateAction
+							Action=CDelayAction
 							{
-								Target Name=Fixt door ring 2 cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 2 fog
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 13 cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 13 fog
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 14 cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 14 fog
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 15 cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 15 fog
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 16 cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring 16 fog
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring arrival cam
-							}
-							Action=CDeactivateAction
-							{
-								Target Name=Fixt door ring arrival fog
+								Next Action=CRemoveAIAction
+								{
+									Target Name=Player1
+									AI=CAIAttractCamera
+									Delay Between Removes=0
+								}
+								Delay=2
+								Plus or Minus=0
+								Forget Trigger=0
 							}
 						}
 					}
@@ -1493,7 +1524,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -1801,7 +1832,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -2262,7 +2293,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -2570,7 +2601,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -13070,7 +13101,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -13378,7 +13409,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -13839,7 +13870,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -14147,7 +14178,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -14707,7 +14738,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -15015,7 +15046,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -15476,7 +15507,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -15784,7 +15815,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -16344,7 +16375,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -16652,7 +16683,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -17113,7 +17144,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -17421,7 +17452,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -17981,7 +18012,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -18289,7 +18320,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -18750,7 +18781,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -19058,7 +19089,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -19618,7 +19649,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -19926,7 +19957,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -20387,7 +20418,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -20695,7 +20726,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -21072,7 +21103,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -21227,7 +21258,7 @@ CLayerSaveData
 																		Next Action=CEndNonInteractiveSequenceAction
 																		{
 																		}
-																		Delay=0.2
+																		Delay=2.2
 																		Plus or Minus=0
 																		Forget Trigger=0
 																	}
@@ -21535,7 +21566,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}
@@ -21690,7 +21721,7 @@ CLayerSaveData
 																			Next Action=CEndNonInteractiveSequenceAction
 																			{
 																			}
-																			Delay=0.2
+																			Delay=2.2
 																			Plus or Minus=0
 																			Forget Trigger=0
 																		}

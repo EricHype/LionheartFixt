@@ -148,7 +148,7 @@ From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in thi
 `tools/build_relic_guard_hostile.py`, `tools/build_crypt_tide_kills_068.py`, `tools/build_crypt_captains_068.py`,
 `tools/build_crypt_bonecaller_068.py` (it rebuilds the per-speaker trees from `The Crypt Captains`), then
 `tools/build_crypt_corpse_click_068.py`, `tools/build_herald_flash_068.py`, `tools/build_door_ground_068.py`,
-`tools/build_door_camera_068.py` and `tools/build_deadcaller_name_068.py` (last).
+`tools/build_door_camera_068.py`, `tools/build_door_pan_back_068.py` and `tools/build_deadcaller_name_068.py` (last).
 
 - **One oath.** Clicking the Bonecaller always reopened his first node, and the oath could be sworn again: twice gave
   Sworn 2, Master 2 and the tide -6. The oath replies now need Sworn below 1, and after swearing his click opens
@@ -178,8 +178,10 @@ From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in thi
 - **The camera goes to the door knight.** From the west the challenge opened with him 550 units off and off screen,
   and walking him to the player never worked (he never moved). Each door scene now switches on a camera marker and a
   fog pusher halfway between his post and where he stops, in vanilla's shape (cloned from Joan's), and every way out
-  switches them off. Bot: from the west and the south he is in frame while he speaks. Afterwards the view stays
-  there until you scroll, as after vanilla's scenes, since the camera never follows the player.
+  switches them off. Bot: from the west and the south he is in frame while he speaks.
+- **And back to you.** The camera never follows the player, so the view stayed on the knight's ground afterwards.
+  Every way out now pans it back to you over 2 seconds before the scene ends. Bot: west and south, the view is on
+  you and your party 3 seconds after the conversation closes.
 - **The Bonecaller is the Deadcaller.** Every line, print, effect name and shown name, and the dialog box's title for
   it and its herald. Files, flags and other internal names keep the old name, so saves and builders still find them.
 - **Kills move the tide, for a sworn player.** Each knight group wiped out moves the line 1 toward the dead, Jehanne's
