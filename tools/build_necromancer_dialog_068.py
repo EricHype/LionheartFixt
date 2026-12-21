@@ -8,7 +8,7 @@ me."*, went straight to `25 the new hand`, the mastery. It now goes to `22 the c
 the dead cost you:
 
   * *"A little of me, each night."* goes to `23 the price`, an honest answer it respects;
-  * *"Nothing I cannot pay. Watch."*, for General Tribal Skills 80 (the school of Raise Undead, through vanilla's
+  * *"Nothing I cannot pay."*, for General Tribal Skills 80 (the school of Raise Undead, through vanilla's
     `General Tribal Skills moreequal 80` requirement), goes to `24 the proof`, where one of its dead turns to you;
   * *"Enough. Follow me."* goes to the mastery at once.
 
@@ -50,12 +50,12 @@ TRIBAL = "General Tribal Skills moreequal 80"
 NODES = [
     (CRAFT, "Many raise the dead. Few keep them. What do yours cost you?", [
         {"text": "A little of me, each night.", "go": PRICE, "icon": ICON},
-        {"req": TRIBAL, "text": "Nothing I cannot pay. Watch.", "go": PROOF, "icon": ICON},
+        {"req": TRIBAL, "text": "Nothing I cannot pay.", "go": PROOF, "icon": ICON},
         {"text": "Enough. Follow me.", "go": MASTERY, "default": True}]),
     (PRICE, "An honest answer. The liars say nothing. This hill will ask more of you, and you will pay it.", [
         {"text": "I know the price. Now follow me.", "go": MASTERY, "default": True}]),
-    (PROOF, "Then take one of mine. It turns to you before it turns to me. That has not happened in a long age.", [
-        {"text": "Then you know what I am.", "go": MASTERY, "default": True}]),
+    (PROOF, "Everyone pays. I collect.", [
+        {"text": "Not from me.", "go": MASTERY, "default": True}]),
 ]
 for _, line, rs in NODES:
     for s in [line] + [r["text"] for r in rs]:

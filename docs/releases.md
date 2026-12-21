@@ -142,6 +142,16 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## Unreleased - the proof, reworded
+
+- **The Deadcaller's proof.** 0.99.69's Tribal 80 answer said *"Watch."* and his reply described one of his dead turning
+  to you, but nothing on screen does that, so the line pointed at a skeleton that never existed. The branch is now a
+  claim and his answer to it, in the Larloch and Vecna register the rest of the tree keeps: *"Nothing I cannot pay."*,
+  *"Everyone pays. I collect."*, *"Not from me."*, then the mastery, whose *"So will you."* says what he
+  collects. Text only, in `tools/build_necromancer_dialog_068.py` and both trees; every save.
+
+---
+
 ## 0.99.69 - the craft
 
 Asked after 0.99.68: a Necromancer's talk with the Deadcaller should go deeper than one exchange, and Necromancer replies
