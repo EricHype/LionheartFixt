@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.67](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.67).
+-- currently [0.99.68](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.68).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.68** | the crypt, played | One oath, captains who answer the master, a herald that appears beside you, the knights stop a sworn player from any side with the camera on the door knight, kills move the tide, and the Bonecaller is now the Deadcaller. |
 | **0.99.67** | the Slave Pits captives | The captives stand penned beside the slave wagon, a buyer names his price and can be haggled, a freed or sold captive fades out, and five crypt fixes from the bot's pass. |
 | **0.99.66** | the horde's master | A Necromancer who swears masters the horde, anyone else is its instrument, the war tide shows in the combat text and the journal, and killing the Bonecaller after swearing breaks the oath. |
 | **0.99.62** | the dead's auras keep the truce | The Bonewright's fire and the succubi's acid no longer burn you while the dead keep the truce or the oath; once it breaks, they burn as before. |
@@ -145,7 +146,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.67 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.68 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).

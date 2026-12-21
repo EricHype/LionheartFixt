@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## 0.99.68 - the crypt, played (built, not yet released)
+## 0.99.68 - the crypt, played
 
 From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in this order after every other crypt builder:
 `tools/build_relic_guard_hostile.py`, `tools/build_crypt_tide_kills_068.py`, `tools/build_crypt_captains_068.py`,
@@ -194,7 +194,8 @@ From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in thi
   everything named `Plateau Dead` and add a talk or fight click, corpses included, so a corpse talked and could not be
   absorbed. The engine cannot skip the dead in a broadcast (Ghidra), so each of the truce's 211 talk and fight clicks
   now checks whether the clicked one is a corpse and, if so, puts the corpse click back: one wasted click, then the
-  spells work. Corpses already broken in a save stay as they are.
+  spells work. Corpses already broken in a save stay as they are. Bot: under the truce the click comes back; after the
+  truce ends it is untested (CC2), and the spell itself was not cast.
 
 Existing saves: the dialogue changes (one oath, the repair, the relic guards) reach every save. On a Plateau entered
 before this, the repair sets the captains' challenge itself; that save's line still reads every master ending as "both

@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.68** | the crypt, played | One oath, captains who answer the master, a herald that appears beside you, the knights stop a sworn player from any side with the camera on the door knight, kills move the tide, and the Bonecaller is now the Deadcaller. |
 | **0.99.67** | the Slave Pits captives | The captives stand penned beside the slave wagon, a buyer names his price and can be haggled, a freed or sold captive fades out, and five crypt fixes from the bot's pass. |
 | **0.99.66** | the horde's master | A Necromancer who swears masters the horde, anyone else is its instrument, the war tide shows in the combat text and the journal, and killing the Bonecaller after swearing breaks the oath. |
 | **0.99.62** | the dead's auras keep the truce | The Bonewright's fire and the succubi's acid no longer burn you while the dead keep the truce or the oath; once it breaks, they burn as before. |
