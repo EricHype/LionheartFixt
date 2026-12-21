@@ -61,7 +61,8 @@ Constant Value=1
 }
 }
 Reply Text=I raise the dead too. You will follow me.
-Go to node ID=25 the new hand
+Go to node ID=22 the craft
+Icon=Necromancer Icon
 
 Requirement=!None
 Custom Requirement=CIsGreaterThanOrEqual
@@ -475,6 +476,43 @@ Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
 }
 }
 Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=22 the craft
+Text=Many raise the dead. Few keep them. What do yours cost you?
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=A little of me, each night.
+Go to node ID=23 the price
+Icon=Necromancer Icon
+
+Requirement=General Tribal Skills moreequal 80
+Reply Text=Nothing I cannot pay. Watch.
+Go to node ID=24 the proof
+Icon=Necromancer Icon
+
+Requirement=!None
+Reply Text=Enough. Follow me.
+Go to node ID=25 the new hand
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=23 the price
+Text=An honest answer. The liars say nothing. This hill will ask more of you, and you will pay it.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=I know the price. Now follow me.
+Go to node ID=25 the new hand
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=24 the proof
+Text=Then take one of mine. It turns to you before it turns to me. That has not happened in a long age.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then you know what I am.
+Go to node ID=25 the new hand
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=25 the new hand

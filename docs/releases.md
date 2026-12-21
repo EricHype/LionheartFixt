@@ -142,6 +142,31 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## 0.99.69 - the craft (built, not yet released)
+
+Asked after 0.99.68: a Necromancer's talk with the Deadcaller should go deeper than one exchange, and Necromancer replies
+should carry an icon that looks like one. Builders, in this order after 0.99.68's and before
+`tools/build_deadcaller_name_068.py` (still last): `tools/build_necromancer_icon_068.py`, then
+`tools/build_necromancer_dialog_068.py`.
+
+- **The craft.** *"I raise the dead too. You will follow me."* now opens a test of craft: *"Many raise the dead. Few
+  keep them. What do yours cost you?"* An honest answer (*"A little of me, each night."*), a proof for Tribal 80
+  (*"Nothing I cannot pay. Watch."*), or *"Enough. Follow me."* All three end at the old mastery node, unchanged, so the
+  oath, the captains and the tide are as before. The proof is flavour only.
+- **The Necromancer icon.** A seventh reply icon, a bone skull with green eyes on the vanilla tiles' frame, drawn pixel
+  by pixel. The exe names the reply-icon folder and none of the six names, so a new name in that folder loads. It goes
+  on every reply that checks the Necromancer perk: the Deadcaller (3), the trapped spirit (2), Joan (4), the
+  Montaillou inquisitor, Rhea and Nostradamus. Four of these had a Speech or Attribute icon for a check made alongside
+  and take the skull instead.
+
+Bot, 2026-12-20, from a save under the truce: the skull shows at the Deadcaller's opening and on both craft answers;
+the price and the proof each reach the mastery, and swearing sets Sworn 1, Master 1 and the tide -3 as before. The
+other dialogues' icons were not visited in play.
+
+Existing saves: every save. They are dialogue and icon changes only.
+
+---
+
 ## 0.99.68 - the crypt, played
 
 From the user's playthrough of 0.99.67 as a Necromancer master. Builders, in this order after every other crypt builder:

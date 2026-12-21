@@ -74,9 +74,11 @@ MAPS = ["Levels/4 Crypt/3 Misc Crypt 1.zax", "Levels/4 Crypt/4 Misc Crypt 2.zax"
         "Levels/4 Crypt/6 Misc Crypt 4.zax", MAP, "Levels/4 Crypt/8 Ante Chamber.zax", "Levels/4 Crypt/9 Burial Chamber.zax"]
 
 # file stem, the name the dialog box prints, the nodes
+# added later, by build_necromancer_dialog_068.py: placed when present, so this builder runs before and after it
+LATER = {"22 the craft", "23 the price", "24 the proof"}
 GROUPS = [
     ("The Bonecaller", "Bonecaller", ["1 the bonecaller", "5 the answer", "10 bound", "15 the offer", "16 then go", "20 stands down",
-                                      "21 the bargain", "25 the new hand", "26 keep it", "27 the church", RETURN, "29 the line broken",
+                                      "21 the bargain", "22 the craft", "23 the price", "24 the proof", "25 the new hand", "26 keep it", "27 the church", RETURN, "29 the line broken",
                                       "120 the bonecaller calls"]),
     ("Herald of the Bonecaller", "Herald of the Bonecaller", ["200 the herald", "201 the herald steps aside", "202 the herald turns",
                                                               "203 the herald at the door", "204 the herald at the side crypt",
@@ -296,7 +298,7 @@ def build_split():
     assert last.endswith("}" + CR)
     by_id[node_id(last)] = last[:-len("}" + CR)]
     by_id = {k: (v if v.endswith(CR + CR) or v.endswith(CR) else v + CR) for k, v in by_id.items()}
-    placed = {n for _, _, ns in GROUPS for n in ns}
+    placed = {n for _, _, ns in GROUPS for n in ns if n in by_id or n not in LATER}
     assert placed == set(by_id), ("nodes without a speaker", set(by_id) - placed, "unknown", placed - set(by_id))
     m = re.match(r"CDialogTree\r\n\{\r\nName=[^\r\n]*\r\n(Portrait=[^\r\n]*\r\nShould Have Voiceovers=[^\r\n]*\r\n)Default Canceled Node Action=", head)
     assert m, head[:200]
@@ -304,6 +306,7 @@ def build_split():
     changed = 0
     for stem, shown, ids in GROUPS:
         cancel = herald_cancel if stem == "Herald of the Bonecaller" else CR
+        ids = [i for i in ids if i in by_id or i not in LATER]
         body = [by_id[i].rstrip(CR) + CR for i in ids]
         for b, i in zip(body, ids):
             for g in re.findall(r"Go to node ID=([^\r\n]+)\r\n", b):

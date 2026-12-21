@@ -6376,6 +6376,11 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CK17 | `beforefloor2`, the Plateau's north corridor | Walk the north arc | The Revenant Sergeant holds its middle: dark iron where the Revenants wear red, gold where they glow teal, a size larger. Hover: *Revenant Sergeant* |
 | CK18 | Same, the middle corridor past Jehanne | Go past her pillars | The Bonewright stands just beyond: pale bone, purple eyes, larger than the large ghouls. Fight it: its risen come up round it, and its death drops them |
 | CK19 | Same, the south corridor | Look for the Bonecaller | Unmoved, behind its dead a short walk from the door, as the herald says |
+| NM1 | 0.99.69. A Necromancer Wielder, not sworn, under the truce | Talk to the Deadcaller | *"I raise the dead too. You will follow me."* carries a bone skull icon. Bot, 2026-12-20: shown |
+| NM2 | After NM1 | Choose it | *"Many raise the dead. Few keep them. What do yours cost you?"*, with skull icons on the first two answers; the second needs Tribal 80. Bot: shown, three answers |
+| NM3 | After NM2 | Each answer in turn (reload between) | The honest answer and the proof each have a line of their own and then the old mastery; *"Enough. Follow me."* goes straight to it. Bot: price and proof passed; Sworn 1, Master 1, tide -3 after |
+| NM4 | **Negative.** Not a Necromancer, or below Tribal 80 | Same | No Necromancer reply at all; below Tribal 80, two answers, no proof |
+| NM5 | A Necromancer at the trapped spirit, Joan, the Montaillou inquisitor, Rhea and Nostradamus | Reach each Necromancer reply | The skull icon, not Speech or Attribute; the reply works as before |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |
