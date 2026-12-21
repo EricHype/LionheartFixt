@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## 0.99.69 - the craft (built, not yet released)
+## 0.99.69 - the craft
 
 Asked after 0.99.68: a Necromancer's talk with the Deadcaller should go deeper than one exchange, and Necromancer replies
 should carry an icon that looks like one. Builders, in this order after 0.99.68's and before
