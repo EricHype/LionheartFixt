@@ -75,7 +75,7 @@ MAPS = ["Levels/4 Crypt/3 Misc Crypt 1.zax", "Levels/4 Crypt/4 Misc Crypt 2.zax"
 
 # file stem, the name the dialog box prints, the nodes
 # added later, by build_necromancer_dialog_068.py: placed when present, so this builder runs before and after it
-LATER = {"22 the craft", "23 the price", "24 the proof"}
+LATER = {"22 the craft", "23 the price", "24 the proof", "403 the sergeant waits", "423 the bonewright's price"}
 GROUPS = [
     ("The Bonecaller", "Bonecaller", ["1 the bonecaller", "5 the answer", "10 bound", "15 the offer", "16 then go", "20 stands down",
                                       "21 the bargain", "22 the craft", "23 the price", "24 the proof", "25 the new hand", "26 keep it", "27 the church", RETURN, "29 the line broken",
@@ -85,11 +85,11 @@ GROUPS = [
                                                               "205 the herald past the line", "210 the debt", "211 he can wait",
                                                               "212 a thing that breaks its word"]),
     ("Revenant Sergeant", "Revenant Sergeant", ["110 the sergeant", "111 the sergeant rallies", "112 the sergeant fixates",
-                                                "400 the sergeant challenged", "401 the sergeant yields", "402 the sergeant draws",
+                                                "400 the sergeant challenged", "401 the sergeant yields", "402 the sergeant draws", "403 the sergeant waits",
                                                 "405 the sergeant kneels", "406 the sergeant bound", "407 the sergeant stands",
                                                 "408 the sergeant answers", "430 not ours"]),
     ("Bonewright", "Bonewright", ["100 the bonewright", "101 the bonewright falls", "420 the bonewright challenged",
-                                  "421 the bonewright yields", "422 the bonewright rises", "425 the bonewright kneels",
+                                  "421 the bonewright yields", "422 the bonewright rises", "423 the bonewright's price", "425 the bonewright kneels",
                                   "426 the bonewright bound", "427 the bonewright stands", "428 the bonewright answers", "430 not ours"]),
     ("The Plateau Dead", "The Crypt's Dead", ["130 the dead not us", "131 the dead that way", "132 the dead told not to",
                                               "135 the dead his now", "136 the dead the door", "137 the dead with you",

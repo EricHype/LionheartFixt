@@ -13,6 +13,7 @@ Fixt's own:
   death-race        no new relay that simultaneous deaths run once each, acting on the last (check_death_race)
   spawn-reach       no generator adds a skeleton AI reaching far past its creature's own (check_spawn_reach)
   pacified-auras    no peaceful spawn keeps a damage oval that still burns the player (check_pacified_auras)
+  double-hyphen     no "--" in Fixt's own game text; vanilla's lines are left as they ship (check_double_hyphen)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -183,6 +184,39 @@ def check_pacified_auras(ctx):
     return fails
 
 
+HYPHEN_FIELD = re.compile(r"^\s*([A-Za-z][A-Za-z ]*?)=(.*--.*)$")
+HYPHEN_SKIP = {"Name", "Name To Check For", "Target Name", "Comment"}
+BINARY = (".frm16", ".seq16", ".mdl16", ".wav", ".ogg", ".mp3", ".tga", ".bmp", ".png", ".gr2", ".dat", ".zip")
+
+
+def check_double_hyphen(ctx):
+    """No "--" in Fixt's own game text: the maintainer's rule for published words.
+
+    A 0.99.69 sweep found 62 in 60 lines of Fixt's text and none in vanilla's (tools/build_no_double_hyphen_069.py
+    rewrote them). A line identical to one in vanilla's copy of the same file is vanilla's and is left alone; a
+    separator of dashes, a part name or a comment is not text.
+    """
+    import zipfile
+    van = zipfile.ZipFile(args.vanilla)
+    names = {n.lower(): n for n in van.namelist()}
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() in BINARY:
+            continue
+        text = f.read_bytes().decode("latin-1")
+        if "--" not in text:
+            continue
+        rel = str(f.relative_to(F)).replace("\\", "/")
+        v = names.get(rel.lower())
+        vlines = set(van.read(v).decode("latin-1").replace("\r\n", "\n").split("\n")) if v else set()
+        for line in text.replace("\r\n", "\n").split("\n"):
+            m = HYPHEN_FIELD.match(line)
+            if not m or line in vlines or m.group(1) in HYPHEN_SKIP or re.fullmatch(r"-{3,}", m.group(2).strip()):
+                continue
+            fails.append("%s: %s= has \"--\": %r -- use a comma, colon, full stop or \"...\"" % (f.name, m.group(1), m.group(2).strip()[:80]))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
@@ -192,7 +226,8 @@ try:
                                          ("flag-records", check_flag_records, "link-rot"),
                                          ("death-race", check_death_race, "flag-records"),
                                          ("spawn-reach", check_spawn_reach, "death-race"),
-                                         ("pacified-auras", check_pacified_auras, "spawn-reach")])
+                                         ("pacified-auras", check_pacified_auras, "spawn-reach"),
+                                         ("double-hyphen", check_double_hyphen, "pacified-auras")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))

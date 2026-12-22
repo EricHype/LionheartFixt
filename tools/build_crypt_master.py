@@ -172,37 +172,33 @@ def captain_nodes():
     duel_s = multi([activate(s.duel), relay("Fixt %s duel" % s.short)])
     duel_b = multi([activate(b.duel), relay("Fixt %s duel" % b.short)])
     return [
-        tree_node(s.challenge, "<The Revenant Sergeant turns its skull towards you and does not lower its blade.> The Bonecaller says you lead "
+        tree_node(s.challenge, "The Bonecaller says you lead "
                   "now. The Bonecaller says a great many things. I have held this section for two hundred years, and a living hand does not "
                   "take it by being pointed at me.", [
                       {"req": "CH 9+", "text": "Your section dies at that line every night and gets up every morning. I am the first thing in two "
-                                               "hundred years that can end it. Kneel.", "go": s.yields, "action": activate(s.knelt)},
+                                               "hundred years that can end it. Kneel.", "go": s.yields, "action": activate(s.knelt), "icon": "Attribute Icon"},
                       {"req": "Speech moreequal 100", "text": "You know a soldier's sums. Their dead stay dead. Yours get up. Which side of that "
-                                                              "do you want to be on when it ends?", "go": s.yields, "action": activate(s.knelt)},
+                                                              "do you want to be on when it ends?", "go": s.yields, "action": activate(s.knelt),
+                       "icon": "Speach Skill Icon"},
                       {"text": "Then I will put you on your knees.", "go": s.duel_line, "action": duel_s, "icon": "Fight Icon"},
                       {"text": "Not yet.", "go": "", "default": True}]),
-        tree_node(s.yields, "<It is quiet for a long moment. Then the blade goes down, point first, into the shale.> Two hundred years, and "
-                  "nobody ever put it to me like that. Say what I am to be.", s_choice),
-        tree_node(s.duel_line, "Good. That, I understand. <It whistles once, and the dead around it step back to give you room.>", []),
-        tree_node(s.kneels, "<The Sergeant goes down on one knee in the shale, its blade across its thighs.> Enough. You have the arm for it. "
-                  "Say what I am to be.", s_choice),
+        tree_node(s.yields, "Two hundred years, and nobody ever put it to me like that. Say what I am to be.", s_choice),
+        tree_node(s.duel_line, "Good. That, I understand.", []),
+        tree_node(s.kneels, "Enough. You have the arm for it. Say what I am to be.", s_choice),
         tree_node(s.bound_line, "Then the section is yours, and so am I. Point us at the knights.", []),
-        tree_node(s.destroy_line, "<It gets back to its feet and raises the blade.> Then do it properly.", []),
+        tree_node(s.destroy_line, "Then do it properly.", []),
         tree_node(s.answers, "The section holds. Point, and we go.", []),
-        tree_node(b.challenge, "<The Bonewright does not stop working. Behind it, something half-made pulls itself up out of the shale.> You "
-                  "raise them too. I can smell it on you. But I raise them here, from this ground, and the ground has never once asked me "
-                  "whom I follow.", [
-                      {"req": "Tribal 80+", "text": "<Reach into the ground beside it and raise one of its fallen yourself.> Ask it now.",
-                       "go": b.yields, "action": activate(b.knelt)},
+        tree_node(b.challenge, "You raise them too. I can smell it on you. But I raise them here, from this ground, and the ground "
+                  "has never asked me whom I follow.", [
+                      {"req": "Tribal 80+", "text": "This ground answers the better hand. That is mine now.",
+                       "go": b.yields, "action": activate(b.knelt), "icon": "Necromancer Icon"},
                       {"text": "Then I will take this ground from you.", "go": b.duel_line, "action": duel_b, "icon": "Fight Icon"},
                       {"text": "Not yet.", "go": "", "default": True}]),
-        tree_node(b.yields, "<The half-made thing turns its head away from the Bonewright, towards you, and waits.> It answers you before it "
-                  "answers me. Then I am yours, or I am nothing. Choose.", b_choice),
-        tree_node(b.duel_line, "Then take it. <It straightens, and the half-made things around it settle back into the shale to watch.>", []),
-        tree_node(b.kneels, "<The Bonewright sinks down among its own fallen and stops.> The ground is still mine, for a little while. Say "
-                  "what I am to be.", b_choice),
+        tree_node(b.yields, "It might. I would rather not learn which of us it chooses. I am yours, or I am nothing. Choose.", b_choice),
+        tree_node(b.duel_line, "Then take it.", []),
+        tree_node(b.kneels, "Enough. The ground is still mine, for a little while. Say what I am to be.", b_choice),
         tree_node(b.bound_line, "Then I raise them for you. There is a great deal of ground between here and that door.", []),
-        tree_node(b.destroy_line, "<It stands up out of its fallen.> Then they come down with me.", []),
+        tree_node(b.destroy_line, "Then they come down with me.", []),
         tree_node(b.answers, "Every one that falls, I raise for you.", []),
         tree_node(BRUSH_OFF, "You are the Bonecaller's, not ours. Go and do what you were sold for.", []),
     ]
@@ -305,7 +301,7 @@ def build_map():
     dealt_both = [exists(s.dealt), exists(b.dealt)]
     captains = if_action(exists(MASTER_CK), multi([
         all_of(dealt_both + [not_(exists(PUSHED))], multi([activate(PUSHED), say(
-            "Both captains answer to you now. The Bonecaller sends the whole horde at the line: Jehanne and her knights are all that stand.")])),
+            "Both captains answer to you now. The Bonecaller sends the whole horde at what is left of the knights' line.")])),
         relay(CHECK)]))
     no_knights = [not_(alive(k)) for k in KNIGHT_NAMES]
 

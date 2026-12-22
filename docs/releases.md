@@ -142,13 +142,35 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - the proof, reworded
+## Unreleased - the proof, the captains, and the dashes
 
 - **The Deadcaller's proof.** 0.99.69's Tribal 80 answer said *"Watch."* and his reply described one of his dead turning
   to you, but nothing on screen does that, so the line pointed at a skeleton that never existed. The branch is now a
   claim and his answer to it, in the Larloch and Vecna register the rest of the tree keeps: *"Nothing I cannot pay."*,
   *"Everyone pays. I collect."*, *"Not from me."*, then the mastery, whose *"So will you."* says what he
   collects. Text only, in `tools/build_necromancer_dialog_068.py` and both trees; every save.
+- **The captains' icons.** The Sergeant's Charisma 9 and Speech 100 replies and the Bonewright's Tribal 80 reply had
+  none; they take Attribute, Speech and the Necromancer skull. `tools/build_captain_icons_069.py`, after
+  build_necromancer_dialog_068 and before build_deadcaller_name_068 (still last). Every save.
+- **The captains' lines.** Eleven lines lose their stage directions. The Bonewright's Tribal 80 reply had you raise one
+  of its fallen, and its answer had a half-made thing turn to you; neither happens on screen. Now *"This ground answers
+  the better hand. That is mine now."* and *"It might. I would rather not learn which of us it chooses."* Same builder,
+  and build_crypt_master.py carries the same text. Every save.
+- **The both-captains line.** It said Jehanne and her knights were all that stand, but the Bonewright holds the ground
+  past her pillars, so she is usually dead by then. Now *"...sends the whole horde at what is left of the knights'
+  line."* A Plateau map edit: a save that has not yet entered the Plateau.
+- **The captains test the master.** A Necromancer with the stats used to kneel both captains in a click each. Now the
+  Sergeant wants a deed: its Charisma and Speech replies also need the war tide at -5 or lower (the oath's -3 and two
+  more steps: a knight group wiped, Jehanne's fall, or the Bonewright bound), and until then *"Hear me out."* gets
+  *"Not while that line holds. Break some of it, and I will listen. Or put me on my knees now."* The Bonewright takes
+  a price: its Tribal 80 reply gets *"The ground answers whoever feeds it. If I raise for you, I raise with what is
+  yours."*, then *"Take it."*, the duel, or leave. Binding it, talked down or beaten, takes half your current mana and
+  stops mana regeneration for ten minutes, and prints so. The stop is a timed modifier: the bot showed one survives a
+  reload, follows you to another map and clears itself when its time runs out. `tools/build_captain_trials_069.py`, after build_captain_icons_069 and before
+  build_deadcaller_name_068. Every save.
+- **No "--" in game text.** 62 in 60 lines of Fixt's own text, none of them vanilla's, rewritten by `tools/build_no_double_hyphen_069.py`
+  (a cut-off line ends in "...", the rest take a comma, colon or full stop), and Nostradamus's *"\*when\*"* loses
+  its asterisks. validate.py's new `double-hyphen` check fails on any that comes back. Every save.
 
 ---
 
