@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - the trials, reviewed
+## 0.99.71 - the trials, reviewed
 
 A review of how 0.99.70's trials play. `tools/build_captain_fixes_070.py`, after build_no_double_hyphen_069 and before
 build_deadcaller_name_068 (still last). Dialogue only, so every save.

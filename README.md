@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.70](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.70).
+-- currently [0.99.71](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.71).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.71** | the trials, reviewed | "Hear me out." shows only to a master who can talk the Sergeant down, beating the Bonewright binds it free, and the Bonewright names its price before you agree. |
 | **0.99.70** | the captains' trials | The captains want a deed or a price before they kneel, their replies carry skill-check icons, the Deadcaller's proof no longer claims a thing that never happens, and no "--" is left in game text. |
 | **0.99.69** | the craft | A Necromancer's talk with the Deadcaller tests your craft before you take its horde, and every Necromancer reply in the game carries a new skull icon. |
 | **0.99.68** | the crypt, played | One oath, captains who answer the master, a herald that appears beside you, the knights stop a sworn player from any side with the camera on the door knight, kills move the tide, and the Bonecaller is now the Deadcaller. |
@@ -148,7 +149,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.70 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.71 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).
