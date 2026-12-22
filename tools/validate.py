@@ -14,6 +14,7 @@ Fixt's own:
   spawn-reach       no generator adds a skeleton AI reaching far past its creature's own (check_spawn_reach)
   pacified-auras    no peaceful spawn keeps a damage oval that still burns the player (check_pacified_auras)
   double-hyphen     no "--" in Fixt's own game text; vanilla's lines are left as they ship (check_double_hyphen)
+  skill-icons       a Fixt reply gated on a stat or skill minimum, or the Necromancer perk, shows an icon (check_skill_icons)
   series-flow       the dead-step rule covers relays whose names start with "Fixt"
   nameless-spawns   leaves alone the maps tools/build_spawn_names.py deliberately skips, and does
                     not excuse a vanilla-inherited miss, because build_spawn_names repairs those
@@ -217,6 +218,53 @@ def check_double_hyphen(ctx):
     return fails
 
 
+SKILL_GATE = re.compile(r"(\+$|moreequal|greater)", re.I)
+# a perk test and the two lines before it, so a test wrapped directly in a NOT (shown to those WITHOUT the perk) is told apart
+PERK_TEST = re.compile(r"((?:[^\n]*\n){0,2}[^\n]*)=CHasPerkExpression\n\{\nPerks To Check For=Array\n\{\nItem Count=\d+\n((?:Perk To Check For=[^\n]*\n)+)")
+
+
+def check_skill_icons(ctx):
+    """A Fixt reply that only shows to a strong enough character says so with an icon.
+
+    Vanilla marks its stat and skill checks: 182 of 207 Speech minimums carry the Speech icon, 79 of 81 Barter minimums
+    the Barter icon, and most attribute minimums the Attribute icon. The crypt captains' Charisma, Speech and Tribal
+    replies shipped in 0.99.68 with none, and nothing caught it until a playtest (fixed 0.99.70). A reply counts as a
+    check when its Requirement= names a minimum can under Dialog/Requirements/Skills or Attributes ("CH 9+",
+    "Speech moreequal 100", "Tribal 80+"), or its Custom Requirement tests for the Necromancer perk (Fixt's skull icon,
+    0.99.69). A "less than" can is a weakness, not a check, and needs no icon. A reply whose text line is identical to
+    one in vanilla's copy of the file is vanilla's and is left alone.
+    """
+    import zipfile
+    van = zipfile.ZipFile(args.vanilla)
+    names = {n.lower(): n for n in van.namelist()}
+    cans = {n.rsplit("/", 1)[1][:-4]: n.split("/")[3] for n in van.namelist()
+            if n.startswith("Resources/Dialog/Requirements/") and n.endswith(".can") and n.count("/") > 3}
+    for p in (F / "Resources/Dialog/Requirements").rglob("*.can"):
+        cans[p.stem] = p.parent.name
+    fails = []
+    for f in ctx.files:
+        if f.suffix.lower() != ".dialogtree":
+            continue
+        rel = str(f.relative_to(F)).replace("\\", "/")
+        v = names.get(rel.lower())
+        vlines = set(van.read(v).decode("latin-1").replace("\r\n", "\n").split("\n")) if v else set()
+        for blk in f.read_bytes().decode("latin-1").replace("\r\n", "\n").split("\n\n"):
+            rt = re.search(r"^Reply Text=.*$", blk, re.M)
+            if not rt or rt.group(0) in vlines or re.search(r"^Icon=\S", blk, re.M):
+                continue
+            req = re.search(r"^Requirement=(.+)$", blk, re.M)
+            gate = req.group(1).strip() if req else ""
+            why = gate if cans.get(gate) in ("Skills", "Attributes") and SKILL_GATE.search(gate) else None
+            custom = blk.split("Custom Requirement=", 1)[1].split("Reply Text=", 1)[0] if "Custom Requirement=" in blk else ""
+            for m in PERK_TEST.finditer(custom):
+                if "/Necromancer\n" in m.group(2) and not re.search(r"=CExpressionNot\n\{\n[^\n]*$", m.group(1)):
+                    why = "the Necromancer perk"
+            if why:
+                fails.append("%s: reply %r is gated on %s but has no Icon= (Attribute Icon, Speach Skill Icon, "
+                             "Barter Skill Icon or Necromancer Icon)" % (f.name, rt.group(0)[len("Reply Text="):][:60], why))
+    return fails
+
+
 ctx = lhcheck.Context(F, args.vanilla, config=_modtools.fixt_config())
 try:
     findings, stats = lhcheck.run(ctx, only=lhcheck.split_ids(args.only), skip=lhcheck.split_ids(args.skip),
@@ -227,7 +275,8 @@ try:
                                          ("death-race", check_death_race, "flag-records"),
                                          ("spawn-reach", check_spawn_reach, "death-race"),
                                          ("pacified-auras", check_pacified_auras, "spawn-reach"),
-                                         ("double-hyphen", check_double_hyphen, "pacified-auras")])
+                                         ("double-hyphen", check_double_hyphen, "pacified-auras"),
+                                         ("skill-icons", check_skill_icons, "double-hyphen")])
 except ValueError as e:
     sys.exit(str(e))
 sys.exit(lhcheck.report(findings, stats, ctx.notes))

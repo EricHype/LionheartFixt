@@ -142,6 +142,15 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## Unreleased - every skill check shows its icon
+
+- **Nine more replies show their check.** validate.py's new `skill-icons` check fails on a Fixt reply gated on a stat or
+  skill minimum, or the Necromancer perk, that shows no icon; vanilla marks such checks, and the crypt captains shipped
+  bare in 0.99.68 with nothing to catch it. It found nine: the Hamlet raid's Speech 75 reply (two copies), the Daeva's
+  Speech 95 reply (three), the door knight's Speech 100 lie, and the Warning Troll's Strength 8, Perception 7 and
+  Intelligence 6 replies. They take the Speech or Attribute icon. `tools/build_skill_icons_071.py`, any time after the
+  builders of those four trees. Every save.
+
 ## 0.99.71 - the trials, reviewed
 
 A review of how 0.99.70's trials play. `tools/build_captain_fixes_070.py`, after build_no_double_hyphen_069 and before
