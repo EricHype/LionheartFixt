@@ -70,7 +70,9 @@ Warp Behavior=
 Icon=Speach Skill Icon
 
 Requirement=!None
-Custom Requirement=CIsGreaterThan
+Custom Requirement=CAND
+{
+Operand1=CIsGreaterThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -80,6 +82,20 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=-5
+}
+}
+Operator=
+Operand2=COR
+{
+Operand1=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Attributes/CH 9+
+}
+Operator=
+Operand2=CUseCannedExpressionExpression
+{
+Canned Expression=Dialog/Requirements/Skills/Speech/Speech moreequal 100
+}
 }
 }
 Reply Text=Hear me out.

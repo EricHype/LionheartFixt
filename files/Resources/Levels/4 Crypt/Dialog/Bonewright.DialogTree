@@ -143,7 +143,7 @@ Text=Then take it.
 Should Have Voiceover=0
 ------------------------------------------------------------
 Node ID=423 the bonewright's price
-Text=It might. The ground answers whoever feeds it. If I raise for you, I raise with what is yours.
+Text=It might. The ground answers whoever feeds it. If I raise for you, I raise with yours: half of what you carry, and none comes back for a while.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -192,64 +192,9 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Raise them for me.
 Go to node ID=426 the bonewright bound
-Custom Action=CMultipleActionsAction
-{
-Action=Array
-{
-Item Count=4
-Action=CTriggerRelayAction
+Custom Action=CTriggerRelayAction
 {
 Relay Name=Fixt Bonewright bound
-}
-Action=CTakeManaFromCharacterAction
-{
-Character to take mana from=$instigator
-Amount of mana to take=CMultiply
-{
-Operand1=CConstant
-{
-Constant Value=0.5
-}
-Operator=
-Operand2=CExpressionManaRemaining
-{
-}
-}
-Expression Context=$Instigator
-}
-Action=CAddCharacterModifierToCharacterAction
-{
-Modifier Description=The Bonewright's share
-Modification is permanent=0
-Character to modify=Player#1-9#
-Modifiers=Array
-{
-Item Count=1
-Modifier=CCharacterModifierDerivedAttribute
-{
-Modification Amount=CConstant
-{
-Constant Value=-100
-}
-Modification amount is a percent=1
-Allow Accumulation=1
-Derived character attribute to modify=Derived Character Attributes/Mana Replenishment Rate
-}
-}
-OPTIONAL Duration=CConstant
-{
-Constant Value=600
-}
-Expression Context=$Instigator
-}
-Action=CPrintCombatTextAction
-{
-Text to print=The Bonewright raises with your mana: half of it is gone, and none returns for ten minutes.
-Character to show text to=Player1
-Emphasize=1
-Suppress Duplicates=0
-}
-}
 }
 Is Default Reply=1
 

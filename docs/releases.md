@@ -142,6 +142,19 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## Unreleased - the trials, reviewed
+
+A review of how 0.99.70's trials play. `tools/build_captain_fixes_070.py`, after build_no_double_hyphen_069 and before
+build_deadcaller_name_068 (still last). Dialogue only, so every save.
+
+- **"Hear me out." keeps its promise.** It showed to every sworn master and answered *"Break some of it, and I will
+  listen."* A master without Charisma 9 or Speech 100 did that, came back and found only the duel. It now also needs
+  Charisma 9 or Speech 100, so a master who cannot talk the Sergeant down sees the duel, as before the trials.
+- **The duel road binds free.** Beating the Bonewright and binding it took half your mana as well, a price nobody named
+  and the fight had already paid. Only the talker's road pays now.
+- **The price is named.** *"If I raise for you, I raise with yours: half of what you carry, and none comes back for a
+  while."*, before you agree.
+
 ## 0.99.70 - the captains' trials
 
 - **The Deadcaller's proof.** 0.99.69's Tribal 80 answer said *"Watch."* and his reply described one of his dead turning
