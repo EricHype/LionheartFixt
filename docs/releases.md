@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - the proof, the captains, and the dashes
+## 0.99.70 - the captains' trials
 
 - **The Deadcaller's proof.** 0.99.69's Tribal 80 answer said *"Watch."* and his reply described one of his dead turning
   to you, but nothing on screen does that, so the line pointed at a skeleton that never existed. The branch is now a
