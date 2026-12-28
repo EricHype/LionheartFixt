@@ -75,10 +75,12 @@ MAPS = ["Levels/4 Crypt/3 Misc Crypt 1.zax", "Levels/4 Crypt/4 Misc Crypt 2.zax"
 
 # file stem, the name the dialog box prints, the nodes
 # added later, by build_necromancer_dialog_068.py: placed when present, so this builder runs before and after it
-LATER = {"22 the craft", "23 the price", "24 the proof", "403 the sergeant waits", "423 the bonewright's price"}
+LATER = {"22 the craft", "23 the price", "24 the proof", "403 the sergeant waits", "423 the bonewright's price",
+         "25a the new hand sergeant left", "25b the new hand bonewright left", "25c the new hand no captains"}
 GROUPS = [
     ("The Bonecaller", "Bonecaller", ["1 the bonecaller", "5 the answer", "10 bound", "15 the offer", "16 then go", "20 stands down",
-                                      "21 the bargain", "22 the craft", "23 the price", "24 the proof", "25 the new hand", "26 keep it", "27 the church", RETURN, "29 the line broken",
+                                      "21 the bargain", "22 the craft", "23 the price", "24 the proof", "25 the new hand",
+                                      "25a the new hand sergeant left", "25b the new hand bonewright left", "25c the new hand no captains", "26 keep it", "27 the church", RETURN, "29 the line broken",
                                       "120 the bonecaller calls"]),
     ("Herald of the Bonecaller", "Herald of the Bonecaller", ["200 the herald", "201 the herald steps aside", "202 the herald turns",
                                                               "203 the herald at the door", "204 the herald at the side crypt",

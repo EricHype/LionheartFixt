@@ -144,6 +144,12 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **The Deadcaller's mastery names the door, and counts its captains.** Found in play: `25 the new hand` ended "and then we will see about that door", but a Necromancer can reach it without ever hearing of the knights' door, and the only door
+  named by then is the herald's "the door you came down by". It now says: break the knights' line; they hold a door, and behind it is a spear that is his. It also said two captains would not take you on his word, when either or both may
+  already be dead. Node 25 is now four nodes, picked by the reply leading in on `Fixt Sergeant dealt with` and `Fixt Bonewright dealt with` (before the mastery only a death sets them): both standing, one left (named), none. Each prints
+  its own task line in place of the relay that named both captains; with none left, it also sets the push's once-guard, prints the push and runs the line-break check, which nothing else would ever run. `tools/build_new_hand_072.py`, after
+  build_captain_fixes_070.py and before build_deadcaller_name_068.py. Every save.
+
 - **Nine more replies show their check.** validate.py's new `skill-icons` check fails on a Fixt reply gated on a stat or
   skill minimum, or the Necromancer perk, that shows no icon; vanilla marks such checks, and the crypt captains shipped
   bare in 0.99.68 with nothing to catch it. It found nine: the Hamlet raid's Speech 75 reply (two copies), the Daeva's

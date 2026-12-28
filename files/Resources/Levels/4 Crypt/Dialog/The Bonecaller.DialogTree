@@ -493,8 +493,118 @@ Go to node ID=24 the proof
 Icon=Necromancer Icon
 
 Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
 Reply Text=Enough. Follow me.
 Go to node ID=25 the new hand
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=Enough. Follow me.
+Go to node ID=25a the new hand sergeant left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Enough. Follow me.
+Go to node ID=25b the new hand bonewright left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=Enough. Follow me.
+Go to node ID=25c the new hand no captains
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=23 the price
@@ -502,8 +612,118 @@ Text=An honest answer. The liars say nothing. This hill will ask more of you, an
 Should Have Voiceover=0
 
 Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
 Reply Text=I know the price. Now follow me.
 Go to node ID=25 the new hand
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=I know the price. Now follow me.
+Go to node ID=25a the new hand sergeant left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=I know the price. Now follow me.
+Go to node ID=25b the new hand bonewright left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=I know the price. Now follow me.
+Go to node ID=25c the new hand no captains
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=24 the proof
@@ -511,12 +731,122 @@ Text=Everyone pays. I collect.
 Should Have Voiceover=0
 
 Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
 Reply Text=Not from me.
 Go to node ID=25 the new hand
 Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=Not from me.
+Go to node ID=25a the new hand sergeant left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CExpressionNot
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+}
+Reply Text=Not from me.
+Go to node ID=25b the new hand bonewright left
+Is Default Reply=1
+
+
+Requirement=!None
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Sergeant dealt with
+Desired Minimum Count=1
+}
+}
+Operator=
+Operand2=CActionExpression
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonewright dealt with
+Desired Minimum Count=1
+}
+}
+}
+Reply Text=Not from me.
+Go to node ID=25c the new hand no captains
+Is Default Reply=1
 ------------------------------------------------------------
 Node ID=25 the new hand
-Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. And two of my captains will not take you on my word: the Sergeant holds the north, the Bonewright the ground past her pillars. Make each of them answer to you, and then we will see about that door.
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. Two of my captains will not take you on my word: the Sergeant holds the north, the Bonewright the ground past her pillars. Make them answer to you. Then break the knights' line. They hold a door, and behind it is a spear that is mine.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -537,6 +867,501 @@ Warp Behavior=
 Action=CTriggerRelayAction
 {
 Relay Name=Fixt the master's task
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Master of the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Joan is a companion
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=Joan leaves party and attacks player
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-3
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Sworn to the Bonecaller XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Player Friend,Scripted Custom 1,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Scripted Custom 2
+}
+Action=CActivateAction
+{
+Target Name=Fixt sworn to the Bonecaller
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=25a the new hand sergeant left
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. The Bonewright is down. The Sergeant holds the north, and it will not take you on my word. Make it answer to you. Then break the knights' line. They hold a door, and behind it is a spear that is mine.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then follow me.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=12
+Action=CActivateAction
+{
+Target Name=Fixt the horde's master
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CPrintCombatTextAction
+{
+Text to print=The horde is yours. The Sergeant in the north must answer to you, by word or by force.
+Character to show text to=Player1
+Emphasize=1
+Suppress Duplicates=0
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Master of the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Joan is a companion
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=Joan leaves party and attacks player
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-3
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Sworn to the Bonecaller XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Player Friend,Scripted Custom 1,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Scripted Custom 2
+}
+Action=CActivateAction
+{
+Target Name=Fixt sworn to the Bonecaller
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=25b the new hand bonewright left
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. The Sergeant is down. The Bonewright holds the ground past her pillars, and it will not take you on my word. Make it answer to you. Then break the knights' line. They hold a door, and behind it is a spear that is mine.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then follow me.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=12
+Action=CActivateAction
+{
+Target Name=Fixt the horde's master
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CPrintCombatTextAction
+{
+Text to print=The horde is yours. The Bonewright past Jehanne's pillars must answer to you, by word or by force.
+Character to show text to=Player1
+Emphasize=1
+Suppress Duplicates=0
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Master of the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Master of the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CIfAction
+{
+If=CCheckExistenceAction
+{
+Name To Check For=Joan is a companion
+Desired Minimum Count=1
+}
+Then=CTriggerRelayAction
+{
+Relay Name=Joan leaves party and attacks player
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt truce begins
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-3
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Sworn to the Deadcaller
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Sworn to the Bonecaller XP
+Experience Points To Add=1
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Player Friend,Scripted Custom 1,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Scripted Custom 2
+}
+Action=CActivateAction
+{
+Target Name=Fixt sworn to the Bonecaller
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Oath Kept
+}
+}
+}
+Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=25c the new hand no captains
+Text=One of the craft. Lead, then. My dead follow strength. When yours fails, they will return to me. So will you. My captains are down. Break the knights' line. They hold a door, and behind it is a spear that is mine.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Then follow me.
+Go to node ID=
+Custom Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=12
+Action=CActivateAction
+{
+Target Name=Fixt the horde's master
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CPrintCombatTextAction
+{
+Text to print=The horde is yours, and no captain stands against it. The Deadcaller sends the whole horde at what is left of the knights' line.
+Character to show text to=Player1
+Emphasize=1
+Suppress Duplicates=0
+}
+Action=CActivateAction
+{
+Target Name=Fixt the horde pushes
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CTriggerRelayAction
+{
+Relay Name=Fixt the line break check
+}
+}
 }
 Action=CAddCharacterModifierToCharacterAction
 {
