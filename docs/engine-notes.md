@@ -1194,6 +1194,16 @@ Name lists compare an entity's `Name` (`0x62bc00`, through `0x5b9b40`) and skip 
 
 `CAssignTemporaryTaskAction` pauses the AI named in `Original AI Type` for a `CPlaySequenceOnceAI`, whose `Speed To Play` (set `Cur Speed To Play` too) scales the clip and whose `Stop Action` runs at the end and must send `CSendAIDoneMessage` to release him. It works from a can with `$Trigger`, and the Stop Action dies with the creature, which a `CDelayAction` does not. `CPlayAnimationAction` with `AI To Interrupt` builds the same task (`0x5761d0`) but has no speed field and refuses if a task is already running. A sequence the model lacks is a silent no-op (`0x5406f0`). Clip lengths are `Duration` in the `.ANIMATION.GR2`. The `.mdl16` lists every sequence, so read all of it: a keyword filter hid Fidget, Run and GetUp from me.
 
+## Playing an animation between attacks, or on sight
+
+A creature plays an unused clip (the wolves' `Howl`, which no wolf calls) from a `CPlayAnimationAction` with `AI To Interrupt=CSkeletonAI`, in one of two places. **Between attacks:** as a branch of the `Shoot Completed` `CRandomAction`, as the Swordsman Dual casts. A creature with no skills must not be padded with `CActionSelectSkill`: a `CDelayAction` with a blank `Next Action` is the inert branch (vanilla's Titan Village has one). **On sight:** as the `Action` of a `CSkeletonTransition` into `Attack`.
+
+The second is safe only because of the order of a state change. `0x473b00` ends the old state's AI, starts the new one's, then runs the matching transitions last (`0x473e70`), marking each done unless its `Trigger` is `Every Time`. The animation swaps `CSkeletonAI` out while it plays, and on return the AI starts over (`0x4721e0` sets state 5, then 0), spots the target and re-enters `Attack`. `Once Per New Target` therefore plays once; **`Every Time` would roar, restart, re-enter Attack and roar again, and the creature would never fight.** Put the transition first: the action refuses while a `CTemporaryTaskAI` runs on the creature, and 108 vanilla cans add a temporary AI in their first transition into Attack.
+
+A transition list counts with `Array Count`, not `Item Count`.
+
+Proven 2026-12-27 with the Mod Tools' test wolf: howling after 1 in 3 bites, it kept attacking.
+
 ## How far the player can see
 
 There is no vision stat. The player sees as far as the fog of war is pushed back, and creatures in the fog fade out
