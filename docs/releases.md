@@ -144,6 +144,13 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **Every knight near Jehanne answers the door's alarm.** Found in play: "Then I draw." at the arrival door fires the knights' alarm before Jehanne's knights have spawned, and only one of their three groups checks the alarm when it spawns.
+  Six `Knight fight with Joan` and two `Knight Joan Forward` came out calm, could not be attacked, and the line could never break; Jehanne's intro scene would have calmed them again anyway. A new canned script, `Fixt Knights Take Up Arms`,
+  re-applies the alarm to both groups whenever the alarm is up. It runs one second after they spawn, after the intro scene and the truce's end and break, and from the tide report on every tide change, so a save already stuck on the
+  Plateau recovers at its next tide change. `tools/build_knights_rearm_072.py`.
+- **The Sergeant yields to a deed.** After the Charisma or Speech reply he now says *"The line has given ground since you swore. I felt it. Two hundred years, and it never has. Say what I am to be."*, not that nobody had put it to him like
+  that. Every save.
+
 - **The Deadcaller's mastery names the door, and counts its captains.** Found in play: `25 the new hand` ended "and then we will see about that door", but a Necromancer can reach it without ever hearing of the knights' door, and the only door
   named by then is the herald's "the door you came down by". It now says: break the knights' line; they hold a door, and behind it is a spear that is his. It also said two captains would not take you on his word, when either or both may
   already be dead. Node 25 is now four nodes, picked by the reply leading in on `Fixt Sergeant dealt with` and `Fixt Bonewright dealt with` (before the mastery only a death sets them): both standing, one left (named), none. Each prints

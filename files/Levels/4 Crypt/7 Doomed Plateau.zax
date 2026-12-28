@@ -53627,17 +53627,39 @@ CLayerSaveData
 												Name To Target=
 												Valid Targets=Scripted Custom 1
 											}
-											Action=CSetTargetTypeAction
+											Action=CMultipleActionsAction
 											{
-												Entity Name=Knight fight with Joan
-												Name To Target=
-												Valid Targets=Scripted Custom 1
+												Action=Array
+												{
+													Item Count=2
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight fight with Joan
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CUseCannedActionAction
+													{
+														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+													}
+												}
 											}
-											Action=CSetTargetTypeAction
+											Action=CMultipleActionsAction
 											{
-												Entity Name=Knight Joan Forward
-												Name To Target=
-												Valid Targets=Scripted Custom 1
+												Action=Array
+												{
+													Item Count=2
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Joan Forward
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CUseCannedActionAction
+													{
+														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+													}
+												}
 											}
 											Action=CSetTargetTypeAction
 											{
@@ -54385,17 +54407,39 @@ CLayerSaveData
 												Name To Target=
 												Valid Targets=Scripted Custom 1
 											}
-											Action=CSetTargetTypeAction
+											Action=CMultipleActionsAction
 											{
-												Entity Name=Knight fight with Joan
-												Name To Target=
-												Valid Targets=Scripted Custom 1
+												Action=Array
+												{
+													Item Count=2
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight fight with Joan
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CUseCannedActionAction
+													{
+														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+													}
+												}
 											}
-											Action=CSetTargetTypeAction
+											Action=CMultipleActionsAction
 											{
-												Entity Name=Knight Joan Forward
-												Name To Target=
-												Valid Targets=Scripted Custom 1
+												Action=Array
+												{
+													Item Count=2
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Joan Forward
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CUseCannedActionAction
+													{
+														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+													}
+												}
 											}
 											Action=CSetTargetTypeAction
 											{
@@ -89713,7 +89757,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -94205,7 +94259,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -99302,7 +99366,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -100889,7 +100963,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -102029,7 +102113,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -102641,7 +102735,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -103527,7 +103631,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -106303,7 +106417,17 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=7
+							Item Count=8
+							Action=CDelayAction
+							{
+								Next Action=CUseCannedActionAction
+								{
+									Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+								}
+								Delay=1
+								Plus or Minus=0
+								Forget Trigger=0
+							}
 							Action=CFadeToOpacityAction
 							{
 								Opacity To Fade To=0.4
@@ -110392,11 +110516,22 @@ CLayerSaveData
 							}
 							Action=CDelayAction
 							{
-								Next Action=CSetTargetTypeAction
+								Next Action=CMultipleActionsAction
 								{
-									Entity Name=Knight fight with Joan
-									Name To Target=
-									Valid Targets=Enemy,Scripted Custom 1
+									Action=Array
+									{
+										Item Count=2
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Knight fight with Joan
+											Name To Target=
+											Valid Targets=Enemy,Scripted Custom 1
+										}
+										Action=CUseCannedActionAction
+										{
+											Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+										}
+									}
 								}
 								Delay=0.5
 								Plus or Minus=0
@@ -114455,11 +114590,22 @@ CLayerSaveData
 										Sound=!None.wav
 										Target=Joan Skeleton#1-6#
 									}
-									Action=CSetTargetTypeAction
+									Action=CMultipleActionsAction
 									{
-										Entity Name=Knight fight with Joan
-										Name To Target=
-										Valid Targets=Enemy
+										Action=Array
+										{
+											Item Count=2
+											Action=CSetTargetTypeAction
+											{
+												Entity Name=Knight fight with Joan
+												Name To Target=
+												Valid Targets=Enemy
+											}
+											Action=CUseCannedActionAction
+											{
+												Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+											}
+										}
 									}
 									Action=CDeactivateAction
 									{
@@ -116944,11 +117090,22 @@ CLayerSaveData
 										Sound=!None.wav
 										Target=Joan Skeleton#1-6#
 									}
-									Action=CSetTargetTypeAction
+									Action=CMultipleActionsAction
 									{
-										Entity Name=Knight fight with Joan
-										Name To Target=
-										Valid Targets=Enemy
+										Action=Array
+										{
+											Item Count=2
+											Action=CSetTargetTypeAction
+											{
+												Entity Name=Knight fight with Joan
+												Name To Target=
+												Valid Targets=Enemy
+											}
+											Action=CUseCannedActionAction
+											{
+												Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+											}
+										}
 									}
 									Action=CDeactivateAction
 									{
