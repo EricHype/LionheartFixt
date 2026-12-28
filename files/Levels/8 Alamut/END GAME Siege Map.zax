@@ -481,14 +481,14 @@ CLayerSaveData
 									Operator=
 									Operand2=CConstant
 									{
-										Constant Value=4
+										Constant Value=5
 									}
 								}
 								Character to get attributes from=Player1
 								Then=CDisplayDialogTreeAction
 								{
 									Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-									Node ID=900 order crypt instrument
+									Node ID=900 order crypt fallen
 									Speaker=Fake Talker for NIS
 									Player Being Spoken To=Player1
 								}
@@ -503,20 +503,20 @@ CLayerSaveData
 										Operator=
 										Operand2=CConstant
 										{
-											Constant Value=3
+											Constant Value=4
 										}
 									}
 									Character to get attributes from=Player1
 									Then=CDisplayDialogTreeAction
 									{
 										Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-										Node ID=900 order crypt force
+										Node ID=900 order crypt instrument
 										Speaker=Fake Talker for NIS
 										Player Being Spoken To=Player1
 									}
 									Else=CIfExpressionAction
 									{
-										If Expression=CIsGreaterThan
+										If Expression=CIsEqualTo
 										{
 											Operand1=CVariableDerivedCharacterAttribute
 											{
@@ -525,26 +525,49 @@ CLayerSaveData
 											Operator=
 											Operand2=CConstant
 											{
-												Constant Value=0
+												Constant Value=3
 											}
 										}
 										Character to get attributes from=Player1
 										Then=CDisplayDialogTreeAction
 										{
 											Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-											Node ID=900 order crypt master
+											Node ID=900 order crypt force
 											Speaker=Fake Talker for NIS
 											Player Being Spoken To=Player1
 										}
-										Else=CDelayAction
+										Else=CIfExpressionAction
 										{
-											Next Action=CTriggerRelayAction
+											If Expression=CIsGreaterThan
 											{
-												Relay Name=Fixt order epilogue relay
+												Operand1=CVariableDerivedCharacterAttribute
+												{
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+												}
+												Operator=
+												Operand2=CConstant
+												{
+													Constant Value=0
+												}
 											}
-											Delay=0.1
-											Plus or Minus=0
-											Forget Trigger=0
+											Character to get attributes from=Player1
+											Then=CDisplayDialogTreeAction
+											{
+												Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+												Node ID=900 order crypt master
+												Speaker=Fake Talker for NIS
+												Player Being Spoken To=Player1
+											}
+											Else=CDelayAction
+											{
+												Next Action=CTriggerRelayAction
+												{
+													Relay Name=Fixt order epilogue relay
+												}
+												Delay=0.1
+												Plus or Minus=0
+												Forget Trigger=0
+											}
 										}
 									}
 								}

@@ -144,6 +144,11 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **Captains killed before the oath.** The Deadcaller now notices: his click opens a short reaction first (*"My Sergeant is down. I felt it go. The hill has changed since you came."*, or the Bonewright's, or both), naming no killer, since
+  the knights or a companion may have done it. And a master whose captain died before the oath no longer gets "You took the Deadcaller's army by force" and the slide that says he put them down: the line break prints the mixed wording and
+  writes `Fixt Crypt Line Broken`=5, a new end slide, *"...you took the Deadcaller's horde as its captains fell, and led the rest yourself..."*. `tools/build_captains_fallen_072.py`, then build_epilogue_stage.py. The reaction and the slide
+  text reach every save; the click and the line break a Plateau not yet entered.
+
 - **Every knight near Jehanne answers the door's alarm.** Found in play: "Then I draw." at the arrival door fires the knights' alarm before Jehanne's knights have spawned, and only one of their three groups checks the alarm when it spawns.
   Six `Knight fight with Joan` and two `Knight Joan Forward` came out calm, could not be attacked, and the line could never break; Jehanne's intro scene would have calmed them again anyway. A new canned script, `Fixt Knights Take Up Arms`,
   re-applies the alarm to both groups whenever the alarm is up. It runs one second after they spawn, after the intro scene and the truce's end and break, and from the tide report on every tide change, so a save already stuck on the

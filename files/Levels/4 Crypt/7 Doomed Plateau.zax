@@ -11232,96 +11232,296 @@ CLayerSaveData
 																					}
 																				}
 																			}
-																			Else=CMultipleActionsAction
+																			Else=CIfAction
 																			{
-																				Action=Array
+																				If=CCheckExistenceAction
 																				{
-																					Item Count=4
-																					Action=CMultipleActionsAction
+																					Name To Check For=Fixt Sergeant fallen
+																					Desired Minimum Count=1
+																				}
+																				Then=CMultipleActionsAction
+																				{
+																					Action=Array
+																					{
+																						Item Count=4
+																						Action=CMultipleActionsAction
+																						{
+																							Action=Array
+																							{
+																								Item Count=2
+																								Action=CMultipleActionsAction
+																								{
+																									Action=Array
+																									{
+																										Item Count=2
+																										Action=CActivateAction
+																										{
+																											Target Name=Fixt the line broken
+																											Play Activate Sound=0
+																											Delay Between Activations=0
+																											Warp Behavior=
+																										}
+																										Action=CUseCannedActionAction
+																										{
+																											Canned Object=Common Objects and Scripts/Fixt Bonecaller Line Broken
+																										}
+																									}
+																								}
+																								Action=CIfAction
+																								{
+																									If=CWasQuestEverActivatedAction
+																									{
+																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																									}
+																									Then=CIfAction
+																									{
+																										If=CNotAction
+																										{
+																											Action=CIsQuestCompletedAction
+																											{
+																												Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																											}
+																										}
+																										Then=CSetQuestSatusToCompletedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																										Else=
+																										Return failure if the If failes=0
+																									}
+																									Else=
+																									Return failure if the If failes=0
+																								}
+																							}
+																						}
+																						Action=CAddCharacterModifierToCharacterAction
+																						{
+																							Modifier Description=Crypt line broken
+																							Modification is permanent=1
+																							Character to modify=Player#1-9#
+																							Modifiers=Array
+																							{
+																								Item Count=1
+																								Modifier=CCharacterModifierDerivedAttribute
+																								{
+																									Modification Amount=CConstant
+																									{
+																										Constant Value=5
+																									}
+																									Modification amount is a percent=0
+																									Allow Accumulation=1
+																									Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																								}
+																							}
+																							OPTIONAL Duration=
+																							Expression Context=$Instigator
+																						}
+																						Action=CGiveExperiencePointsToAllPlayersAction
+																						{
+																							Get XP Frome=Fixt The line broken XP
+																							Experience Points To Add=1
+																						}
+																						Action=CPrintCombatTextAction
+																						{
+																							Text to print=The line breaks. The horde goes through the door behind you.
+																							Character to show text to=Player1
+																							Emphasize=1
+																							Suppress Duplicates=0
+																						}
+																					}
+																				}
+																				Else=CIfAction
+																				{
+																					If=CCheckExistenceAction
+																					{
+																						Name To Check For=Fixt Bonewright fallen
+																						Desired Minimum Count=1
+																					}
+																					Then=CMultipleActionsAction
 																					{
 																						Action=Array
 																						{
-																							Item Count=2
+																							Item Count=4
 																							Action=CMultipleActionsAction
 																							{
 																								Action=Array
 																								{
 																									Item Count=2
-																									Action=CActivateAction
+																									Action=CMultipleActionsAction
 																									{
-																										Target Name=Fixt the line broken
-																										Play Activate Sound=0
-																										Delay Between Activations=0
-																										Warp Behavior=
+																										Action=Array
+																										{
+																											Item Count=2
+																											Action=CActivateAction
+																											{
+																												Target Name=Fixt the line broken
+																												Play Activate Sound=0
+																												Delay Between Activations=0
+																												Warp Behavior=
+																											}
+																											Action=CUseCannedActionAction
+																											{
+																												Canned Object=Common Objects and Scripts/Fixt Bonecaller Line Broken
+																											}
+																										}
 																									}
-																									Action=CUseCannedActionAction
+																									Action=CIfAction
 																									{
-																										Canned Object=Common Objects and Scripts/Fixt Bonecaller Line Broken
-																									}
-																								}
-																							}
-																							Action=CIfAction
-																							{
-																								If=CWasQuestEverActivatedAction
-																								{
-																									Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
-																								}
-																								Then=CIfAction
-																								{
-																									If=CNotAction
-																									{
-																										Action=CIsQuestCompletedAction
+																										If=CWasQuestEverActivatedAction
 																										{
 																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
 																										}
+																										Then=CIfAction
+																										{
+																											If=CNotAction
+																											{
+																												Action=CIsQuestCompletedAction
+																												{
+																													Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																												}
+																											}
+																											Then=CSetQuestSatusToCompletedAction
+																											{
+																												Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																											}
+																											Else=
+																											Return failure if the If failes=0
+																										}
+																										Else=
+																										Return failure if the If failes=0
 																									}
-																									Then=CSetQuestSatusToCompletedAction
-																									{
-																										Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
-																									}
-																									Else=
-																									Return failure if the If failes=0
 																								}
-																								Else=
-																								Return failure if the If failes=0
 																							}
-																						}
-																					}
-																					Action=CAddCharacterModifierToCharacterAction
-																					{
-																						Modifier Description=Crypt line broken
-																						Modification is permanent=1
-																						Character to modify=Player#1-9#
-																						Modifiers=Array
-																						{
-																							Item Count=1
-																							Modifier=CCharacterModifierDerivedAttribute
+																							Action=CAddCharacterModifierToCharacterAction
 																							{
-																								Modification Amount=CConstant
+																								Modifier Description=Crypt line broken
+																								Modification is permanent=1
+																								Character to modify=Player#1-9#
+																								Modifiers=Array
 																								{
-																									Constant Value=3
+																									Item Count=1
+																									Modifier=CCharacterModifierDerivedAttribute
+																									{
+																										Modification Amount=CConstant
+																										{
+																											Constant Value=5
+																										}
+																										Modification amount is a percent=0
+																										Allow Accumulation=1
+																										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																									}
 																								}
-																								Modification amount is a percent=0
-																								Allow Accumulation=1
-																								Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																								OPTIONAL Duration=
+																								Expression Context=$Instigator
+																							}
+																							Action=CGiveExperiencePointsToAllPlayersAction
+																							{
+																								Get XP Frome=Fixt The line broken XP
+																								Experience Points To Add=1
+																							}
+																							Action=CPrintCombatTextAction
+																							{
+																								Text to print=The line breaks. The horde goes through the door behind you.
+																								Character to show text to=Player1
+																								Emphasize=1
+																								Suppress Duplicates=0
 																							}
 																						}
-																						OPTIONAL Duration=
-																						Expression Context=$Instigator
 																					}
-																					Action=CGiveExperiencePointsToAllPlayersAction
+																					Else=CMultipleActionsAction
 																					{
-																						Get XP Frome=Fixt The line broken XP
-																						Experience Points To Add=1
+																						Action=Array
+																						{
+																							Item Count=4
+																							Action=CMultipleActionsAction
+																							{
+																								Action=Array
+																								{
+																									Item Count=2
+																									Action=CMultipleActionsAction
+																									{
+																										Action=Array
+																										{
+																											Item Count=2
+																											Action=CActivateAction
+																											{
+																												Target Name=Fixt the line broken
+																												Play Activate Sound=0
+																												Delay Between Activations=0
+																												Warp Behavior=
+																											}
+																											Action=CUseCannedActionAction
+																											{
+																												Canned Object=Common Objects and Scripts/Fixt Bonecaller Line Broken
+																											}
+																										}
+																									}
+																									Action=CIfAction
+																									{
+																										If=CWasQuestEverActivatedAction
+																										{
+																											Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																										}
+																										Then=CIfAction
+																										{
+																											If=CNotAction
+																											{
+																												Action=CIsQuestCompletedAction
+																												{
+																													Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																												}
+																											}
+																											Then=CSetQuestSatusToCompletedAction
+																											{
+																												Quest=Levels/4 Crypt/Quests/Fixt The Doomed Line
+																											}
+																											Else=
+																											Return failure if the If failes=0
+																										}
+																										Else=
+																										Return failure if the If failes=0
+																									}
+																								}
+																							}
+																							Action=CAddCharacterModifierToCharacterAction
+																							{
+																								Modifier Description=Crypt line broken
+																								Modification is permanent=1
+																								Character to modify=Player#1-9#
+																								Modifiers=Array
+																								{
+																									Item Count=1
+																									Modifier=CCharacterModifierDerivedAttribute
+																									{
+																										Modification Amount=CConstant
+																										{
+																											Constant Value=3
+																										}
+																										Modification amount is a percent=0
+																										Allow Accumulation=1
+																										Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Crypt Line Broken
+																									}
+																								}
+																								OPTIONAL Duration=
+																								Expression Context=$Instigator
+																							}
+																							Action=CGiveExperiencePointsToAllPlayersAction
+																							{
+																								Get XP Frome=Fixt The line broken XP
+																								Experience Points To Add=1
+																							}
+																							Action=CPrintCombatTextAction
+																							{
+																								Text to print=The line breaks. You took the Deadcaller's army by force, and it goes through the door behind you.
+																								Character to show text to=Player1
+																								Emphasize=1
+																								Suppress Duplicates=0
+																							}
+																						}
 																					}
-																					Action=CPrintCombatTextAction
-																					{
-																						Text to print=The line breaks. You took the Deadcaller's army by force, and it goes through the door behind you.
-																						Character to show text to=Player1
-																						Emphasize=1
-																						Suppress Duplicates=0
-																					}
+																					Return failure if the If failes=0
 																				}
+																				Return failure if the If failes=0
 																			}
 																			Return failure if the If failes=0
 																		}
@@ -61152,12 +61352,60 @@ CLayerSaveData
 												}
 											}
 										}
-										Else=CDisplayDialogTreeAction
+										Else=CIfAction
 										{
-											Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
-											Node ID=1 the bonecaller
-											Speaker=$trigger
-											Player Being Spoken To=$Instigator
+											If=CCheckExistenceAction
+											{
+												Name To Check For=Fixt Sergeant fallen
+												Desired Minimum Count=1
+											}
+											Then=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt Bonewright fallen
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+													Node ID=1c the bonecaller captains down
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+													Node ID=1a the bonecaller sergeant down
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Return failure if the If failes=0
+											}
+											Else=CIfAction
+											{
+												If=CCheckExistenceAction
+												{
+													Name To Check For=Fixt Bonewright fallen
+													Desired Minimum Count=1
+												}
+												Then=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+													Node ID=1b the bonecaller bonewright down
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Else=CDisplayDialogTreeAction
+												{
+													Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+													Node ID=1 the bonecaller
+													Speaker=$trigger
+													Player Being Spoken To=$Instigator
+												}
+												Return failure if the If failes=0
+											}
+											Return failure if the If failes=0
 										}
 										Return failure if the If failes=0
 									}
