@@ -1202,7 +1202,7 @@ The second is safe only because of the order of a state change. `0x473b00` ends 
 
 A transition list counts with `Array Count`, not `Item Count`.
 
-Proven 2026-12-27 with the Mod Tools' test wolf: howling after 1 in 3 bites, it kept attacking.
+Proven 2026-12-27 with the Mod Tools' test wolf: howling after 1 in 3 bites, it kept attacking; set to howl on sight, it howled once as it noticed the player, then fought.
 
 ## How far the player can see
 
