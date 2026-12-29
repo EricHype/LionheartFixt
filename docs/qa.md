@@ -6416,6 +6416,9 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY14 | After CY10 | Hit him once | *"So. You are the first."* over him; he fights you and the knights, and the knights fight back; a second hit shows nothing new |
 | CY15 | After CY14, he survives, reach an ending | Watch the crypt slide | *"...Then you struck him, and he went to war on everything on the hill at once..."*; the save has `Fixt Deadcaller Unbound` 2 |
 | CY16 | *"Then go to war."*, then hit him at once, within a second | Click him after two seconds | A fight click, not *"Go, guest..."* |
+| CY17 | The Deadcaller, any character, Inquisitor included | Open him and pick *"<Leave him to his hill.>"* | The conversation closes, no fight; clicking him again reopens the opening |
+| CY18 | After CY17, never sworn | Walk to the knights' line | *"You walked past him without a word, and the dead remember it."*, the truce lapses, as before |
+| CY19 | Speech below 110, Divine below 80 | *"What are you?"*, *"Because you were told to."*, then *"Then keep your chain."* | The conversation closes, no fight |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |

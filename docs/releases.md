@@ -151,6 +151,11 @@ before concluding a resource does not exist.
   2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
   after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
 
+- **A way out of the Deadcaller that is not a boss fight.** Found in the crypt review. His opening's only plain exit was *"I have nothing to say to the dead."*, the boss fight, and the
+  offer's peaceful *"No."* is hidden from an Inquisitor; asking about his chain (*"Because you were told to."*, *"There may be another way."*) led to a node whose only ungated reply was the
+  fight. Both nodes now end with a leave reply, made the default: *"<Leave him to his hill.>"* and *"Then keep your chain."*. Leaving is not answering him, so the truce still lapses at
+  the knights' line as it always has. `tools/build_forced_fight_fixes_072.py`, then build_deadcaller_name_068.py. Every save.
+
 - **Striking the freed Deadcaller.** A hit from your side after the stand-down turned him on you and the knights, but the knights only fight the horde's tag, so he cut them down while they never
   raised a hand; it happened in silence, often from a companion's stray spell; and the unbound slide still said he fought beside them. The first such hit now tags him `Scripted Custom 1` so the
   knights fight him, shows *"So. You are the first."* over him, and makes `Fixt Deadcaller Unbound` 2, which picks a new slide: *"...Then you struck him, and he went to war on everything on the
