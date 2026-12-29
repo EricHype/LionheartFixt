@@ -260,10 +260,16 @@ KEPT = {
     ("Warning Troll.DialogTree", "91 that is ours"),
 }
 
+# Builder sources that ship but nothing opens: build_crypt_bonecaller_068 splits The Crypt Captains into the per-speaker
+# trees the maps open, and checks every node is placed. Judging the source failed this gate on every run (0.99.72 review).
+SOURCE_ONLY = {"The Crypt Captains.DialogTree"}
+
 fails = []
 tolerated = 0
 kept = 0
 for p in mod_trees:
+    if p.name in SOURCE_ONLY:
+        continue
     key = basename(p.name)
     tree = dt.parse(p.read_bytes().decode("latin-1"))
     orphans = unreachable(tree, entries[key])

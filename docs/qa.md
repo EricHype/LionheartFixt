@@ -6424,6 +6424,9 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY22 | The Garrison Camp's count keeper, tide 1 or more reached only by the order's word or a captain's death (no doors barred) | Ask about the line | *"...The line stands a little forward of where it has always stood..."*; no corridors named |
 | CY23 | Same, tide -1 or less from the oath alone | Same | *"Worse. The line stands behind where it has stood for two hundred years..."*; no galleries named |
 | CY24 | Swear the oath (instrument, not a Necromancer) | Read *"Owe?..."*, then break the line | Node 21 names the line, Jehanne and the spear; the line break prints *"The door is open. The Deadcaller will come for the spear."* |
+| CY25 | An Inquisitor at the Deadcaller | *"The Holy Office has a writ..."* | *"A church court. Your court judged the woman who held this hill once, at Rouen..."* |
+| CY26 | The Efreeti, Speech 80 to 94, Intelligence 6 or more | Read his greeting's wishes, then ask *"What are you?"* | The goodwill wish (*"I've heard stories of your kind..."*) in both lists |
+| CY27 | The Efreeti, Charisma 1 | Ask *"What are you?"* | No *"I wish I was stronger."*, in the greeting or after |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |

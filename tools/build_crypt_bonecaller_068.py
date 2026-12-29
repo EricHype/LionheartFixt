@@ -365,7 +365,9 @@ def build_plateau():
     done += n
     # the oath's break sets Sworn to 0
     p = [q for q in parts(z) if name_of(q) == BROKEN_OFF][0]
-    i = p.index("Modifier Description=Sworn to the Bonecaller" + CR)
+    # the name pass (build_deadcaller_name_068) renames this description once it has run; accept either
+    i = max(p.find("Modifier Description=Sworn to the Bonecaller" + CR), p.find("Modifier Description=Sworn to the Deadcaller" + CR))
+    assert i >= 0
     j = p.index("Expression Context=", i)
     seg = p[i:j]
     if "Constant Value=-1" + CR in seg:
@@ -411,6 +413,10 @@ def main():
     print("split trees changed:", build_split())
     print("plateau edits:", build_plateau())
     print("other maps retargeted:", build_other_maps())
+    # nodes 28 and 29 and the split write the "Bonecaller" names back; put the shown names right again, so a rerun ends
+    # byte-identical (found by the 0.99.72 crypt review's worktree rerun)
+    import build_deadcaller_name_068
+    build_deadcaller_name_068.main()
 
 
 if __name__ == "__main__":

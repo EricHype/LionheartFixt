@@ -151,6 +151,15 @@ before concluding a resource does not exist.
   2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
   after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
 
+- **The review's small items.** The Deadcaller's church line said the last thing the Church judged "still burns in the keep", though Jehanne says she was judged at Rouen, and
+  she may already have fallen; it now reads *"Your court judged the woman who held this hill once, at Rouen. It did not finish her. Serve your writ, then, and see whether it finishes
+  you."* The Efreeti's goodwill wish needed Speech 95 at his greeting and 80 after *"What are you?"*; both are 80. *"I wish I was stronger."* costs a point of Charisma, and only the
+  greeting's copy was hidden at Charisma 1; both are now. Jehanne's *"I will neep help"* reads "need". And three lines called the Deadcaller "it": the oathbreaker's print, the instrument's
+  task print and the instrument's slide now say "he". `tools/build_small_items_072.py`, then build_deadcaller_name_068.py. The trees and slide every save; the prints a Plateau not yet entered.
+- **Two tools found by the review.** build_crypt_bonecaller_068.py crashed on a rerun, because its Plateau step looked for the effect name the Deadcaller pass had renamed, and its node
+  sync wrote the old names back; it now accepts either and ends by re-running the name pass, so a rerun ends byte-identical. reachability.py failed on every run on The Crypt Captains, the
+  source the per-speaker trees are split from, which nothing opens; it now skips that source and passes.
+
 - **The count and the bargain say what happened.** Found in the crypt review. The Garrison's lines are gated only on the tide, which the order's word, a captain's death, the stand-down
   or the oath can each move, but named a cause: *"The corridors behind us are shut"*, *"Something is loose in the lower galleries"*. They now report the line itself: *"The line stands a
   little forward of where it has always stood"* and *"The line stands behind where it has stood for two hundred years"*. The freed-in-good-order balloon no longer credits *"the corridors you

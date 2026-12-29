@@ -42,7 +42,7 @@ Canned Expression=Dialog/Requirements/Attributes/IN 6+
 Operator=
 Operand2=CUseCannedExpressionExpression
 {
-Canned Expression=Dialog/Requirements/Skills/Speech/Speech moreequal 95
+Canned Expression=Dialog/Requirements/Skills/Speech/Speech moreequal 80
 }
 }
 Reply Text=I've heard stories of your kind -- I wish that I had a wish granted in generous goodwill, not twisted into a curse to amuse yourself.
@@ -147,6 +147,19 @@ Go to node ID=210 get lost
 Action work in progress=(intelligence >=7)
 
 Requirement=!None
+Custom Requirement=CIsGreaterThan
+{
+Operand1=CVariableCharacterAttribute
+{
+Character Attribute=Character Attributes/(CH) Charisma
+Enforce Value Range Limits=1
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=I wish I was stronger.
 Go to node ID=202 stronger
 
