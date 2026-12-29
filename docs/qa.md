@@ -6421,6 +6421,9 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY19 | Speech below 110, Divine below 80 | *"What are you?"*, *"Because you were told to."*, then *"Then keep your chain."* | The conversation closes, no fight |
 | CY20 | A master, one captain bound and one put down (Line Broken 2) | Watch the crypt slide | *"...One of its captains knelt to you and stood again; the other you put down..."* |
 | CY21 | Destroyed (not an Inquisitor), Inquisitor destroyed, and freed (*"Then go to war."*), each with the wish made for the knights | Same, one ending each | *"...destroyed the Deadcaller and spent your one wish on the knights..."* / *"...in the Holy Office's name, and spent your one wish..."* / *"...Then you spent your one wish on the knights, and left him the hill to fight for alone..."*; no separate knights slide |
+| CY22 | The Garrison Camp's count keeper, tide 1 or more reached only by the order's word or a captain's death (no doors barred) | Ask about the line | *"...The line stands a little forward of where it has always stood..."*; no corridors named |
+| CY23 | Same, tide -1 or less from the oath alone | Same | *"Worse. The line stands behind where it has stood for two hundred years..."*; no galleries named |
+| CY24 | Swear the oath (instrument, not a Necromancer) | Read *"Owe?..."*, then break the line | Node 21 names the line, Jehanne and the spear; the line break prints *"The door is open. The Deadcaller will come for the spear."* |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |

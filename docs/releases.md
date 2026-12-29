@@ -151,6 +151,13 @@ before concluding a resource does not exist.
   2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
   after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
 
+- **The count and the bargain say what happened.** Found in the crypt review. The Garrison's lines are gated only on the tide, which the order's word, a captain's death, the stand-down
+  or the oath can each move, but named a cause: *"The corridors behind us are shut"*, *"Something is loose in the lower galleries"*. They now report the line itself: *"The line stands a
+  little forward of where it has always stood"* and *"The line stands behind where it has stood for two hundred years"*. The freed-in-good-order balloon no longer credits *"the corridors you
+  shut first"*. And the instrument's bargain was told three ways: node 21 now names both halves (*"Break the knights' line, Jehanne and all... The spear beyond it is mine. Bring it..."*), and the
+  line break prints *"The door is open. The Deadcaller will come for the spear."*, not that your side was kept while the spear was still owed. `tools/build_garrison_bargain_072.py`, then
+  build_deadcaller_name_068.py. The trees every save; the two prints a Plateau not yet entered.
+
 - **Crypt end slides true in every state.** Found in the crypt review. The master slide (*"Its captains knelt to you, and you let them stand again"*) also showed for `Fixt Crypt Line Broken`
   2, one captain bound and one put down; 2 now has its own, *"One of its captains knelt to you and stood again; the other you put down."* A wish that freed the knights vanished from the
   destroyed, church and unbound endings, and the unbound one said the knights held their door after they had gone; each now has a freed version, as the kept slide had. And the destroyed and
