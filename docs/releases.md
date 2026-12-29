@@ -151,6 +151,12 @@ before concluding a resource does not exist.
   2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
   after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
 
+- **Crypt end slides true in every state.** Found in the crypt review. The master slide (*"Its captains knelt to you, and you let them stand again"*) also showed for `Fixt Crypt Line Broken`
+  2, one captain bound and one put down; 2 now has its own, *"One of its captains knelt to you and stood again; the other you put down."* A wish that freed the knights vanished from the
+  destroyed, church and unbound endings, and the unbound one said the knights held their door after they had gone; each now has a freed version, as the kept slide had. And the destroyed and
+  church slides said the horde lost "the only voice that had ever told it where to go", false once he had turned on it or his oath had broken; they now say *"Whatever he had been to the horde,
+  nothing took his place."* `tools/build_ending_fixes_072.py`, then build_epilogue_stage.py. The slides every save; the siege map an ending not yet reached.
+
 - **A way out of the Deadcaller that is not a boss fight.** Found in the crypt review. His opening's only plain exit was *"I have nothing to say to the dead."*, the boss fight, and the
   offer's peaceful *"No."* is hidden from an Inquisitor; asking about his chain (*"Because you were told to."*, *"There may be another way."*) led to a node whose only ungated reply was the
   fight. Both nodes now end with a leave reply, made the default: *"<Leave him to his hill.>"* and *"Then keep your chain."*. Leaving is not answering him, so the truce still lapses at

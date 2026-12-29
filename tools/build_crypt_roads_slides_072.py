@@ -50,11 +50,11 @@ RELAY_ELSE = ("CDelayAction" + CR + "{" + CR + "Next Action=CTriggerRelayAction"
 
 SLIDE_TEXT = {
     "900 order crypt destroyed":
-        "On the Doomed Plateau you destroyed the Deadcaller. The horde lost the only voice that had ever told it where to go. "
+        "On the Doomed Plateau you destroyed the Deadcaller. Whatever he had been to the horde, nothing took his place. "
         "It went on climbing for a while out of habit, and then, one season, nobody could say which, it stopped.",
     "900 order crypt church":
         "On the Doomed Plateau you destroyed the Deadcaller in the Holy Office's name. The Office filed him as a necromancer, "
-        "burned, though there was nothing left to burn. The horde lost the only voice that had ever told it where to go. The "
+        "burned, though there was nothing left to burn. Whatever he had been to the horde, nothing took his place. The "
         "file was closed as a victory, and nobody went back to check.",
     "900 order crypt kept":
         "On the Doomed Plateau you changed one word in a two-hundred-year-old order, and the Deadcaller kept his hill instead "

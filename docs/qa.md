@@ -6400,7 +6400,7 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CD3 | **Regression.** Same, both captains alive | Talk to the Deadcaller | His usual opening, no reaction |
 | CD4 | A Necromancer who killed a captain before swearing as master | Kill Jehanne and every knight | *"The line breaks. The horde goes through the door behind you."*, 9,000 XP; at the end, the slide *"...you took the Deadcaller's horde as its captains fell, and led the rest yourself..."* with the Deadcaller on the stage |
 | CD5 | **Regression.** A master who swore with both captains alive and killed both after ("No. You end here.") | Same | *"...You took the Deadcaller's army by force..."* and the by-force slide, as before |
-| CY1 | An ending reached with the Deadcaller destroyed, not an Inquisitor, the line never broken | Watch the crypt slide | *"On the Doomed Plateau you destroyed the Deadcaller..."* with the Lich on the stage, and no knights slide after it |
+| CY1 | An ending reached with the Deadcaller destroyed, not an Inquisitor, the line never broken, no wish | Watch the crypt slide | *"On the Doomed Plateau you destroyed the Deadcaller. Whatever he had been to the horde, nothing took his place..."* with the Lich on the stage, and no knights slide after it |
 | CY2 | Same, an Inquisitor | Same | *"...you destroyed the Deadcaller in the Holy Office's name..."* |
 | CY3 | The hill kept (*"Change one word. Keep."*), no wish for the knights | Same | *"...the Deadcaller kept his hill instead of taking a spear..."*, ending *"Nobody has told them to do anything else."* |
 | CY4 | Same, then the Efreeti's wish freed the knights | Same | The kept slide ending *"...The Deadcaller kept it after that with nobody to keep it from."*; no separate knights slide |
@@ -6419,6 +6419,8 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY17 | The Deadcaller, any character, Inquisitor included | Open him and pick *"<Leave him to his hill.>"* | The conversation closes, no fight; clicking him again reopens the opening |
 | CY18 | After CY17, never sworn | Walk to the knights' line | *"You walked past him without a word, and the dead remember it."*, the truce lapses, as before |
 | CY19 | Speech below 110, Divine below 80 | *"What are you?"*, *"Because you were told to."*, then *"Then keep your chain."* | The conversation closes, no fight |
+| CY20 | A master, one captain bound and one put down (Line Broken 2) | Watch the crypt slide | *"...One of its captains knelt to you and stood again; the other you put down..."* |
+| CY21 | Destroyed (not an Inquisitor), Inquisitor destroyed, and freed (*"Then go to war."*), each with the wish made for the knights | Same, one ending each | *"...destroyed the Deadcaller and spent your one wish on the knights..."* / *"...in the Holy Office's name, and spent your one wish..."* / *"...Then you spent your one wish on the knights, and left him the hill to fight for alone..."*; no separate knights slide |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |

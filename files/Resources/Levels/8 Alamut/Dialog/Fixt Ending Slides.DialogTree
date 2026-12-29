@@ -138,6 +138,58 @@ Relay Name=Fixt order epilogue relay
 }
 Is Default Reply=1
 ------------------------------------------------------------
+Node ID=900 order crypt unbound freed
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned on the horde he had raised. Then you spent your one wish on the knights, and left him the hill to fight for alone. The crypt was sealed again a generation later, from the outside, by men who would not say what they had heard.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt church freed
+Text=On the Doomed Plateau you destroyed the Deadcaller in the Holy Office's name, and spent your one wish on the knights. The Office filed him as a necromancer, burned, though there was nothing left to burn. Of the knights it filed nothing; no chapter roll records who made the wish. The file was closed as a victory, and nobody went back to check.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt destroyed freed
+Text=On the Doomed Plateau you destroyed the Deadcaller and spent your one wish on the knights. Two hundred years of holding a door ended in a season. Whatever he had been to the horde, nothing took his place. It went on climbing for a while out of habit, towards a door nobody held, and then, one season, nobody could say which, it stopped.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt master mixed
+Text=On the Doomed Plateau you took the Deadcaller's horde as your own. One of its captains knelt to you and stood again; the other you put down. The knights' line broke under them, and Jehanne with it. The dead still keep that hill. Nobody climbs it now to find out whose.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
 Node ID=900 order knights held
 Text=On the Doomed Plateau the knights' line stood forward of where it had stood for two hundred years when you left it. You had turned the war their way. It did not end anything: the knights were still dead, and still holding. But the knight at the fire who kept the count started, for the first time, to count forward.
 Should Have Voiceover=1
@@ -243,7 +295,7 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt church
-Text=On the Doomed Plateau you destroyed the Deadcaller in the Holy Office's name. The Office filed him as a necromancer, burned, though there was nothing left to burn. The horde lost the only voice that had ever told it where to go. The file was closed as a victory, and nobody went back to check.
+Text=On the Doomed Plateau you destroyed the Deadcaller in the Holy Office's name. The Office filed him as a necromancer, burned, though there was nothing left to burn. Whatever he had been to the horde, nothing took his place. The file was closed as a victory, and nobody went back to check.
 Should Have Voiceover=1
 
 Requirement=!None
@@ -256,7 +308,7 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt destroyed
-Text=On the Doomed Plateau you destroyed the Deadcaller. The horde lost the only voice that had ever told it where to go. It went on climbing for a while out of habit, and then, one season, nobody could say which, it stopped.
+Text=On the Doomed Plateau you destroyed the Deadcaller. Whatever he had been to the horde, nothing took his place. It went on climbing for a while out of habit, and then, one season, nobody could say which, it stopped.
 Should Have Voiceover=1
 
 Requirement=!None
