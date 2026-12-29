@@ -144,6 +144,12 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **Every road through the crypt now has an end slide.** Before, only the horde roads did (`Fixt Crypt Line Broken` 1 to 5); keeping the hill, freeing the Deadcaller, destroying him and the
+  knights' side all ended at the Plateau. The crypt step's "line never broken" branch now shows: the Deadcaller destroyed (an Inquisitor's version in the Holy Office's name), the hill kept (with a version if the
+  wish also freed the knights), or him freed (a new variable, `Fixt Deadcaller Unbound`, set by "Then go to war."). A new series step after it, with a Templar on the stage, covers the knights when none of those
+  apply: freed by the wish (three versions by the tide), or the line held, at tide 1 or more, where the quest log already says it "stands forward". `tools/build_crypt_roads_slides_072.py`, then
+  build_epilogue_stage.py and build_deadcaller_name_068.py. The stand-down variable reaches every save from that reply on; the slides an ending not yet reached.
+
 - **Captains killed before the oath.** The Deadcaller now notices: his click opens a short reaction first (*"My Sergeant is down. I felt it go. The hill has changed since you came."*, or the Bonewright's, or both), naming no killer, since
   the knights or a companion may have done it. And a master whose captain died before the oath no longer gets "You took the Deadcaller's army by force" and the slide that says he put them down: the line break prints the mixed wording and
   writes `Fixt Crypt Line Broken`=5, a new end slide, *"...you took the Deadcaller's horde as its captains fell, and led the rest yourself..."*. `tools/build_captains_fallen_072.py`, then build_epilogue_stage.py. The reaction and the slide

@@ -299,7 +299,7 @@ Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=6
+Item Count=7
 Action=CTriggerRelayAction
 {
 Relay Name=Fixt truce ends
@@ -365,6 +365,28 @@ Target Name=Fixt Bonecaller has turned
 Play Activate Sound=0
 Delay Between Activations=0
 Warp Behavior=
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=The Deadcaller unbound
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
 }
 }
 }
