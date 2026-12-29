@@ -54723,7 +54723,73 @@ CLayerSaveData
 					{
 						Action=Array
 						{
-							Item Count=6
+							Item Count=7
+							Action=CIfAction
+							{
+								If=CCheckExistenceAction
+								{
+									Name To Check For=Fixt Bonecaller has turned
+									Desired Minimum Count=1
+								}
+								Then=CIfAction
+								{
+									If=CNotAction
+									{
+										Action=CCheckExistenceAction
+										{
+											Name To Check For=Fixt Bonecaller struck
+											Desired Minimum Count=1
+										}
+									}
+									Then=CMultipleActionsAction
+									{
+										Action=Array
+										{
+											Item Count=3
+											Action=CAddCategoryAction
+											{
+												Target Name=Bonecaller
+												Categories to add=Scripted Custom 1
+											}
+											Action=CDisplayDialogBalloonAction
+											{
+												Dialog Tree File=Levels/4 Crypt/Dialog/The Bonecaller
+												Node ID=20b struck
+												Name of Position=Bonecaller
+												Position Offset=0.000000,-90.000000
+												After Action=
+												Include In Log=1
+											}
+											Action=CAddCharacterModifierToCharacterAction
+											{
+												Modifier Description=The Deadcaller struck after turning
+												Modification is permanent=1
+												Character to modify=Player#1-9#
+												Modifiers=Array
+												{
+													Item Count=1
+													Modifier=CCharacterModifierDerivedAttribute
+													{
+														Modification Amount=CConstant
+														{
+															Constant Value=1
+														}
+														Modification amount is a percent=0
+														Allow Accumulation=1
+														Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+													}
+												}
+												OPTIONAL Duration=
+												Expression Context=Player1
+											}
+										}
+									}
+									Else=
+									Return failure if the If failes=0
+								}
+								Else=
+								Return failure if the If failes=0
+							}
 							Action=CActivateAction
 							{
 								Target Name=Fixt Bonecaller struck

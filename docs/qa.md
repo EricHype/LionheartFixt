@@ -6413,6 +6413,9 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY11 | After CY10 | Wait two seconds, then click him; then do it again | Each time only *"Go, guest. I am taking back everything I raised, and it is a long count."* and *"<Leave him to it.>"*, which closes it; no second XP or tide report |
 | CY12 | After CY10, let the horde kill him, then reach an ending | Watch the crypt slide | The unbound slide, not *"you destroyed the Deadcaller"*; the save has no `Fixt Bonecaller Destroyed` |
 | CY13 | After CY10, kill him yourself, then reach an ending | Same | *"...you destroyed the Deadcaller..."* (or the Holy Office version); the save has `Fixt Bonecaller Destroyed` |
+| CY14 | After CY10 | Hit him once | *"So. You are the first."* over him; he fights you and the knights, and the knights fight back; a second hit shows nothing new |
+| CY15 | After CY14, he survives, reach an ending | Watch the crypt slide | *"...Then you struck him, and he went to war on everything on the hill at once..."*; the save has `Fixt Deadcaller Unbound` 2 |
+| CY16 | *"Then go to war."*, then hit him at once, within a second | Click him after two seconds | A fight click, not *"Go, guest..."* |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |

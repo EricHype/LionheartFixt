@@ -151,6 +151,13 @@ before concluding a resource does not exist.
   2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
   after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
 
+- **Striking the freed Deadcaller.** A hit from your side after the stand-down turned him on you and the knights, but the knights only fight the horde's tag, so he cut them down while they never
+  raised a hand; it happened in silence, often from a companion's stray spell; and the unbound slide still said he fought beside them. The first such hit now tags him `Scripted Custom 1` so the
+  knights fight him, shows *"So. You are the first."* over him, and makes `Fixt Deadcaller Unbound` 2, which picks a new slide: *"...Then you struck him, and he went to war on everything on the
+  hill at once..."*. The unbound click can also skips its swap if he is already struck, so a hit in the second after *"Then go to war."* no longer gives a hostile Deadcaller the talk click.
+  `tools/build_turned_struck_072.py`, after build_unbound_click_072.py; then build_epilogue_stage.py and build_deadcaller_name_068.py. The relay reaches a Plateau not yet entered; the line,
+  slide and can every save.
+
 - **A freed Deadcaller has nothing more to discuss.** After *"Then go to war."* his click still opened *"A living guest. How rare."*, with the oath, the Necromancer's craft and the Holy
   Office's writ on offer to something that had just thrown off every order. The reply now calls a new can, `Fixt Bonecaller Unbound Click`, which a second later swaps his click for one line,
   *"Go, guest. I am taking back everything I raised, and it is a long count."*, and *"<Leave him to it.>"*. The swap is in a can because a tree that names its own file hangs the loader.
