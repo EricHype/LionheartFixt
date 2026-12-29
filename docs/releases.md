@@ -144,6 +144,18 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **The stand-down road agrees with itself.** Found reviewing the road for the end slides. Talked down, the Deadcaller has turned on his own horde since 0.21.0, beside the knights,
+  but the voice rewrite gave him *"The knights first. The rest of this hill after..."*, the opposite. He now says *"...They will come for me the moment they notice. Let them. I raised every
+  one of them, and I know where the joints are."*, and the unbound slide says he turned on the horde. Three more: dying to that horde wrote `Fixt Bonecaller Destroyed` and showed "you destroyed
+  the Deadcaller", so once he has turned only a kill by you or a companion writes it; and his click still opened the whole conversation, so Speech could reach "Then go to war." again for
+  2,000 XP and tide +1 each time. The tide, XP and `Fixt Deadcaller Unbound` now pay once, and the five replies into `10 bound` need Unbound below 1. `tools/build_stand_down_fixes_072.py`,
+  after build_crypt_roads_slides_072.py and before build_deadcaller_name_068.py. The line, slide and repeat guard reach every save; the death check a Deadcaller not yet spawned.
+
+- **A freed Deadcaller has nothing more to discuss.** After *"Then go to war."* his click still opened *"A living guest. How rare."*, with the oath, the Necromancer's craft and the Holy
+  Office's writ on offer to something that had just thrown off every order. The reply now calls a new can, `Fixt Bonecaller Unbound Click`, which a second later swaps his click for one line,
+  *"Go, guest. I am taking back everything I raised, and it is a long count."*, and *"<Leave him to it.>"*. The swap is in a can because a tree that names its own file hangs the loader.
+  `tools/build_unbound_click_072.py`, after build_stand_down_fixes_072.py and before build_deadcaller_name_068.py. Every save that has not yet talked him down.
+
 - **Every road through the crypt now has an end slide.** Before, only the horde roads did (`Fixt Crypt Line Broken` 1 to 5); keeping the hill, freeing the Deadcaller, destroying him and the
   knights' side all ended at the Plateau. The crypt step's "line never broken" branch now shows: the Deadcaller destroyed (an Inquisitor's version in the Holy Office's name), the hill kept (with a version if the
   wish also freed the knights), or him freed (a new variable, `Fixt Deadcaller Unbound`, set by "Then go to war."). A new series step after it, with a Templar on the stage, covers the knights when none of those

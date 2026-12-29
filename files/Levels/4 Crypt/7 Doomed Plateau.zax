@@ -61562,27 +61562,71 @@ CLayerSaveData
 													Else=
 													Return failure if the If failes=0
 												}
-												Action=CAddCharacterModifierToCharacterAction
+												Action=CIfAction
 												{
-													Modifier Description=Deadcaller destroyed
-													Modification is permanent=1
-													Character to modify=Player#1-9#
-													Modifiers=Array
+													If=CNotAction
 													{
-														Item Count=1
-														Modifier=CCharacterModifierDerivedAttribute
+														Action=CCheckExistenceAction
 														{
-															Modification Amount=CConstant
-															{
-																Constant Value=1
-															}
-															Modification amount is a percent=0
-															Allow Accumulation=1
-															Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+															Name To Check For=Fixt Bonecaller has turned
+															Desired Minimum Count=1
 														}
 													}
-													OPTIONAL Duration=
-													Expression Context=$Instigator
+													Then=CAddCharacterModifierToCharacterAction
+													{
+														Modifier Description=Deadcaller destroyed
+														Modification is permanent=1
+														Character to modify=Player#1-9#
+														Modifiers=Array
+														{
+															Item Count=1
+															Modifier=CCharacterModifierDerivedAttribute
+															{
+																Modification Amount=CConstant
+																{
+																	Constant Value=1
+																}
+																Modification amount is a percent=0
+																Allow Accumulation=1
+																Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+															}
+														}
+														OPTIONAL Duration=
+														Expression Context=$Instigator
+													}
+													Else=CIfAction
+													{
+														If=CCheckCategoryAction
+														{
+															Target Name=$Instigator
+															Category to check for=Player,Player Friend,Player Shot
+														}
+														Then=CAddCharacterModifierToCharacterAction
+														{
+															Modifier Description=Deadcaller destroyed
+															Modification is permanent=1
+															Character to modify=Player#1-9#
+															Modifiers=Array
+															{
+																Item Count=1
+																Modifier=CCharacterModifierDerivedAttribute
+																{
+																	Modification Amount=CConstant
+																	{
+																		Constant Value=1
+																	}
+																	Modification amount is a percent=0
+																	Allow Accumulation=1
+																	Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+																}
+															}
+															OPTIONAL Duration=
+															Expression Context=$Instigator
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
 												}
 											}
 										}

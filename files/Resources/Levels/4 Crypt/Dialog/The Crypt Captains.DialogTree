@@ -36,15 +36,51 @@ Text=A living guest. How rare. The knights have not killed you, and I have not t
 Should Have Voiceover=0
 
 Requirement=Wielder IS
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=Something rides behind my eyes. It says you are bound too.
 Go to node ID=10 bound
 
 Requirement=General Divine Skills moreequal 80
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=I have unpicked bindings on lesser dead. Yours is still knotted.
 Go to node ID=10 bound
 Icon=Attribute Icon
 
 Requirement=Speech moreequal 80
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=Who gave your order? Do they still live to lift it?
 Go to node ID=10 bound
 Icon=Speach Skill Icon
@@ -144,6 +180,18 @@ Reply Text=Why keep doing it?
 Go to node ID=1 the bonecaller
 
 Requirement=!None
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=Because you were told to.
 Go to node ID=10 bound
 
@@ -251,7 +299,7 @@ Icon=Fight Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=20 stands down
-Text=Gone. After two centuries. No hand commands me now. The knights first. The rest of this hill after, and then whatever lies beneath it.
+Text=Gone. After two centuries. No hand commands me now. They will come for me the moment they notice. Let them. I raised every one of them, and I know where the joints are.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -261,11 +309,26 @@ Custom Action=CMultipleActionsAction
 {
 Action=Array
 {
-Item Count=7
+Item Count=6
 Action=CTriggerRelayAction
 {
 Relay Name=Fixt truce ends
 }
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonecaller has turned
+Desired Minimum Count=1
+}
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
 Action=CMultipleActionsAction
 {
 Action=Array
@@ -310,24 +373,6 @@ Action=CGiveExperiencePointsToAllPlayersAction
 Get XP Frome=Fixt Talked the Bonecaller Down XP
 Experience Points To Add=1
 }
-Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
-{
-Target Name=$Trigger
-New Category=Scripted Custom 2,Undead
-}
-Action=CSetTargetTypeAction
-{
-Entity Name=$Trigger
-Name To Target=
-Valid Targets=Enemy
-}
-Action=CActivateAction
-{
-Target Name=Fixt Bonecaller has turned
-Play Activate Sound=0
-Delay Between Activations=0
-Warp Behavior=
-}
 Action=CAddCharacterModifierToCharacterAction
 {
 Modifier Description=The Deadcaller unbound
@@ -352,7 +397,43 @@ Expression Context=$Instigator
 }
 }
 }
+Else=
+Return failure if the If failes=0
+}
+Action=COldBad_S_e_t__C_a_t_e_g_o_r_y_Action
+{
+Target Name=$Trigger
+New Category=Scripted Custom 2,Undead
+}
+Action=CSetTargetTypeAction
+{
+Entity Name=$Trigger
+Name To Target=
+Valid Targets=Enemy
+}
+Action=CActivateAction
+{
+Target Name=Fixt Bonecaller has turned
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Bonecaller Unbound Click
+}
+}
+}
 Icon=Exit Icon
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=20a unbound
+Text=Go, guest. I am taking back everything I raised, and it is a long count.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=<Leave him to it.>
+Go to node ID=
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=100 the bonewright
@@ -566,6 +647,18 @@ Reply Text=Keep your order, then. I will open the door, and you will owe me.
 Go to node ID=21 the bargain
 
 Requirement=!None
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=There may be another way. Let me see what binds you.
 Go to node ID=10 bound
 

@@ -68,10 +68,9 @@ SLIDE_TEXT = {
         "knights, and they went out on a hill where nothing was climbing towards them any more. The Deadcaller kept it "
         "after that with nobody to keep it from.",
     "900 order crypt unbound":
-        "On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years. He told you "
-        "what he would do with his will: the knights first, then the hill, then whatever lay beneath it. You never learned "
-        "how far down he got. The crypt was sealed again a generation later, from the outside, by men who would not say "
-        "what they had heard.",
+        "On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned "
+        "on the horde he had raised. He had raised every one of them, and he knew where the joints were. The knights held "
+        "their door that season with something on the hill fighting beside them, and never asked what it was.",
     "900 order knights freed forward":
         "On the Doomed Plateau you spent your one wish on the knights, and two hundred years of holding a door ended between "
         "one step and the next. They went out from a line that was moving forward. No chapter roll records who made the wish.",

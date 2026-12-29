@@ -6404,11 +6404,15 @@ Already run by the play bot (2026-12-11), so no need to repeat: CK12 (`ck12dhit`
 | CY2 | Same, an Inquisitor | Same | *"...you destroyed the Deadcaller in the Holy Office's name..."* |
 | CY3 | The hill kept (*"Change one word. Keep."*), no wish for the knights | Same | *"...the Deadcaller kept his hill instead of taking a spear..."*, ending *"Nobody has told them to do anything else."* |
 | CY4 | Same, then the Efreeti's wish freed the knights | Same | The kept slide ending *"...The Deadcaller kept it after that with nobody to keep it from."*; no separate knights slide |
-| CY5 | The Deadcaller freed (*"Then go to war."*), alive at the end | Same | *"...you cut the order that had held the Deadcaller to a spear..."*. The save lists `Fixt Deadcaller Unbound` from that reply on |
+| CY5 | The Deadcaller freed (*"Then go to war."*), alive at the end | Same | *"...you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned on the horde he had raised..."*. The save lists `Fixt Deadcaller Unbound` from that reply on |
 | CY6 | Never sworn, the wish freed the knights, tide 1 or more / below 0 / 0 | Same, one ending each | A Templar on the stage, and *"...They went out from a line that was moving forward..."* / *"...a crypt you had made worse..."* / *"...nothing left to push against..."* |
 | CY7 | Never sworn, no wish, tide 1 or more (both doors barred, or a captain killed) | Same | A Templar on the stage, *"...the knights' line stood forward of where it had stood for two hundred years..."* |
 | CY8 | **Negative.** Never sworn, no wish, tide 0 or below, the Deadcaller alive and never kept or freed | Same | No crypt slide and no knights slide; the series goes straight on to the Inquisition step |
 | CY9 | **Regression.** Each of the horde roads (Line Broken 1 to 5) | Same | Its slide as before, and no knights slide after it |
+| CY10 | The Deadcaller, Speech 110 or Divine 80, never sworn | *"Then go to war."*, then watch | He says *"...They will come for me the moment they notice. Let them. I raised every one of them, and I know where the joints are."*; the horde turns on him and he fights it beside the knights; 2,000 XP and the tide report once |
+| CY11 | After CY10 | Wait two seconds, then click him; then do it again | Each time only *"Go, guest. I am taking back everything I raised, and it is a long count."* and *"<Leave him to it.>"*, which closes it; no second XP or tide report |
+| CY12 | After CY10, let the horde kill him, then reach an ending | Watch the crypt slide | The unbound slide, not *"you destroyed the Deadcaller"*; the save has no `Fixt Bonecaller Destroyed` |
+| CY13 | After CY10, kill him yourself, then reach an ending | Same | *"...you destroyed the Deadcaller..."* (or the Holy Office version); the save has `Fixt Bonecaller Destroyed` |
 | CK20 | Same | Clear a captain, walk away, come back | Knights hold the ground where it stood, as before, at its new place |
 | CK21 | **Regression.** The Plateau | Look at the large ghouls, the Revenants and the herald | They wear their own colours and size, unchanged |
 | CK22 | `beforefloor2`, companions in the party | Fight the dead by the door, and keep fighting while you cross a herald's ground | No herald comes while you or a companion are still hitting the dead |
