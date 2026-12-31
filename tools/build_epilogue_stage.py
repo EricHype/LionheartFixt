@@ -139,6 +139,11 @@ def series(last):
     assert "CShowCreditsAction" in steps[-1] and all("CShowCreditsAction" not in s for s in steps[:-1])
     CAST.clear()
     CAST.update({n: f for n, s in enumerate(steps[:-1]) if (f := figure(s))})
+    # a figure spawns with its AIs removed, so it keeps its can's Cur Sequence for the whole slide: anything but Idle
+    # that the model lacks draws GRANNY MODEL (Brother Pau and Cervantes, Snapshot; build_stage_figure_idle_072.py)
+    for can in sorted(set(CAST.values())):
+        cs = re.findall(r"\n\t\tCur Sequence=([^\r\n]*)", lhbuild.read("Resources/" + can + ".can"))
+        assert cs and cs[-1].strip().lower() == "idle", "stage figure %s starts in %r, not Idle" % (can, cs[-1:])
     new = part
     for n, s in enumerate(steps):
         assert new.count(s) == 1, n

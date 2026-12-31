@@ -144,6 +144,12 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **Brother Pau and Cervantes stand on the end-slide stage.** Found by the bot. The stage spawns each slide's figure with its AIs
+  removed, so the figure keeps the animation its can was saved with, and these two were saved as `Snapshot`, which neither model
+  has: both stood as the purple GRANNY MODEL placeholder for their whole slide (the cult slide, and Cervantes's). Both cans now start
+  in Idle; everywhere else their AI sets the animation at once. `tools/build_stage_figure_idle_072.py`, and build_epilogue_stage.py
+  now refuses a figure whose can does not start in Idle. Watched: 17 slides, no placeholder.
+
 - **The Deadcaller fights without GRANNY MODEL.** Reported from play. 0.99.35 pointed his weapon at `OneHandedSwing` to reach his model's
   `OneHandedSwing_01`/`_02`, but those are the only underscore-numbered clips in the game, and the prefix match vanilla shows (`Attack` to `Attack01`)
   does not cross the underscore. The bot caught the placeholder over him for as long as he fought after turning. His weapon now names
