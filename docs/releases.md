@@ -144,6 +144,12 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **The Deadcaller fights without GRANNY MODEL.** Reported from play. 0.99.35 pointed his weapon at `OneHandedSwing` to reach his model's
+  `OneHandedSwing_01`/`_02`, but those are the only underscore-numbered clips in the game, and the prefix match vanilla shows (`Attack` to `Attack01`)
+  does not cross the underscore. The bot caught the placeholder over him for as long as he fought after turning. His weapon now names
+  `OneHandedSwing_01` exactly, the form vanilla uses on Vodyanoi Cave Super; one swing instead of two. All three tiers, `tools/build_attack_clips.py`.
+  Watched again: 0 of 75 frames. A can edit, so it reaches a Deadcaller not yet spawned.
+
 - **The stand-down road agrees with itself.** Found reviewing the road for the end slides. Talked down, the Deadcaller has turned on his own horde since 0.21.0, beside the knights,
   but the voice rewrite gave him *"The knights first. The rest of this hill after..."*, the opposite. He now says *"...They will come for me the moment they notice. Let them. I raised every
   one of them, and I know where the joints are."*, and the unbound slide says he turned on the horde. Three more: dying to that horde wrote `Fixt Bonecaller Destroyed` and showed "you destroyed
@@ -164,8 +170,9 @@ before concluding a resource does not exist.
   or the oath can each move, but named a cause: *"The corridors behind us are shut"*, *"Something is loose in the lower galleries"*. They now report the line itself: *"The line stands a
   little forward of where it has always stood"* and *"The line stands behind where it has stood for two hundred years"*. The freed-in-good-order balloon no longer credits *"the corridors you
   shut first"*. And the instrument's bargain was told three ways: node 21 now names both halves (*"Break the knights' line, Jehanne and all... The spear beyond it is mine. Bring it..."*), and the
-  line break prints *"The door is open. The Deadcaller will come for the spear."*, not that your side was kept while the spear was still owed. `tools/build_garrison_bargain_072.py`, then
-  build_deadcaller_name_068.py. The trees every save; the two prints a Plateau not yet entered.
+  line break prints *"The line breaks, and the dead go through the door. The Deadcaller will come for the spear."*, not *"The Deadcaller owes you nothing."*.
+  `tools/build_garrison_bargain_072.py`, then build_deadcaller_name_068.py. The trees every save; the prints a Plateau not yet entered. The bot caught the first try: it rewrote a print
+  only a save sworn before the master and the instrument existed can reach, and the instrument still read *"owes you nothing"* (`tools/build_bargain_print_072.py` moves it).
 
 - **Crypt end slides true in every state.** Found in the crypt review. The master slide (*"Its captains knelt to you, and you let them stand again"*) also showed for `Fixt Crypt Line Broken`
   2, one captain bound and one put down; 2 now has its own, *"One of its captains knelt to you and stood again; the other you put down."* A wish that freed the knights vanished from the

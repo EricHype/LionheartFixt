@@ -1046,6 +1046,12 @@ the swing probably lands nothing. Clip names are not standard: the `Boss Lich` m
 swings `OneHandedSwing_01`/`_02`, and `ShamanGreater` has no melee clip at all. Before putting a creature on a model,
 read the model's clip list. `tools/build_attack_clips.py` fixed the four cans that got this wrong.
 
+**Corrected 2026-12-30: the match does not cross an underscore.** `OneHandedSwing` did not reach `OneHandedSwing_01`/`_02`:
+the bot watched the Deadcaller show the placeholder for as long as he fought, and naming `OneHandedSwing_01` exactly
+cleared it (0 of 75 frames, same watch). The rule the evidence supports is a trailing-digits group (`Attack` for
+`Attack01`), not a free prefix; the exact clip name always works (`Attack01` on Vodyanoi Cave Super's weapon). The
+Boss Lich's are the only underscore-numbered clips in the game. Not settled in the decompiler.
+
 ## Critical hits apply to unarmed attacks
 
 `CriticalChance` is `Luck` plus, **only when a bow or crossbow is equipped**, a component scaled from

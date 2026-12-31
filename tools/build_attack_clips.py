@@ -9,6 +9,10 @@ the engine draws its "GRANNY MODEL" placeholder for the swing. The strike itself
   * **The Bonecaller** (`Monster Cans/Undead/Boss Lich*.can`, three tiers, Fixt 0.21.0) wears the vanilla `Boss Lich`
     model, which no vanilla creature ever used and whose swings alone in the game are named `OneHandedSwing_01`/`_02`.
     The can was given the ghouls' `Attack`. Now `OneHandedSwing`, both swings at random as the can already asks.
+    **Corrected 2026-12-30:** `OneHandedSwing` did not reach `OneHandedSwing_01`/`_02`. The bot watched him show GRANNY
+    MODEL for as long as he fought after the turn. Vanilla's `Attack` reaches `Attack01` with no underscore, and these
+    are the only underscore clips in the game, so the prefix rule above is unproven across `_`. Now the exact clip
+    name `OneHandedSwing_01`, the form vanilla proves (`Attack01` on Vodyanoi Cave Super's weapon). One swing, not two.
   * **The Hujark General** (`5 Nostrodomus/Character Templates/Hujark General.can`, vanilla) wears `ShamanGreater`,
     which has no melee clip at all, under a melee weapon playing `AttackOneHanded`. Now `SpellCast`, the model's only
     attacking clip. It carries no strike trigger, so whether his blow lands is no worse than before; the placeholder
@@ -30,17 +34,20 @@ from build_shrine_repairs import register
 
 LICH = [f"Resources/Monster Cans/Undead/Boss Lich{t}.can" for t in ("", " Tough", " Super")]
 GENERAL = "Resources/Levels/5 Nostrodomus/Character Templates/Hujark General.can"
-EDITS = [(rel, "Attack", "OneHandedSwing") for rel in LICH] + [(GENERAL, "AttackOneHanded", "SpellCast")]
+# the Lich went Attack -> OneHandedSwing (0.99.35) -> OneHandedSwing_01 (2026-12-30); either earlier name is replaced
+EDITS = [(rel, ("Attack", "OneHandedSwing"), "OneHandedSwing_01") for rel in LICH] + [(GENERAL, ("AttackOneHanded",), "SpellCast")]
 
 
 def build():
     done = []
-    for rel, old, new in EDITS:
+    for rel, olds, new in EDITS:
         t = lhbuild.read(rel)
-        o, n = T + "Sequence Name=" + old + CR, T + "Sequence Name=" + new + CR
-        if t.count(n) == 1 and o not in t:
+        n = T + "Sequence Name=" + new + CR
+        found = [T + "Sequence Name=" + x + CR for x in olds if T + "Sequence Name=" + x + CR in t]
+        if t.count(n) == 1 and not found:
             continue
-        assert t.count(o) == 1, "%s: expected one weapon sequence %s" % (rel, old)
+        assert len(found) == 1 and t.count(found[0]) == 1, "%s: expected one weapon sequence of %s" % (rel, olds)
+        o = found[0]
         i = t.index(o)
         assert "CPlugInBehaviorPlaySequence" in t[i - 300:i], "%s: %s is not a weapon sequence" % (rel, old)
         (lhbuild.FX / rel).write_bytes(t.replace(o, n, 1).encode("latin-1"))
