@@ -142,6 +142,33 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## Unreleased - the crypt, reviewed
+
+Three read-only reviews of the act after 0.99.72. `tools/build_crypt_review_073.py`, after build_deadcaller_seizes_072 and before
+build_epilogue_stage and build_deadcaller_name_068 (still last). Rows CY34 to CY49.
+
+- **The ally road is a series of checks.** Freeing the Deadcaller needed Speech 110 or Divine 80, so the road a necromancer takes
+  sat behind two high checks in different schools. Asked for "a series of skills, but they don't all need to be high checks":
+  freeing him now takes Speech 70, Divine 60 or Raise Undead 50 (a new reply with the skull, *"I know this binding..."*), and
+  being his peer still takes Raise Undead 80. The opening's Speech 80 reply no longer leads to a node that needs more.
+- **A settled Deadcaller stays settled.** A sworn player could still free him, and a Wielder who kept the order could keep it
+  again for 4,000 XP each time, or swear to him or free him after. Every reply that starts a new road with him now needs him
+  not freed, not sworn to and not kept.
+- **His ally cannot strike his dead for free.** Hitting one of his dead broke the truce but left him friendly, and the slide
+  said he let you walk his hill. Now it turns him as a blow to him does: *"So. You are the first."*, Unbound 2, the struck slide.
+- **Lines true in every state.** He no longer says the offer will not come twice, or that he will not hold them back again (it
+  reopens); node 20 no longer says the knights hold the door after the wish; the betrayal no longer tells a Raise Undead 60
+  caster they cannot raise a corpse, and its slide says "like an apprentice"; his dead no longer tell his ally "He is waiting"
+  or a master "You promised him the door". The Garrison's replies lead to answers for their own question, it stops naming
+  Jehanne once she has fallen, and the line-slip print no longer blames "the galleries you opened". Three lines no longer
+  assume a man: Jehanne's "brother", the Efreeti's "son of the order", and the wall knight's "the man who comes".
+- **New end slides.** Jehanne fallen (before, the slide said she went on standing, or thanked you); sworn with the line unbroken
+  (before, no crypt slide); the kept hill that woke again (`Fixt The Quiet Broken`, which the Efreeti also reads); and the
+  wish kept in the struck and betrayed slides.
+
+The trees reach every save, the slides an ending not yet reached; the ally's strike, the quiet breaking and the print need a
+save that has not yet entered the Doomed Plateau.
+
 ## 0.99.72 - the Deadcaller takes the horde
 
 The crypt review, played by the bot: CY10, CY13, CY18, CY22 to CY24 and CY28 passed. Not yet played: his leaving the Plateau (CY12's new
@@ -169,7 +196,7 @@ form), his death to the knights (CY30), the truce at the knights' line (CY32) an
   `OneHandedSwing_01` exactly, the form vanilla uses on Vodyanoi Cave Super; one swing instead of two. All three tiers, `tools/build_attack_clips.py`.
   Watched again: 0 of 75 frames. A can edit, so it reaches a Deadcaller not yet spawned.
 
-- **The stand-down road agrees with itself.** Found reviewing the road for the end slides. Talked down, the Deadcaller has turned on his own horde since 0.21.0, beside the knights,
+- **The stand-down road agrees with itself.** (The seize, above, replaced this line and slide in the same release.) Found reviewing the road for the end slides. Talked down, the Deadcaller has turned on his own horde since 0.21.0, beside the knights,
   but the voice rewrite gave him *"The knights first. The rest of this hill after..."*, the opposite. He now says *"...They will come for me the moment they notice. Let them. I raised every
   one of them, and I know where the joints are."*, and the unbound slide says he turned on the horde. Three more: dying to that horde wrote `Fixt Bonecaller Destroyed` and showed "you destroyed
   the Deadcaller", so once he has turned only a kill by you or a companion writes it; and his click still opened the whole conversation, so Speech could reach "Then go to war." again for

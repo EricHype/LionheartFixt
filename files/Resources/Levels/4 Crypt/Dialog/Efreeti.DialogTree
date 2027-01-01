@@ -218,7 +218,9 @@ Action=CIfAction
 {
 If=CExpressionAction
 {
-Expression=CIsGreaterThanOrEqual
+Expression=CAND
+{
+Operand1=CIsGreaterThanOrEqual
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -228,6 +230,20 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
 }
 }
 Character to get attributes from=$Instigator
@@ -617,7 +633,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=101 the order's debt
-Text=<The flames bank low.> A son of the order that rubbed my lamp. Your elder asked me for aid against the dead, and I gave him precisely that: dead that never stop. You ask the way he should have. Very well. Have both. The knights go free, and you may have the thing he should have asked for besides.
+Text=<The flames bank low.> One of the order that rubbed my lamp. Your elder asked me for aid against the dead, and I gave him precisely that: dead that never stop. You ask the way he should have. Very well. Have both. The knights go free, and you may have the thing he should have asked for besides.
 Should Have Voiceover=0
 
 Requirement=!None

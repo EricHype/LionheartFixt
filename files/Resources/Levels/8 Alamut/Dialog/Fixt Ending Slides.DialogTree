@@ -255,6 +255,58 @@ Relay Name=Fixt order epilogue relay
 }
 Is Default Reply=1
 ------------------------------------------------------------
+Node ID=900 order crypt unbound betrayed freed
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You raised the dead like an apprentice, when you raised them at all, so he had no use for you, and he set his dead on you before you were out of earshot. You also spent your one wish on the knights, and they went out from a door he never got through. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt unbound struck freed
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. He judged you worth keeping, and then you struck him, and he set everything on the hill against you. You also spent your one wish on the knights, and they went out from a door he never got through. He was gone from the hill by the time anyone looked again. He has a long memory, and you are in it.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt kept woke
+Text=On the Doomed Plateau you changed one word in a two-hundred-year-old order, and the Deadcaller kept his hill instead of taking a spear. The hill went quiet, then woke again, and his dead came for you. He had let the spear go. You went through the knights' door and took it anyway. The dead still keep the hill.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt sworn
+Text=On the Doomed Plateau you gave the Deadcaller your oath, and the knights' line still held when you left the hill. He had waited two hundred years for their door. He is waiting still, and now he is waiting for you.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
 Node ID=900 order crypt unbound fell
 Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. He did not keep them long. He went for the knights' door himself, and the knights were there.
 Should Have Voiceover=1
@@ -269,7 +321,7 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt unbound betrayed
-Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You could not raise a corpse, so he had no use for you, and he set his dead on you before you were out of earshot. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You raised the dead like an apprentice, when you raised them at all, so he had no use for you, and he set his dead on you before you were out of earshot. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
 Should Have Voiceover=1
 
 Requirement=!None
@@ -1518,6 +1570,32 @@ Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 friend joan passed
 Text=You learned of the curse on Jehanne d'Arc, and you left it. She went on standing where she had stood for two hundred years. The Council never spoke to her again, and she went on listening for it. Her knights stayed in that crypt with her. She was still there when the crypt was sealed. Nobody came back to lift it.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 friend joan fell freed
+Text=Jehanne d'Arc fell on the Doomed Plateau, in the gallery she had held for two hundred years. Your wish freed her knights after her. Whether it reached her too, the Spirit Council never said.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 friend joan fell
+Text=Jehanne d'Arc fell on the Doomed Plateau, in the gallery she had held for two hundred years. The curse on her went wherever she went. Her Council never spoke of her again, and nobody else on that hill could.
 Should Have Voiceover=1
 
 Requirement=!None

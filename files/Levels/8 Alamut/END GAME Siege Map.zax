@@ -663,27 +663,50 @@ CLayerSaveData
 														}
 													}
 													Character to get attributes from=Player1
-													Then=CIfAction
+													Then=CIfExpressionAction
 													{
-														If=CIsQuestCompletedAction
+														If Expression=CIsGreaterThan
 														{
-															Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+															Operand1=CVariableDerivedCharacterAttribute
+															{
+																Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
+															}
+															Operator=
+															Operand2=CConstant
+															{
+																Constant Value=0
+															}
 														}
+														Character to get attributes from=Player1
 														Then=CDisplayDialogTreeAction
 														{
 															Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-															Node ID=900 order crypt kept freed
+															Node ID=900 order crypt kept woke
 															Speaker=Fake Talker for NIS
 															Player Being Spoken To=Player1
 														}
-														Else=CDisplayDialogTreeAction
+														Else=CIfAction
 														{
-															Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-															Node ID=900 order crypt kept
-															Speaker=Fake Talker for NIS
-															Player Being Spoken To=Player1
+															If=CIsQuestCompletedAction
+															{
+																Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+															}
+															Then=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																Node ID=900 order crypt kept freed
+																Speaker=Fake Talker for NIS
+																Player Being Spoken To=Player1
+															}
+															Else=CDisplayDialogTreeAction
+															{
+																Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																Node ID=900 order crypt kept
+																Speaker=Fake Talker for NIS
+																Player Being Spoken To=Player1
+															}
+															Return failure if the If failes=0
 														}
-														Return failure if the If failes=0
 													}
 													Else=CIfExpressionAction
 													{
@@ -752,19 +775,49 @@ CLayerSaveData
 																		}
 																	}
 																	Character to get attributes from=Player1
-																	Then=CDisplayDialogTreeAction
+																	Then=CIfAction
 																	{
-																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order crypt unbound betrayed
-																		Speaker=Fake Talker for NIS
-																		Player Being Spoken To=Player1
+																		If=CIsQuestCompletedAction
+																		{
+																			Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																		}
+																		Then=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order crypt unbound betrayed freed
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Else=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order crypt unbound betrayed
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Return failure if the If failes=0
 																	}
-																	Else=CDisplayDialogTreeAction
+																	Else=CIfAction
 																	{
-																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order crypt unbound struck
-																		Speaker=Fake Talker for NIS
-																		Player Being Spoken To=Player1
+																		If=CIsQuestCompletedAction
+																		{
+																			Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																		}
+																		Then=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order crypt unbound struck freed
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Else=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order crypt unbound struck
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Return failure if the If failes=0
 																	}
 																}
 															}
@@ -973,7 +1026,7 @@ CLayerSaveData
 													{
 														Operand1=CVariableDerivedCharacterAttribute
 														{
-															Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+															Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
 														}
 														Operator=
 														Operand2=CConstant
@@ -985,19 +1038,42 @@ CLayerSaveData
 													Then=CDisplayDialogTreeAction
 													{
 														Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-														Node ID=900 order knights held
+														Node ID=900 order crypt sworn
 														Speaker=Fake Talker for NIS
 														Player Being Spoken To=Player1
 													}
-													Else=CDelayAction
+													Else=CIfExpressionAction
 													{
-														Next Action=CTriggerRelayAction
+														If Expression=CIsGreaterThan
 														{
-															Relay Name=Fixt order epilogue relay
+															Operand1=CVariableDerivedCharacterAttribute
+															{
+																Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+															}
+															Operator=
+															Operand2=CConstant
+															{
+																Constant Value=0
+															}
 														}
-														Delay=0.1
-														Plus or Minus=0
-														Forget Trigger=0
+														Character to get attributes from=Player1
+														Then=CDisplayDialogTreeAction
+														{
+															Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+															Node ID=900 order knights held
+															Speaker=Fake Talker for NIS
+															Player Being Spoken To=Player1
+														}
+														Else=CDelayAction
+														{
+															Next Action=CTriggerRelayAction
+															{
+																Relay Name=Fixt order epilogue relay
+															}
+															Delay=0.1
+															Plus or Minus=0
+															Forget Trigger=0
+														}
 													}
 												}
 												Return failure if the If failes=0
@@ -3604,46 +3680,84 @@ CLayerSaveData
 												Speaker=Fake Talker for NIS
 												Player Being Spoken To=Player1
 											}
-											Else=CIfAction
+											Else=CIfExpressionAction
 											{
-												If=CIsQuestCompletedAction
+												If Expression=CIsGreaterThan
 												{
-													Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+													Operand1=CVariableDerivedCharacterAttribute
+													{
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Jehanne Fallen
+													}
+													Operator=
+													Operand2=CConstant
+													{
+														Constant Value=0
+													}
 												}
-												Then=CDisplayDialogTreeAction
+												Character to get attributes from=Player1
+												Then=CIfAction
 												{
-													Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-													Node ID=900 friend joan released
-													Speaker=Fake Talker for NIS
-													Player Being Spoken To=Player1
-												}
-												Else=CIfAction
-												{
-													If=CWasQuestStateActivatedAction
+													If=CIsQuestCompletedAction
 													{
 														Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
-														State=CRY2CURS
 													}
 													Then=CDisplayDialogTreeAction
 													{
 														Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-														Node ID=900 friend joan passed
+														Node ID=900 friend joan fell freed
 														Speaker=Fake Talker for NIS
 														Player Being Spoken To=Player1
 													}
-													Else=CDelayAction
+													Else=CDisplayDialogTreeAction
 													{
-														Next Action=CTriggerRelayAction
-														{
-															Relay Name=Fixt order epilogue relay
-														}
-														Delay=0.1
-														Plus or Minus=0
-														Forget Trigger=0
+														Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+														Node ID=900 friend joan fell
+														Speaker=Fake Talker for NIS
+														Player Being Spoken To=Player1
 													}
 													Return failure if the If failes=0
 												}
-												Return failure if the If failes=0
+												Else=CIfAction
+												{
+													If=CIsQuestCompletedAction
+													{
+														Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+													}
+													Then=CDisplayDialogTreeAction
+													{
+														Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+														Node ID=900 friend joan released
+														Speaker=Fake Talker for NIS
+														Player Being Spoken To=Player1
+													}
+													Else=CIfAction
+													{
+														If=CWasQuestStateActivatedAction
+														{
+															Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+															State=CRY2CURS
+														}
+														Then=CDisplayDialogTreeAction
+														{
+															Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+															Node ID=900 friend joan passed
+															Speaker=Fake Talker for NIS
+															Player Being Spoken To=Player1
+														}
+														Else=CDelayAction
+														{
+															Next Action=CTriggerRelayAction
+															{
+																Relay Name=Fixt order epilogue relay
+															}
+															Delay=0.1
+															Plus or Minus=0
+															Forget Trigger=0
+														}
+														Return failure if the If failes=0
+													}
+													Return failure if the If failes=0
+												}
 											}
 										}
 									}

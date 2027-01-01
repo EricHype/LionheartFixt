@@ -53847,9 +53847,48 @@ CLayerSaveData
 										Action=Array
 										{
 											Item Count=8
-											Action=CDeactivateAction
+											Action=CMultipleActionsAction
 											{
-												Target Name=Fixt hill quiet
+												Action=Array
+												{
+													Item Count=2
+													Action=CIfAction
+													{
+														If=CCheckExistenceAction
+														{
+															Name To Check For=Fixt hill quiet
+															Desired Minimum Count=1
+														}
+														Then=CAddCharacterModifierToCharacterAction
+														{
+															Modifier Description=The quiet broken
+															Modification is permanent=1
+															Character to modify=Player#1-9#
+															Modifiers=Array
+															{
+																Item Count=1
+																Modifier=CCharacterModifierDerivedAttribute
+																{
+																	Modification Amount=CConstant
+																	{
+																		Constant Value=1
+																	}
+																	Modification amount is a percent=0
+																	Allow Accumulation=1
+																	Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
+																}
+															}
+															OPTIONAL Duration=
+															Expression Context=Player1
+														}
+														Else=
+														Return failure if the If failes=0
+													}
+													Action=CDeactivateAction
+													{
+														Target Name=Fixt hill quiet
+													}
+												}
 											}
 											Action=CSetTargetTypeAction
 											{
@@ -53980,732 +54019,792 @@ CLayerSaveData
 						{
 							Action=Array
 							{
-								Item Count=27
-								Action=CDeactivateAction
+								Item Count=2
+								Action=CMultipleActionsAction
 								{
-									Target Name=Fixt undead truce
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=Bonewright
-									Categories to add=Enemy
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=Bonewright Risen
-									Categories to add=Enemy
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=Fixt breach dead
-									Categories to add=Enemy
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=Plateau Dead
-									Categories to add=Enemy
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=Revenant Sergeant
-									Categories to add=Enemy
-								}
-								Action=CAddCategoryAction
-								{
-									Target Name=crypt undead
-									Categories to add=Enemy
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=Bonewright
-									Name To Target=
-									Valid Targets=Player,Scripted Custom 2
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=Bonewright Risen
-									Name To Target=
-									Valid Targets=Player,Scripted Custom 2
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=Fixt breach dead
-									Name To Target=
-									Valid Targets=Player,Scripted Custom 2
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=Plateau Dead
-									Name To Target=
-									Valid Targets=Player,Scripted Custom 2
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=Revenant Sergeant
-									Name To Target=
-									Valid Targets=Scripted Custom 2
-								}
-								Action=CSetTargetTypeAction
-								{
-									Entity Name=crypt undead
-									Name To Target=
-									Valid Targets=Player,Scripted Custom 2
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=Bonewright
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=Bonewright
-									AI=CAIInteractionSpecifier
+									Action=Array
 									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+										Item Count=27
+										Action=CDeactivateAction
+										{
+											Target Name=Fixt undead truce
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=Bonewright
+											Categories to add=Enemy
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=Bonewright Risen
+											Categories to add=Enemy
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=Fixt breach dead
+											Categories to add=Enemy
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=Plateau Dead
+											Categories to add=Enemy
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=Revenant Sergeant
+											Categories to add=Enemy
+										}
+										Action=CAddCategoryAction
+										{
+											Target Name=crypt undead
+											Categories to add=Enemy
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright
+											Name To Target=
+											Valid Targets=Player,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Bonewright Risen
+											Name To Target=
+											Valid Targets=Player,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Fixt breach dead
+											Name To Target=
+											Valid Targets=Player,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Plateau Dead
+											Name To Target=
+											Valid Targets=Player,Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=Revenant Sergeant
+											Name To Target=
+											Valid Targets=Scripted Custom 2
+										}
+										Action=CSetTargetTypeAction
+										{
+											Entity Name=crypt undead
+											Name To Target=
+											Valid Targets=Player,Scripted Custom 2
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=Bonewright
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=Bonewright
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=Bonewright Risen
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=Bonewright Risen
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=Fixt breach dead
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=Fixt breach dead
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=Plateau Dead
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=Plateau Dead
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=Revenant Sergeant
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=Revenant Sergeant
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
+										Action=CRemoveAIAction
+										{
+											Target Name=crypt undead
+											AI=CAIInteractionSpecifier
+											Delay Between Removes=0
+										}
+										Action=CAddAIAction
+										{
+											Target Name=crypt undead
+											AI=CAIInteractionSpecifier
+											{
+												Marked For Deletion=0
+												Publisher=
+												Trigger Only Once=0
+												Was Triggered=0
+												Auto-Flip Switch=1
+												Trigge Must Have HP=0
+												Triggered By Anything=0
+												Triggered By Players=1
+												Triggered By Player Friends=0
+												Triggered By Enemies=0
+												Triggered By Projectiles=0
+												Triggered By Name=
+												Interaction Description=
+												Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
+												Action=CIfAction
+												{
+													If=CCheckCategoryAction
+													{
+														Target Name=$trigger
+														Category to check for=Corpse
+													}
+													Then=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CRemoveAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																Delay Between Removes=0
+															}
+															Action=CAddAIAction
+															{
+																Target Name=$trigger
+																AI=CAIInteractionSpecifier
+																{
+																	Marked For Deletion=0
+																	Publisher=
+																	Trigger Only Once=0
+																	Was Triggered=0
+																	Auto-Flip Switch=1
+																	Trigge Must Have HP=0
+																	Triggered By Anything=0
+																	Triggered By Players=1
+																	Triggered By Player Friends=0
+																	Triggered By Enemies=0
+																	Triggered By Projectiles=0
+																	Triggered By Name=
+																	Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
+																	Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
+																	Action=
+																	X Radius=30
+																	Attacker Range Modifier=0
+																	YX Ratio=0.712766
+																	Highlight Self Time=0
+																	Highlight Until Clicked=0
+																	Is Locked=0
+																	Allow Interact If Has Target=1
+																	Lock Pick Adjustment=0
+																	Inventory item to use as key=Inventory Items/!None
+																	Is Bussy Talking=0
+																}
+																Delay Between Adds=0
+															}
+														}
+													}
+													Else=
+													Return failure if the If failes=0
+												}
+												X Radius=50
+												Attacker Range Modifier=0
+												YX Ratio=0.712766
+												Highlight Self Time=0
+												Highlight Until Clicked=0
+												Is Locked=0
+												Allow Interact If Has Target=1
+												Lock Pick Adjustment=0
+												Inventory item to use as key=Inventory Items/!None
+												Is Bussy Talking=0
+											}
+											Delay Between Adds=0
+										}
 										Action=CIfAction
 										{
-											If=CCheckCategoryAction
+											If=CCheckExistenceAction
 											{
-												Target Name=$trigger
-												Category to check for=Corpse
+												Name To Check For=Fixt hill quiet
+												Desired Minimum Count=1
 											}
 											Then=CMultipleActionsAction
 											{
 												Action=Array
 												{
-													Item Count=2
-													Action=CRemoveAIAction
+													Item Count=8
+													Action=CMultipleActionsAction
 													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
+														Action=Array
 														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
+															Item Count=2
+															Action=CIfAction
+															{
+																If=CCheckExistenceAction
+																{
+																	Name To Check For=Fixt hill quiet
+																	Desired Minimum Count=1
+																}
+																Then=CAddCharacterModifierToCharacterAction
+																{
+																	Modifier Description=The quiet broken
+																	Modification is permanent=1
+																	Character to modify=Player#1-9#
+																	Modifiers=Array
+																	{
+																		Item Count=1
+																		Modifier=CCharacterModifierDerivedAttribute
+																		{
+																			Modification Amount=CConstant
+																			{
+																				Constant Value=1
+																			}
+																			Modification amount is a percent=0
+																			Allow Accumulation=1
+																			Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
+																		}
+																	}
+																	OPTIONAL Duration=
+																	Expression Context=Player1
+																}
+																Else=
+																Return failure if the If failes=0
+															}
+															Action=CDeactivateAction
+															{
+																Target Name=Fixt hill quiet
+															}
 														}
-														Delay Between Adds=0
+													}
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Joan
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CSetTargetTypeAction
+															{
+																Entity Name=Knight fight with Joan
+																Name To Target=
+																Valid Targets=Scripted Custom 1
+															}
+															Action=CUseCannedActionAction
+															{
+																Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+															}
+														}
+													}
+													Action=CMultipleActionsAction
+													{
+														Action=Array
+														{
+															Item Count=2
+															Action=CSetTargetTypeAction
+															{
+																Entity Name=Knight Joan Forward
+																Name To Target=
+																Valid Targets=Scripted Custom 1
+															}
+															Action=CUseCannedActionAction
+															{
+																Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
+															}
+														}
+													}
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Joan Reserve
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Intro
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Intro Talker
+														Name To Target=
+														Valid Targets=Scripted Custom 1
+													}
+													Action=CSetTargetTypeAction
+													{
+														Entity Name=Knight Claim
+														Name To Target=
+														Valid Targets=Scripted Custom 1
 													}
 												}
 											}
 											Else=
 											Return failure if the If failes=0
 										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
-									}
-									Delay Between Adds=0
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=Bonewright Risen
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=Bonewright Risen
-									AI=CAIInteractionSpecifier
-									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
-										Action=CIfAction
+										Action=CPrintCombatTextAction
 										{
-											If=CCheckCategoryAction
-											{
-												Target Name=$trigger
-												Category to check for=Corpse
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CRemoveAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
-														}
-														Delay Between Adds=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
+											Text to print=You struck one of the dead, and every one of them remembers what you are.
+											Character to show text to=Player1
+											Emphasize=1
+											Suppress Duplicates=0
 										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
 									}
-									Delay Between Adds=0
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=Fixt breach dead
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=Fixt breach dead
-									AI=CAIInteractionSpecifier
-									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
-										Action=CIfAction
-										{
-											If=CCheckCategoryAction
-											{
-												Target Name=$trigger
-												Category to check for=Corpse
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CRemoveAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
-														}
-														Delay Between Adds=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
-									}
-									Delay Between Adds=0
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=Plateau Dead
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=Plateau Dead
-									AI=CAIInteractionSpecifier
-									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
-										Action=CIfAction
-										{
-											If=CCheckCategoryAction
-											{
-												Target Name=$trigger
-												Category to check for=Corpse
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CRemoveAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
-														}
-														Delay Between Adds=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
-									}
-									Delay Between Adds=0
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=Revenant Sergeant
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=Revenant Sergeant
-									AI=CAIInteractionSpecifier
-									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
-										Action=CIfAction
-										{
-											If=CCheckCategoryAction
-											{
-												Target Name=$trigger
-												Category to check for=Corpse
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CRemoveAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
-														}
-														Delay Between Adds=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
-									}
-									Delay Between Adds=0
-								}
-								Action=CRemoveAIAction
-								{
-									Target Name=crypt undead
-									AI=CAIInteractionSpecifier
-									Delay Between Removes=0
-								}
-								Action=CAddAIAction
-								{
-									Target Name=crypt undead
-									AI=CAIInteractionSpecifier
-									{
-										Marked For Deletion=0
-										Publisher=
-										Trigger Only Once=0
-										Was Triggered=0
-										Auto-Flip Switch=1
-										Trigge Must Have HP=0
-										Triggered By Anything=0
-										Triggered By Players=1
-										Triggered By Player Friends=0
-										Triggered By Enemies=0
-										Triggered By Projectiles=0
-										Triggered By Name=
-										Interaction Description=
-										Interaction Type=Interaction Specifiers/GetCloseThenTriggerAndFight
-										Action=CIfAction
-										{
-											If=CCheckCategoryAction
-											{
-												Target Name=$trigger
-												Category to check for=Corpse
-											}
-											Then=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CRemoveAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														Delay Between Removes=0
-													}
-													Action=CAddAIAction
-													{
-														Target Name=$trigger
-														AI=CAIInteractionSpecifier
-														{
-															Marked For Deletion=0
-															Publisher=
-															Trigger Only Once=0
-															Was Triggered=0
-															Auto-Flip Switch=1
-															Trigge Must Have HP=0
-															Triggered By Anything=0
-															Triggered By Players=1
-															Triggered By Player Friends=0
-															Triggered By Enemies=0
-															Triggered By Projectiles=0
-															Triggered By Name=
-															Interaction Description=allows dead entities to still be interactable. (for spells on the dead)
-															Interaction Type=Interaction Specifiers/GetCloseThenFightWhenDead
-															Action=
-															X Radius=30
-															Attacker Range Modifier=0
-															YX Ratio=0.712766
-															Highlight Self Time=0
-															Highlight Until Clicked=0
-															Is Locked=0
-															Allow Interact If Has Target=1
-															Lock Pick Adjustment=0
-															Inventory item to use as key=Inventory Items/!None
-															Is Bussy Talking=0
-														}
-														Delay Between Adds=0
-													}
-												}
-											}
-											Else=
-											Return failure if the If failes=0
-										}
-										X Radius=50
-										Attacker Range Modifier=0
-										YX Ratio=0.712766
-										Highlight Self Time=0
-										Highlight Until Clicked=0
-										Is Locked=0
-										Allow Interact If Has Target=1
-										Lock Pick Adjustment=0
-										Inventory item to use as key=Inventory Items/!None
-										Is Bussy Talking=0
-									}
-									Delay Between Adds=0
 								}
 								Action=CIfAction
 								{
 									If=CCheckExistenceAction
 									{
-										Name To Check For=Fixt hill quiet
+										Name To Check For=Fixt Bonecaller has turned
 										Desired Minimum Count=1
 									}
-									Then=CMultipleActionsAction
+									Then=CTriggerRelayAction
 									{
-										Action=Array
-										{
-											Item Count=8
-											Action=CDeactivateAction
-											{
-												Target Name=Fixt hill quiet
-											}
-											Action=CSetTargetTypeAction
-											{
-												Entity Name=Knight Joan
-												Name To Target=
-												Valid Targets=Scripted Custom 1
-											}
-											Action=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CSetTargetTypeAction
-													{
-														Entity Name=Knight fight with Joan
-														Name To Target=
-														Valid Targets=Scripted Custom 1
-													}
-													Action=CUseCannedActionAction
-													{
-														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
-													}
-												}
-											}
-											Action=CMultipleActionsAction
-											{
-												Action=Array
-												{
-													Item Count=2
-													Action=CSetTargetTypeAction
-													{
-														Entity Name=Knight Joan Forward
-														Name To Target=
-														Valid Targets=Scripted Custom 1
-													}
-													Action=CUseCannedActionAction
-													{
-														Canned Object=Common Objects and Scripts/Fixt Knights Take Up Arms
-													}
-												}
-											}
-											Action=CSetTargetTypeAction
-											{
-												Entity Name=Knight Joan Reserve
-												Name To Target=
-												Valid Targets=Scripted Custom 1
-											}
-											Action=CSetTargetTypeAction
-											{
-												Entity Name=Knight Intro
-												Name To Target=
-												Valid Targets=Scripted Custom 1
-											}
-											Action=CSetTargetTypeAction
-											{
-												Entity Name=Knight Intro Talker
-												Name To Target=
-												Valid Targets=Scripted Custom 1
-											}
-											Action=CSetTargetTypeAction
-											{
-												Entity Name=Knight Claim
-												Name To Target=
-												Valid Targets=Scripted Custom 1
-											}
-										}
+										Relay Name=Fixt Bonecaller fights
 									}
 									Else=
 									Return failure if the If failes=0
-								}
-								Action=CPrintCombatTextAction
-								{
-									Text to print=You struck one of the dead, and every one of them remembers what you are.
-									Character to show text to=Player1
-									Emphasize=1
-									Suppress Duplicates=0
 								}
 							}
 						}
@@ -55290,7 +55389,7 @@ CLayerSaveData
 								}
 								Else=CPrintCombatTextAction
 								{
-									Text to print=The dead come up through the galleries you opened, behind the knights, and the line bends.
+									Text to print=The dead come up behind the knights, further than they have in two hundred years, and the line bends.
 									Character to show text to=Player1
 									Emphasize=1
 									Suppress Duplicates=0

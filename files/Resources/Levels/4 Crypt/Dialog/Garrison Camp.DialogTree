@@ -143,6 +143,18 @@ Text=Because the Lance is behind us and the necromancer's army is in front, and 
 Should Have Voiceover=0
 
 Requirement=!None
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Jehanne Fallen
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=Where is Jehanne?
 Go to node ID=12 Jehanne
 
@@ -228,11 +240,13 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=41 what we are
-Text=We are the garrison. <A long pause.> The one at the fire counts the years and thinks that makes him clear-eyed. I have not counted and I do not intend to. We were told to hold this place until we were relieved, and no one has relieved us, so we hold it. Whatever else is true about me can wait for the man who comes with the order.
+Text=We are the garrison. <A long pause.> The one at the fire counts the years and thinks that makes him clear-eyed. I have not counted and I do not intend to. We were told to hold this place until we were relieved, and no one has relieved us, so we hold it. Whatever else is true about me can wait for whoever comes with the order.
 Should Have Voiceover=0
 
 Requirement=!None
-Custom Requirement=CActionExpression
+Custom Requirement=CAND
+{
+Operand1=CActionExpression
 {
 Action=CIsQuestStateTheCurrentStateAction
 {
@@ -240,7 +254,21 @@ Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
 State=CRY2CURS
 }
 }
-Reply Text=I may be him.
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Jehanne Fallen
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+Reply Text=That may be me.
 Go to node ID=42 the order
 Icon=Quest Icon
 
@@ -265,8 +293,8 @@ Text=Better than yesterday, and yesterday was the same as the two hundred years 
 Should Have Voiceover=0
 
 Requirement=!None
-Reply Text=It was the doors.
-Go to node ID=10 the count
+Reply Text=What moved it?
+Go to node ID=64 what moved it
 
 Requirement=!None
 Reply Text=Keep counting.
@@ -279,8 +307,36 @@ Text=<He stops turning the pauldron over.> Worse. The line stands behind where i
 Should Have Voiceover=0
 
 Requirement=!None
+Custom Requirement=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Jehanne Fallen
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 Reply Text=It was me.
 Go to node ID=63 it was me
+
+Requirement=!None
+Custom Requirement=CIsGreaterThanOrEqual
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Jehanne Fallen
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Reply Text=It was me.
+Go to node ID=63b it was me
 
 Requirement=!None
 Reply Text=Keep counting.
@@ -293,7 +349,7 @@ Text=Where it was. Where it has been. The corridors are held at both ends by peo
 Should Have Voiceover=0
 
 Requirement=!None
-Reply Text=What would change it?
+Reply Text=Then why hold at all?
 Go to node ID=11 why hold
 
 Requirement=!None
@@ -308,6 +364,28 @@ Should Have Voiceover=0
 
 Requirement=!None
 Reply Text=I will tell her.
+Go to node ID=
+Icon=Exit Icon
+Is Default Reply=1
+
+------------------------------------------------------------
+Node ID=64 what moved it
+Text=<He turns the pauldron over.> Something out on the plateau gave. I do not know what, and I will not guess at it in here. Whatever it was, it has not happened before.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Keep counting.
+Go to node ID=
+Icon=Exit Icon
+Is Default Reply=1
+
+------------------------------------------------------------
+Node ID=63b it was me
+Text=Then you are the first living thing to make a difference in this crypt in either direction, and I am not going to thank you for the direction you chose.
+Should Have Voiceover=0
+
+Requirement=!None
+Reply Text=Keep counting.
 Go to node ID=
 Icon=Exit Icon
 Is Default Reply=1

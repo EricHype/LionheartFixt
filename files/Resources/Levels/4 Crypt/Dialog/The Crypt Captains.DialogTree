@@ -36,7 +36,9 @@ Text=A living guest. How rare. The knights have not killed you, and I have not t
 Should Have Voiceover=0
 
 Requirement=Wielder IS
-Custom Requirement=CIsLessThan
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -46,13 +48,45 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 }
 }
 Reply Text=Something rides behind my eyes. It says you are bound too.
 Go to node ID=10 bound
 
 Requirement=General Divine Skills moreequal 80
-Custom Requirement=CIsLessThan
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -62,6 +96,36 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 }
 }
 Reply Text=I have unpicked bindings on lesser dead. Yours is still knotted.
@@ -69,7 +133,9 @@ Go to node ID=10 bound
 Icon=Attribute Icon
 
 Requirement=Speech moreequal 80
-Custom Requirement=CIsLessThan
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -81,11 +147,85 @@ Operand2=CConstant
 Constant Value=1
 }
 }
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+}
 Reply Text=Who gave your order? Do they still live to lift it?
 Go to node ID=10 bound
 Icon=Speach Skill Icon
 
 Requirement=Inquisitor NOT
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+}
+}
 Reply Text=You want something. Say it.
 Go to node ID=15 the offer
 
@@ -184,7 +324,9 @@ Reply Text=Why keep doing it?
 Go to node ID=1 the bonecaller
 
 Requirement=!None
-Custom Requirement=CIsLessThan
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -194,6 +336,36 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 }
 }
 Reply Text=Because you were told to.
@@ -224,15 +396,32 @@ Node ID=10 bound
 Text=You see the chain. Few have. A hand long since dust set me on the spear behind that door. Its order still pulls. That is an insult, and I keep a long account of insults.
 Should Have Voiceover=0
 
-Requirement=Speech moreequal 110
+Requirement=Speech moreequal 70
 Reply Text=The hand is gone. Its order died with it. Take your will back.
 Go to node ID=20 stands down
 Icon=Speach Skill Icon
 
-Requirement=General Divine Skills moreequal 80
+Requirement=General Divine Skills moreequal 60
 Reply Text=It is a knot, not a chain. Hold still and I will cut it.
 Go to node ID=20 stands down
 Icon=Attribute Icon
+
+Requirement=!None
+Custom Requirement=CIsGreaterThanOrEqual
+{
+Operand1=CVariableSkill
+{
+Skill=Skills/Magic Tribal/Offensive/Raise Undead
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=50
+}
+}
+Reply Text=I know this binding. I have tied smaller ones. Let me loosen yours.
+Go to node ID=20 stands down
+Icon=Necromancer Icon
 
 Requirement=Karma LESS 600
 Custom Requirement=CAND
@@ -307,7 +496,7 @@ Go to node ID=
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=20 stands down
-Text=Gone. After two centuries. Then no hand commands me, and every dead thing on this hill answers to mine. The knights held their door against an order. Now they can hold it against me.
+Text=Gone. After two centuries. Then no hand commands me, and every dead thing on this hill answers to mine. The knights held their door against an order. Whoever holds it now holds it against me.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -477,7 +666,7 @@ Icon=Exit Icon
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=20d no use
-Text=You freed me, and you cannot raise a corpse. I have no use for that. My dead have new orders, and you are in them.
+Text=You freed me, and you raise the dead like an apprentice, when you raise them at all. I have no use for that. My dead have new orders, and you are in them.
 Should Have Voiceover=0
 
 Requirement=!None
@@ -767,12 +956,12 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=130 the dead not us
-Text=Not us. Him. He is waiting.
+Text=Not us. We answer to him.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=131 the dead that way
-Text=Go on. The one who raises us is that way.
+Text=Go on. Walk where he lets you.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
@@ -782,12 +971,12 @@ Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=135 the dead his now
-Text=You are his now. Walk.
+Text=He knows you now. Walk.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=136 the dead the door
-Text=The door. You promised him the door.
+Text=The door. He wants the door.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
@@ -797,7 +986,7 @@ Should Have Voiceover=0
 
 ------------------------------------------------------------
 Node ID=120 the bonecaller calls
-Text=You. Breathing one. Come here. I have an offer, and I will not make it twice.
+Text=You. Breathing one. Come here. I have an offer, and you will want to hear it.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
@@ -822,7 +1011,9 @@ Reply Text=Keep your order, then. I will open the door, and you will owe me.
 Go to node ID=21 the bargain
 
 Requirement=!None
-Custom Requirement=CIsLessThan
+Custom Requirement=CAND
+{
+Operand1=CIsLessThan
 {
 Operand1=CVariableDerivedCharacterAttribute
 {
@@ -832,6 +1023,36 @@ Operator=
 Operand2=CConstant
 {
 Constant Value=1
+}
+}
+Operator=
+Operand2=CAND
+{
+Operand1=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
+Operator=
+Operand2=CIsLessThan
+{
+Operand1=CVariableDerivedCharacterAttribute
+{
+Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+}
+Operator=
+Operand2=CConstant
+{
+Constant Value=1
+}
+}
 }
 }
 Reply Text=There may be another way. Let me see what binds you.
@@ -848,7 +1069,7 @@ Is Default Reply=1
 
 ------------------------------------------------------------
 Node ID=16 then go
-Text=As you wish. I will not hold them back again.
+Text=Then walk it among them.
 Should Have Voiceover=0
 
 ------------------------------------------------------------
