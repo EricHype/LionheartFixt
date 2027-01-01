@@ -142,7 +142,10 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - every skill check shows its icon
+## 0.99.72 - the Deadcaller takes the horde
+
+The crypt review, played by the bot: CY10, CY13, CY18, CY22 to CY24 and CY28 passed. Not yet played: his leaving the Plateau (CY12's new
+form), his death to the knights (CY30), the truce at the knights' line (CY32) and the struck balloon (CY14). build_deadcaller_name_068 is still last.
 
 - **The freed Deadcaller takes the horde for himself.** Asked after a bot run showed what the old road played as: since
   0.21.0, talking him free turned him on his own dead, and they usually killed him within two minutes. A lich does not fight

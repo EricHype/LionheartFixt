@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.72** | the Deadcaller takes the horde | Freed, the Deadcaller takes the horde and judges you by Raise Undead, every road through the crypt has an end slide, and every reply gated on a skill shows its check. |
 | **0.99.71** | the trials, reviewed | "Hear me out." shows only to a master who can talk the Sergeant down, beating the Bonewright binds it free, and the Bonewright names its price before you agree. |
 | **0.99.70** | the captains' trials | The captains want a deed or a price before they kneel, their replies carry skill-check icons, the Deadcaller's proof no longer claims a thing that never happens, and no "--" is left in game text. |
 | **0.99.69** | the craft | A Necromancer's talk with the Deadcaller tests your craft before you take its horde, and every Necromancer reply in the game carries a new skull icon. |
