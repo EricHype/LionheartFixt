@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - the crypt, reviewed
+## 0.99.73 - the crypt, reviewed
 
 Three read-only reviews of the act after 0.99.72. `tools/build_crypt_review_073.py`, after build_deadcaller_seizes_072 and before
 build_epilogue_stage and build_deadcaller_name_068 (still last). Rows CY34 to CY49.
