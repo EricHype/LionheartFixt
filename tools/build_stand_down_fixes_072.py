@@ -112,7 +112,7 @@ def build_tree():
 # ---------------------------------------------------------------- 2: the slide
 def build_slide():
     t = lhbuild.read(rs.SLIDES)
-    if NEW_SLIDE + CR in t:
+    if NEW_SLIDE + CR in t or "Node ID=900 order crypt unbound betrayed" + CR in t:   # rewritten by build_deadcaller_seizes_072.py
         return 0
     assert t.count(OLD_SLIDE + CR) == 1
     t = t.replace(OLD_SLIDE + CR, NEW_SLIDE + CR)

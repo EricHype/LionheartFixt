@@ -212,7 +212,7 @@ def build_tree():
     t = lhbuild.read(tr.TREE)
     a, e = tr.span(t, "20 stands down")
     blk = t[a:e]
-    if UNBOUND in blk:
+    if UNBOUND in blk or CR + "Node ID=20c peer" + CR in t:   # build_deadcaller_seizes_072.py moved the reply to 20c
         return 0
     assert blk.count(STAND_DOWN_REPLY + CR) == 1
     k = blk.index(STAND_DOWN_REPLY)

@@ -144,6 +144,16 @@ before concluding a resource does not exist.
 
 ## Unreleased - every skill check shows its icon
 
+- **The freed Deadcaller takes the horde for himself.** Asked after a bot run showed what the old road played as: since
+  0.21.0, talking him free turned him on his own dead, and they usually killed him within two minutes. A lich does not fight
+  his own army. Now node 20 has him claim every dead thing on the hill, and asks *"And what does that make me?"*. With Raise
+  Undead 80 or more (vanilla's level for magic-skill checks, marked with the skull) he takes you as a peer: the truce holds,
+  his dead go for the knights, and his click becomes *"My hill now, and the door is next..."*. Below 80 he has no use for
+  you: the truce ends and he and his dead come for you and the knights. Either way the tide falls by 1 (it rose before), and
+  if he lives when you leave the Plateau he is gone. The crypt slides follow: ally, struck ally, betrayed, killed by the
+  knights, and the wish variant. `tools/build_deadcaller_seizes_072.py`. The conversation reaches any save that has not yet
+  talked him down; his leaving, his death by the knights and the truce holding at the knights' line need a save that has not
+  yet entered the Plateau.
 - **Brother Pau and Cervantes stand on the end-slide stage.** Found by the bot. The stage spawns each slide's figure with its AIs
   removed, so the figure keeps the animation its can was saved with, and these two were saved as `Snapshot`, which neither model
   has: both stood as the purple GRANNY MODEL placeholder for their whole slide (the cult slide, and Cervantes's). Both cans now start

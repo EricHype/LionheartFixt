@@ -139,7 +139,7 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt unbound freed
-Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned on the horde he had raised. Then you spent your one wish on the knights, and left him the hill to fight for alone. The crypt was sealed again a generation later, from the outside, by men who would not say what they had heard.
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You raised the dead as well as he did, so he let you walk his hill. Then you spent your one wish on the knights, and they went out from a door he never got through. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
 Should Have Voiceover=1
 
 Requirement=!None
@@ -243,7 +243,33 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt unbound
-Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned on the horde he had raised. He had raised every one of them, and he knew where the joints were. The knights held their door that season with something on the hill fighting beside them, and never asked what it was.
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You raised the dead as well as he did, so he let you walk his hill, and went to war on the knights' door. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt unbound fell
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. He did not keep them long. He went for the knights' door himself, and the knights were there.
+Should Have Voiceover=1
+
+Requirement=!None
+Reply Text=
+Go to node ID=
+Custom Action=CTriggerRelayAction
+{
+Relay Name=Fixt order epilogue relay
+}
+Is Default Reply=1
+------------------------------------------------------------
+Node ID=900 order crypt unbound betrayed
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. You could not raise a corpse, so he had no use for you, and he set his dead on you before you were out of earshot. He was gone from the hill by the time anyone looked again, and nobody saw which way. Graveyards a long way from Montaillou have started emptying in the night.
 Should Have Voiceover=1
 
 Requirement=!None
@@ -256,7 +282,7 @@ Relay Name=Fixt order epilogue relay
 Is Default Reply=1
 ------------------------------------------------------------
 Node ID=900 order crypt unbound struck
-Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he turned on the horde he had raised. Then you struck him, and he went to war on everything on the hill at once. The crypt was sealed again a generation later, from the outside, by men who would not say what they had heard.
+Text=On the Doomed Plateau you cut the order that had held the Deadcaller to a spear for two hundred years, and he took the hill's dead for his own. He judged you worth keeping, and then you struck him, and he set everything on the hill against you and the knights at once. He was gone from the hill by the time anyone looked again. He has a long memory, and you are in it.
 Should Have Voiceover=1
 
 Requirement=!None

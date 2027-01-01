@@ -715,12 +715,58 @@ CLayerSaveData
 																}
 															}
 															Character to get attributes from=Player1
-															Then=CDisplayDialogTreeAction
+															Then=CIfExpressionAction
 															{
-																Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																Node ID=900 order crypt unbound struck
-																Speaker=Fake Talker for NIS
-																Player Being Spoken To=Player1
+																If Expression=CIsGreaterThan
+																{
+																	Operand1=CVariableDerivedCharacterAttribute
+																	{
+																		Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																	}
+																	Operator=
+																	Operand2=CConstant
+																	{
+																		Constant Value=9
+																	}
+																}
+																Character to get attributes from=Player1
+																Then=CDisplayDialogTreeAction
+																{
+																	Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																	Node ID=900 order crypt unbound fell
+																	Speaker=Fake Talker for NIS
+																	Player Being Spoken To=Player1
+																}
+																Else=CIfExpressionAction
+																{
+																	If Expression=CIsGreaterThan
+																	{
+																		Operand1=CVariableDerivedCharacterAttribute
+																		{
+																			Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																		}
+																		Operator=
+																		Operand2=CConstant
+																		{
+																			Constant Value=2
+																		}
+																	}
+																	Character to get attributes from=Player1
+																	Then=CDisplayDialogTreeAction
+																	{
+																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																		Node ID=900 order crypt unbound betrayed
+																		Speaker=Fake Talker for NIS
+																		Player Being Spoken To=Player1
+																	}
+																	Else=CDisplayDialogTreeAction
+																	{
+																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																		Node ID=900 order crypt unbound struck
+																		Speaker=Fake Talker for NIS
+																		Player Being Spoken To=Player1
+																	}
+																}
 															}
 															Else=CIfAction
 															{
