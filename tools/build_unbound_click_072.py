@@ -92,9 +92,11 @@ def build_tree():
         t = t[:e2] + bc.DASH + CR + new + t[e2:]
         n += 1
     r = t.index("Reply Text=Then go to war." + CR)
+    # build_crypt_deaths_074.py wraps this reply's action in a struck check: the can is then inside the reply already
+    done = "Canned Object=" + CAN + CR in t[r:t.find(CR + CR, r)]
     a = t.index("Custom Action=CMultipleActionsAction", r)
     end = balanced(t, t.index("{", a))
-    if "Canned Object=" + CAN + CR not in t[a:end]:
+    if not done and "Canned Object=" + CAN + CR not in t[a:end]:
         its = sd.items(t, a)
         assert len(its) == 5 and sd.TURNED in t[its[4][0]:its[4][1]]
         c = t.rindex("Item Count=5" + CR, a, its[0][0])

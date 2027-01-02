@@ -142,6 +142,25 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
+## Unreleased - who killed the Deadcaller
+
+The last item of the 0.99.72 crypt review. `tools/build_crypt_deaths_074.py`, after build_crypt_review_073 and before
+build_epilogue_stage and build_deadcaller_name_068 (still last). Rows CY50 to CY53.
+
+- **A blow inside the talk.** The world runs during a conversation, so a burn or a companion's spell could strike him while
+  node 20 or his ally reply was open: he turned hostile and ended the truce, and then *"Then go to war."* restarted it and paid
+  Unbound 1, leaving a hostile lich beside a passive horde and the slide "he let you walk his hill". If he was struck first,
+  the reply now pays Unbound 2 (the struck ally) and starts no truce.
+- **The knights' kill is not yours.** The knights target him from the start, so a breach or a forward tide can let them kill
+  him before you talk, and the ending said "you destroyed the Deadcaller". His death now counts as yours only if your side
+  killed him or ever hurt him (`CWasDamagedByPlayerAction`, the test vanilla uses on 648 creatures); otherwise it sets
+  `Fixt Deadcaller Cut Down` and a new slide, *"...the knights cut the Deadcaller down themselves, with his order still on
+  him..."*, with a wish version. The same test backs the turned Deadcaller's killer check, so a burn of yours that finishes
+  him is not read as the knights. build_unbound_click_072 and build_stand_down_fixes_072 guard against the new shapes.
+
+The ally reply reaches every save; the death slot a save that has not yet entered the Doomed Plateau; the slides an ending
+not yet reached.
+
 ## 0.99.73 - the crypt, reviewed
 
 Three read-only reviews of the act after 0.99.72. `tools/build_crypt_review_073.py`, after build_deadcaller_seizes_072 and before

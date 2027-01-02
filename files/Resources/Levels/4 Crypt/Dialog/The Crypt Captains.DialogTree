@@ -541,7 +541,17 @@ Should Have Voiceover=0
 Requirement=!None
 Reply Text=Then go to war.
 Go to node ID=
-Custom Action=CMultipleActionsAction
+Custom Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonecaller struck
+Desired Minimum Count=1
+}
+}
+Then=CMultipleActionsAction
 {
 Action=Array
 {
@@ -661,6 +671,108 @@ Action=CUseCannedActionAction
 Canned Object=Common Objects and Scripts/Fixt Bonecaller Unbound Click
 }
 }
+}
+Else=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CIfAction
+{
+If=CNotAction
+{
+Action=CCheckExistenceAction
+{
+Name To Check For=Fixt Bonecaller has turned
+Desired Minimum Count=1
+}
+}
+Then=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=3
+Action=CMultipleActionsAction
+{
+Action=Array
+{
+Item Count=2
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=Crypt war tide
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=-1
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+Action=CDelayAction
+{
+Next Action=CUseCannedActionAction
+{
+Canned Object=Common Objects and Scripts/Fixt Crypt Tide Report
+}
+Delay=0.5
+Plus or Minus=0
+Forget Trigger=0
+}
+}
+}
+Action=CGiveExperiencePointsToAllPlayersAction
+{
+Get XP Frome=Fixt Talked the Bonecaller Down XP
+Experience Points To Add=1
+}
+Action=CAddCharacterModifierToCharacterAction
+{
+Modifier Description=The Deadcaller unbound
+Modification is permanent=1
+Character to modify=Player#1-9#
+Modifiers=Array
+{
+Item Count=1
+Modifier=CCharacterModifierDerivedAttribute
+{
+Modification Amount=CConstant
+{
+Constant Value=2
+}
+Modification amount is a percent=0
+Allow Accumulation=1
+Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+}
+}
+OPTIONAL Duration=
+Expression Context=$Instigator
+}
+}
+}
+Else=
+Return failure if the If failes=0
+}
+Action=CActivateAction
+{
+Target Name=Fixt Bonecaller has turned
+Play Activate Sound=0
+Delay Between Activations=0
+Warp Behavior=
+}
+}
+}
+Return failure if the If failes=0
 }
 Icon=Exit Icon
 Is Default Reply=1

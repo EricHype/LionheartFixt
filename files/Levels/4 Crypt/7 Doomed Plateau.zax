@@ -61780,27 +61780,88 @@ CLayerSaveData
 															Desired Minimum Count=1
 														}
 													}
-													Then=CAddCharacterModifierToCharacterAction
+													Then=CIfAction
 													{
-														Modifier Description=Deadcaller destroyed
-														Modification is permanent=1
-														Character to modify=Player#1-9#
-														Modifiers=Array
+														If=CCheckCategoryAction
 														{
-															Item Count=1
-															Modifier=CCharacterModifierDerivedAttribute
-															{
-																Modification Amount=CConstant
-																{
-																	Constant Value=1
-																}
-																Modification amount is a percent=0
-																Allow Accumulation=1
-																Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
-															}
+															Target Name=$Instigator
+															Category to check for=Player,Player Friend,Player Shot
 														}
-														OPTIONAL Duration=
-														Expression Context=$Instigator
+														Then=CAddCharacterModifierToCharacterAction
+														{
+															Modifier Description=Deadcaller destroyed
+															Modification is permanent=1
+															Character to modify=Player#1-9#
+															Modifiers=Array
+															{
+																Item Count=1
+																Modifier=CCharacterModifierDerivedAttribute
+																{
+																	Modification Amount=CConstant
+																	{
+																		Constant Value=1
+																	}
+																	Modification amount is a percent=0
+																	Allow Accumulation=1
+																	Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+																}
+															}
+															OPTIONAL Duration=
+															Expression Context=$Instigator
+														}
+														Else=CIfAction
+														{
+															If=CWasDamagedByPlayerAction
+															{
+																Entity To Check For Damage=$Trigger
+															}
+															Then=CAddCharacterModifierToCharacterAction
+															{
+																Modifier Description=Deadcaller destroyed
+																Modification is permanent=1
+																Character to modify=Player#1-9#
+																Modifiers=Array
+																{
+																	Item Count=1
+																	Modifier=CCharacterModifierDerivedAttribute
+																	{
+																		Modification Amount=CConstant
+																		{
+																			Constant Value=1
+																		}
+																		Modification amount is a percent=0
+																		Allow Accumulation=1
+																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+																	}
+																}
+																OPTIONAL Duration=
+																Expression Context=$Instigator
+															}
+															Else=CAddCharacterModifierToCharacterAction
+															{
+																Modifier Description=The Deadcaller cut down
+																Modification is permanent=1
+																Character to modify=Player#1-9#
+																Modifiers=Array
+																{
+																	Item Count=1
+																	Modifier=CCharacterModifierDerivedAttribute
+																	{
+																		Modification Amount=CConstant
+																		{
+																			Constant Value=1
+																		}
+																		Modification amount is a percent=0
+																		Allow Accumulation=1
+																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Cut Down
+																	}
+																}
+																OPTIONAL Duration=
+																Expression Context=Player1
+															}
+															Return failure if the If failes=0
+														}
+														Return failure if the If failes=0
 													}
 													Else=CIfAction
 													{
@@ -61833,17 +61894,13 @@ CLayerSaveData
 														}
 														Else=CIfAction
 														{
-															If=CNotAction
+															If=CWasDamagedByPlayerAction
 															{
-																Action=CCheckExistenceAction
-																{
-																	Name To Check For=Fixt Deadcaller left
-																	Desired Minimum Count=1
-																}
+																Entity To Check For Damage=$Trigger
 															}
 															Then=CAddCharacterModifierToCharacterAction
 															{
-																Modifier Description=The Deadcaller fell
+																Modifier Description=Deadcaller destroyed
 																Modification is permanent=1
 																Character to modify=Player#1-9#
 																Modifiers=Array
@@ -61853,17 +61910,51 @@ CLayerSaveData
 																	{
 																		Modification Amount=CConstant
 																		{
-																			Constant Value=10
+																			Constant Value=1
 																		}
 																		Modification amount is a percent=0
 																		Allow Accumulation=1
-																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																		Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
 																	}
 																}
 																OPTIONAL Duration=
-																Expression Context=Player1
+																Expression Context=$Instigator
 															}
-															Else=
+															Else=CIfAction
+															{
+																If=CNotAction
+																{
+																	Action=CCheckExistenceAction
+																	{
+																		Name To Check For=Fixt Deadcaller left
+																		Desired Minimum Count=1
+																	}
+																}
+																Then=CAddCharacterModifierToCharacterAction
+																{
+																	Modifier Description=The Deadcaller fell
+																	Modification is permanent=1
+																	Character to modify=Player#1-9#
+																	Modifiers=Array
+																	{
+																		Item Count=1
+																		Modifier=CCharacterModifierDerivedAttribute
+																		{
+																			Modification Amount=CConstant
+																			{
+																				Constant Value=10
+																			}
+																			Modification amount is a percent=0
+																			Allow Accumulation=1
+																			Derived character attribute to modify=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																		}
+																	}
+																	OPTIONAL Duration=
+																	Expression Context=Player1
+																}
+																Else=
+																Return failure if the If failes=0
+															}
 															Return failure if the If failes=0
 														}
 														Return failure if the If failes=0

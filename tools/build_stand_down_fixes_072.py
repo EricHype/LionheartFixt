@@ -124,7 +124,7 @@ def build_slide():
 # ---------------------------------------------------------------- 3: the death slot
 def build_death():
     z = lhbuild.read(PLATEAU)
-    if z.count("Derived character attribute to modify=" + rs.DESTROYED) == 2:  # wrapped: once per branch
+    if z.count("Derived character attribute to modify=" + rs.DESTROYED) >= 2:  # wrapped: once per branch (twice since build_crypt_deaths_074.py)
         return 0
     assert z.count("Derived character attribute to modify=" + rs.DESTROYED) == 1
     d = z.index("Derived character attribute to modify=" + rs.DESTROYED)

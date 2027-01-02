@@ -1083,7 +1083,7 @@ CLayerSaveData
 													{
 														Operand1=CVariableDerivedCharacterAttribute
 														{
-															Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+															Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Cut Down
 														}
 														Operator=
 														Operand2=CConstant
@@ -1092,21 +1092,12 @@ CLayerSaveData
 														}
 													}
 													Character to get attributes from=Player1
-													Then=CIfExpressionAction
+													Then=CIfAction
 													{
-														If Expression=CIsGreaterThan
+														If=CIsQuestCompletedAction
 														{
-															Operand1=CVariableDerivedCharacterAttribute
-															{
-																Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
-															}
-															Operator=
-															Operand2=CConstant
-															{
-																Constant Value=0
-															}
+															Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
 														}
-														Character to get attributes from=Player1
 														Then=CMultipleActionsAction
 														{
 															Action=Array
@@ -1128,7 +1119,7 @@ CLayerSaveData
 																	Next Action=CDisplayDialogTreeAction
 																	{
 																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order crypt kept woke
+																		Node ID=900 order crypt cut down freed
 																		Speaker=Fake Talker for NIS
 																		Player Being Spoken To=Player1
 																	}
@@ -1138,12 +1129,69 @@ CLayerSaveData
 																}
 															}
 														}
-														Else=CIfAction
+														Else=CMultipleActionsAction
 														{
-															If=CIsQuestCompletedAction
+															Action=Array
 															{
-																Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																Item Count=3
+																Action=CDeleteAction
+																{
+																	Target Name=Fixt Stage Figure
+																}
+																Action=CActivateAction
+																{
+																	Target Name=Fixt Stage Figure 2 generator
+																	Play Activate Sound=0
+																	Delay Between Activations=0
+																	Warp Behavior=
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CDisplayDialogTreeAction
+																	{
+																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																		Node ID=900 order crypt cut down
+																		Speaker=Fake Talker for NIS
+																		Player Being Spoken To=Player1
+																	}
+																	Delay=1.5
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
 															}
+														}
+														Return failure if the If failes=0
+													}
+													Else=CIfExpressionAction
+													{
+														If Expression=CIsGreaterThan
+														{
+															Operand1=CVariableDerivedCharacterAttribute
+															{
+																Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+															}
+															Operator=
+															Operand2=CConstant
+															{
+																Constant Value=0
+															}
+														}
+														Character to get attributes from=Player1
+														Then=CIfExpressionAction
+														{
+															If Expression=CIsGreaterThan
+															{
+																Operand1=CVariableDerivedCharacterAttribute
+																{
+																	Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Quiet Broken
+																}
+																Operator=
+																Operand2=CConstant
+																{
+																	Constant Value=0
+																}
+															}
+															Character to get attributes from=Player1
 															Then=CMultipleActionsAction
 															{
 																Action=Array
@@ -1165,280 +1213,13 @@ CLayerSaveData
 																		Next Action=CDisplayDialogTreeAction
 																		{
 																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																			Node ID=900 order crypt kept freed
+																			Node ID=900 order crypt kept woke
 																			Speaker=Fake Talker for NIS
 																			Player Being Spoken To=Player1
 																		}
 																		Delay=1.5
 																		Plus or Minus=0
 																		Forget Trigger=0
-																	}
-																}
-															}
-															Else=CMultipleActionsAction
-															{
-																Action=Array
-																{
-																	Item Count=3
-																	Action=CDeleteAction
-																	{
-																		Target Name=Fixt Stage Figure
-																	}
-																	Action=CActivateAction
-																	{
-																		Target Name=Fixt Stage Figure 2 generator
-																		Play Activate Sound=0
-																		Delay Between Activations=0
-																		Warp Behavior=
-																	}
-																	Action=CDelayAction
-																	{
-																		Next Action=CDisplayDialogTreeAction
-																		{
-																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																			Node ID=900 order crypt kept
-																			Speaker=Fake Talker for NIS
-																			Player Being Spoken To=Player1
-																		}
-																		Delay=1.5
-																		Plus or Minus=0
-																		Forget Trigger=0
-																	}
-																}
-															}
-															Return failure if the If failes=0
-														}
-													}
-													Else=CIfExpressionAction
-													{
-														If Expression=CIsGreaterThan
-														{
-															Operand1=CVariableDerivedCharacterAttribute
-															{
-																Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
-															}
-															Operator=
-															Operand2=CConstant
-															{
-																Constant Value=0
-															}
-														}
-														Character to get attributes from=Player1
-														Then=CIfExpressionAction
-														{
-															If Expression=CIsGreaterThan
-															{
-																Operand1=CVariableDerivedCharacterAttribute
-																{
-																	Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
-																}
-																Operator=
-																Operand2=CConstant
-																{
-																	Constant Value=1
-																}
-															}
-															Character to get attributes from=Player1
-															Then=CIfExpressionAction
-															{
-																If Expression=CIsGreaterThan
-																{
-																	Operand1=CVariableDerivedCharacterAttribute
-																	{
-																		Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
-																	}
-																	Operator=
-																	Operand2=CConstant
-																	{
-																		Constant Value=9
-																	}
-																}
-																Character to get attributes from=Player1
-																Then=CMultipleActionsAction
-																{
-																	Action=Array
-																	{
-																		Item Count=3
-																		Action=CDeleteAction
-																		{
-																			Target Name=Fixt Stage Figure
-																		}
-																		Action=CActivateAction
-																		{
-																			Target Name=Fixt Stage Figure 2 generator
-																			Play Activate Sound=0
-																			Delay Between Activations=0
-																			Warp Behavior=
-																		}
-																		Action=CDelayAction
-																		{
-																			Next Action=CDisplayDialogTreeAction
-																			{
-																				Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																				Node ID=900 order crypt unbound fell
-																				Speaker=Fake Talker for NIS
-																				Player Being Spoken To=Player1
-																			}
-																			Delay=1.5
-																			Plus or Minus=0
-																			Forget Trigger=0
-																		}
-																	}
-																}
-																Else=CIfExpressionAction
-																{
-																	If Expression=CIsGreaterThan
-																	{
-																		Operand1=CVariableDerivedCharacterAttribute
-																		{
-																			Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
-																		}
-																		Operator=
-																		Operand2=CConstant
-																		{
-																			Constant Value=2
-																		}
-																	}
-																	Character to get attributes from=Player1
-																	Then=CIfAction
-																	{
-																		If=CIsQuestCompletedAction
-																		{
-																			Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
-																		}
-																		Then=CMultipleActionsAction
-																		{
-																			Action=Array
-																			{
-																				Item Count=3
-																				Action=CDeleteAction
-																				{
-																					Target Name=Fixt Stage Figure
-																				}
-																				Action=CActivateAction
-																				{
-																					Target Name=Fixt Stage Figure 2 generator
-																					Play Activate Sound=0
-																					Delay Between Activations=0
-																					Warp Behavior=
-																				}
-																				Action=CDelayAction
-																				{
-																					Next Action=CDisplayDialogTreeAction
-																					{
-																						Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																						Node ID=900 order crypt unbound betrayed freed
-																						Speaker=Fake Talker for NIS
-																						Player Being Spoken To=Player1
-																					}
-																					Delay=1.5
-																					Plus or Minus=0
-																					Forget Trigger=0
-																				}
-																			}
-																		}
-																		Else=CMultipleActionsAction
-																		{
-																			Action=Array
-																			{
-																				Item Count=3
-																				Action=CDeleteAction
-																				{
-																					Target Name=Fixt Stage Figure
-																				}
-																				Action=CActivateAction
-																				{
-																					Target Name=Fixt Stage Figure 2 generator
-																					Play Activate Sound=0
-																					Delay Between Activations=0
-																					Warp Behavior=
-																				}
-																				Action=CDelayAction
-																				{
-																					Next Action=CDisplayDialogTreeAction
-																					{
-																						Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																						Node ID=900 order crypt unbound betrayed
-																						Speaker=Fake Talker for NIS
-																						Player Being Spoken To=Player1
-																					}
-																					Delay=1.5
-																					Plus or Minus=0
-																					Forget Trigger=0
-																				}
-																			}
-																		}
-																		Return failure if the If failes=0
-																	}
-																	Else=CIfAction
-																	{
-																		If=CIsQuestCompletedAction
-																		{
-																			Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
-																		}
-																		Then=CMultipleActionsAction
-																		{
-																			Action=Array
-																			{
-																				Item Count=3
-																				Action=CDeleteAction
-																				{
-																					Target Name=Fixt Stage Figure
-																				}
-																				Action=CActivateAction
-																				{
-																					Target Name=Fixt Stage Figure 2 generator
-																					Play Activate Sound=0
-																					Delay Between Activations=0
-																					Warp Behavior=
-																				}
-																				Action=CDelayAction
-																				{
-																					Next Action=CDisplayDialogTreeAction
-																					{
-																						Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																						Node ID=900 order crypt unbound struck freed
-																						Speaker=Fake Talker for NIS
-																						Player Being Spoken To=Player1
-																					}
-																					Delay=1.5
-																					Plus or Minus=0
-																					Forget Trigger=0
-																				}
-																			}
-																		}
-																		Else=CMultipleActionsAction
-																		{
-																			Action=Array
-																			{
-																				Item Count=3
-																				Action=CDeleteAction
-																				{
-																					Target Name=Fixt Stage Figure
-																				}
-																				Action=CActivateAction
-																				{
-																					Target Name=Fixt Stage Figure 2 generator
-																					Play Activate Sound=0
-																					Delay Between Activations=0
-																					Warp Behavior=
-																				}
-																				Action=CDelayAction
-																				{
-																					Next Action=CDisplayDialogTreeAction
-																					{
-																						Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																						Node ID=900 order crypt unbound struck
-																						Speaker=Fake Talker for NIS
-																						Player Being Spoken To=Player1
-																					}
-																					Delay=1.5
-																					Plus or Minus=0
-																					Forget Trigger=0
-																				}
-																			}
-																		}
-																		Return failure if the If failes=0
 																	}
 																}
 															}
@@ -1469,7 +1250,7 @@ CLayerSaveData
 																			Next Action=CDisplayDialogTreeAction
 																			{
 																				Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																				Node ID=900 order crypt unbound freed
+																				Node ID=900 order crypt kept freed
 																				Speaker=Fake Talker for NIS
 																				Player Being Spoken To=Player1
 																			}
@@ -1500,7 +1281,7 @@ CLayerSaveData
 																			Next Action=CDisplayDialogTreeAction
 																			{
 																				Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																				Node ID=900 order crypt unbound
+																				Node ID=900 order crypt kept
 																				Speaker=Fake Talker for NIS
 																				Player Being Spoken To=Player1
 																			}
@@ -1513,15 +1294,320 @@ CLayerSaveData
 																Return failure if the If failes=0
 															}
 														}
-														Else=CDelayAction
+														Else=CIfExpressionAction
 														{
-															Next Action=CTriggerRelayAction
+															If Expression=CIsGreaterThan
 															{
-																Relay Name=Fixt order epilogue relay
+																Operand1=CVariableDerivedCharacterAttribute
+																{
+																	Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																}
+																Operator=
+																Operand2=CConstant
+																{
+																	Constant Value=0
+																}
 															}
-															Delay=0.1
-															Plus or Minus=0
-															Forget Trigger=0
+															Character to get attributes from=Player1
+															Then=CIfExpressionAction
+															{
+																If Expression=CIsGreaterThan
+																{
+																	Operand1=CVariableDerivedCharacterAttribute
+																	{
+																		Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																	}
+																	Operator=
+																	Operand2=CConstant
+																	{
+																		Constant Value=1
+																	}
+																}
+																Character to get attributes from=Player1
+																Then=CIfExpressionAction
+																{
+																	If Expression=CIsGreaterThan
+																	{
+																		Operand1=CVariableDerivedCharacterAttribute
+																		{
+																			Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																		}
+																		Operator=
+																		Operand2=CConstant
+																		{
+																			Constant Value=9
+																		}
+																	}
+																	Character to get attributes from=Player1
+																	Then=CMultipleActionsAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDeleteAction
+																			{
+																				Target Name=Fixt Stage Figure
+																			}
+																			Action=CActivateAction
+																			{
+																				Target Name=Fixt Stage Figure 2 generator
+																				Play Activate Sound=0
+																				Delay Between Activations=0
+																				Warp Behavior=
+																			}
+																			Action=CDelayAction
+																			{
+																				Next Action=CDisplayDialogTreeAction
+																				{
+																					Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																					Node ID=900 order crypt unbound fell
+																					Speaker=Fake Talker for NIS
+																					Player Being Spoken To=Player1
+																				}
+																				Delay=1.5
+																				Plus or Minus=0
+																				Forget Trigger=0
+																			}
+																		}
+																	}
+																	Else=CIfExpressionAction
+																	{
+																		If Expression=CIsGreaterThan
+																		{
+																			Operand1=CVariableDerivedCharacterAttribute
+																			{
+																				Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+																			}
+																			Operator=
+																			Operand2=CConstant
+																			{
+																				Constant Value=2
+																			}
+																		}
+																		Character to get attributes from=Player1
+																		Then=CIfAction
+																		{
+																			If=CIsQuestCompletedAction
+																			{
+																				Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																			}
+																			Then=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=3
+																					Action=CDeleteAction
+																					{
+																						Target Name=Fixt Stage Figure
+																					}
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt Stage Figure 2 generator
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CDelayAction
+																					{
+																						Next Action=CDisplayDialogTreeAction
+																						{
+																							Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																							Node ID=900 order crypt unbound betrayed freed
+																							Speaker=Fake Talker for NIS
+																							Player Being Spoken To=Player1
+																						}
+																						Delay=1.5
+																						Plus or Minus=0
+																						Forget Trigger=0
+																					}
+																				}
+																			}
+																			Else=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=3
+																					Action=CDeleteAction
+																					{
+																						Target Name=Fixt Stage Figure
+																					}
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt Stage Figure 2 generator
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CDelayAction
+																					{
+																						Next Action=CDisplayDialogTreeAction
+																						{
+																							Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																							Node ID=900 order crypt unbound betrayed
+																							Speaker=Fake Talker for NIS
+																							Player Being Spoken To=Player1
+																						}
+																						Delay=1.5
+																						Plus or Minus=0
+																						Forget Trigger=0
+																					}
+																				}
+																			}
+																			Return failure if the If failes=0
+																		}
+																		Else=CIfAction
+																		{
+																			If=CIsQuestCompletedAction
+																			{
+																				Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																			}
+																			Then=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=3
+																					Action=CDeleteAction
+																					{
+																						Target Name=Fixt Stage Figure
+																					}
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt Stage Figure 2 generator
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CDelayAction
+																					{
+																						Next Action=CDisplayDialogTreeAction
+																						{
+																							Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																							Node ID=900 order crypt unbound struck freed
+																							Speaker=Fake Talker for NIS
+																							Player Being Spoken To=Player1
+																						}
+																						Delay=1.5
+																						Plus or Minus=0
+																						Forget Trigger=0
+																					}
+																				}
+																			}
+																			Else=CMultipleActionsAction
+																			{
+																				Action=Array
+																				{
+																					Item Count=3
+																					Action=CDeleteAction
+																					{
+																						Target Name=Fixt Stage Figure
+																					}
+																					Action=CActivateAction
+																					{
+																						Target Name=Fixt Stage Figure 2 generator
+																						Play Activate Sound=0
+																						Delay Between Activations=0
+																						Warp Behavior=
+																					}
+																					Action=CDelayAction
+																					{
+																						Next Action=CDisplayDialogTreeAction
+																						{
+																							Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																							Node ID=900 order crypt unbound struck
+																							Speaker=Fake Talker for NIS
+																							Player Being Spoken To=Player1
+																						}
+																						Delay=1.5
+																						Plus or Minus=0
+																						Forget Trigger=0
+																					}
+																				}
+																			}
+																			Return failure if the If failes=0
+																		}
+																	}
+																}
+																Else=CIfAction
+																{
+																	If=CIsQuestCompletedAction
+																	{
+																		Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
+																	}
+																	Then=CMultipleActionsAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDeleteAction
+																			{
+																				Target Name=Fixt Stage Figure
+																			}
+																			Action=CActivateAction
+																			{
+																				Target Name=Fixt Stage Figure 2 generator
+																				Play Activate Sound=0
+																				Delay Between Activations=0
+																				Warp Behavior=
+																			}
+																			Action=CDelayAction
+																			{
+																				Next Action=CDisplayDialogTreeAction
+																				{
+																					Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																					Node ID=900 order crypt unbound freed
+																					Speaker=Fake Talker for NIS
+																					Player Being Spoken To=Player1
+																				}
+																				Delay=1.5
+																				Plus or Minus=0
+																				Forget Trigger=0
+																			}
+																		}
+																	}
+																	Else=CMultipleActionsAction
+																	{
+																		Action=Array
+																		{
+																			Item Count=3
+																			Action=CDeleteAction
+																			{
+																				Target Name=Fixt Stage Figure
+																			}
+																			Action=CActivateAction
+																			{
+																				Target Name=Fixt Stage Figure 2 generator
+																				Play Activate Sound=0
+																				Delay Between Activations=0
+																				Warp Behavior=
+																			}
+																			Action=CDelayAction
+																			{
+																				Next Action=CDisplayDialogTreeAction
+																				{
+																					Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																					Node ID=900 order crypt unbound
+																					Speaker=Fake Talker for NIS
+																					Player Being Spoken To=Player1
+																				}
+																				Delay=1.5
+																				Plus or Minus=0
+																				Forget Trigger=0
+																			}
+																		}
+																	}
+																	Return failure if the If failes=0
+																}
+															}
+															Else=CDelayAction
+															{
+																Next Action=CTriggerRelayAction
+																{
+																	Relay Name=Fixt order epilogue relay
+																}
+																Delay=0.1
+																Plus or Minus=0
+																Forget Trigger=0
+															}
 														}
 													}
 												}
@@ -1561,7 +1647,7 @@ CLayerSaveData
 									{
 										Operand1=CVariableDerivedCharacterAttribute
 										{
-											Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
+											Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Cut Down
 										}
 										Operator=
 										Operand2=CConstant
@@ -1586,7 +1672,7 @@ CLayerSaveData
 										{
 											Operand1=CVariableDerivedCharacterAttribute
 											{
-												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
+												Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Bonecaller Destroyed
 											}
 											Operator=
 											Operand2=CConstant
@@ -1611,7 +1697,7 @@ CLayerSaveData
 											{
 												Operand1=CVariableDerivedCharacterAttribute
 												{
-													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
+													Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt The Hill Is Quiet
 												}
 												Operator=
 												Operand2=CConstant
@@ -1630,184 +1716,38 @@ CLayerSaveData
 												Plus or Minus=0
 												Forget Trigger=0
 											}
-											Else=CIfAction
+											Else=CIfExpressionAction
 											{
-												If=CIsQuestCompletedAction
+												If Expression=CIsGreaterThan
 												{
-													Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
-												}
-												Then=CIfExpressionAction
-												{
-													If Expression=CIsGreaterThan
+													Operand1=CVariableDerivedCharacterAttribute
 													{
-														Operand1=CVariableDerivedCharacterAttribute
-														{
-															Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
-														}
-														Operator=
-														Operand2=CConstant
-														{
-															Constant Value=0
-														}
+														Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Deadcaller Unbound
 													}
-													Character to get attributes from=Player1
-													Then=CMultipleActionsAction
+													Operator=
+													Operand2=CConstant
 													{
-														Action=Array
-														{
-															Item Count=3
-															Action=CDeleteAction
-															{
-																Target Name=Fixt Stage Figure
-															}
-															Action=CActivateAction
-															{
-																Target Name=Fixt Stage Figure 3 generator
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDelayAction
-															{
-																Next Action=CDisplayDialogTreeAction
-																{
-																	Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																	Node ID=900 order knights freed forward
-																	Speaker=Fake Talker for NIS
-																	Player Being Spoken To=Player1
-																}
-																Delay=1.5
-																Plus or Minus=0
-																Forget Trigger=0
-															}
-														}
-													}
-													Else=CIfExpressionAction
-													{
-														If Expression=CIsLessThan
-														{
-															Operand1=CVariableDerivedCharacterAttribute
-															{
-																Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
-															}
-															Operator=
-															Operand2=CConstant
-															{
-																Constant Value=0
-															}
-														}
-														Character to get attributes from=Player1
-														Then=CMultipleActionsAction
-														{
-															Action=Array
-															{
-																Item Count=3
-																Action=CDeleteAction
-																{
-																	Target Name=Fixt Stage Figure
-																}
-																Action=CActivateAction
-																{
-																	Target Name=Fixt Stage Figure 3 generator
-																	Play Activate Sound=0
-																	Delay Between Activations=0
-																	Warp Behavior=
-																}
-																Action=CDelayAction
-																{
-																	Next Action=CDisplayDialogTreeAction
-																	{
-																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order knights freed ruin
-																		Speaker=Fake Talker for NIS
-																		Player Being Spoken To=Player1
-																	}
-																	Delay=1.5
-																	Plus or Minus=0
-																	Forget Trigger=0
-																}
-															}
-														}
-														Else=CMultipleActionsAction
-														{
-															Action=Array
-															{
-																Item Count=3
-																Action=CDeleteAction
-																{
-																	Target Name=Fixt Stage Figure
-																}
-																Action=CActivateAction
-																{
-																	Target Name=Fixt Stage Figure 3 generator
-																	Play Activate Sound=0
-																	Delay Between Activations=0
-																	Warp Behavior=
-																}
-																Action=CDelayAction
-																{
-																	Next Action=CDisplayDialogTreeAction
-																	{
-																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order knights freed still
-																		Speaker=Fake Talker for NIS
-																		Player Being Spoken To=Player1
-																	}
-																	Delay=1.5
-																	Plus or Minus=0
-																	Forget Trigger=0
-																}
-															}
-														}
+														Constant Value=0
 													}
 												}
-												Else=CIfExpressionAction
+												Character to get attributes from=Player1
+												Then=CDelayAction
 												{
-													If Expression=CIsGreaterThan
+													Next Action=CTriggerRelayAction
 													{
-														Operand1=CVariableDerivedCharacterAttribute
-														{
-															Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
-														}
-														Operator=
-														Operand2=CConstant
-														{
-															Constant Value=0
-														}
+														Relay Name=Fixt order epilogue relay
 													}
-													Character to get attributes from=Player1
-													Then=CMultipleActionsAction
+													Delay=0.1
+													Plus or Minus=0
+													Forget Trigger=0
+												}
+												Else=CIfAction
+												{
+													If=CIsQuestCompletedAction
 													{
-														Action=Array
-														{
-															Item Count=3
-															Action=CDeleteAction
-															{
-																Target Name=Fixt Stage Figure
-															}
-															Action=CActivateAction
-															{
-																Target Name=Fixt Stage Figure 3 generator
-																Play Activate Sound=0
-																Delay Between Activations=0
-																Warp Behavior=
-															}
-															Action=CDelayAction
-															{
-																Next Action=CDisplayDialogTreeAction
-																{
-																	Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																	Node ID=900 order crypt sworn
-																	Speaker=Fake Talker for NIS
-																	Player Being Spoken To=Player1
-																}
-																Delay=1.5
-																Plus or Minus=0
-																Forget Trigger=0
-															}
-														}
+														Quest=Levels/4 Crypt/Quests/Release the Doomed Knights from their torment
 													}
-													Else=CIfExpressionAction
+													Then=CIfExpressionAction
 													{
 														If Expression=CIsGreaterThan
 														{
@@ -1843,7 +1783,7 @@ CLayerSaveData
 																	Next Action=CDisplayDialogTreeAction
 																	{
 																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
-																		Node ID=900 order knights held
+																		Node ID=900 order knights freed forward
 																		Speaker=Fake Talker for NIS
 																		Player Being Spoken To=Player1
 																	}
@@ -1853,19 +1793,191 @@ CLayerSaveData
 																}
 															}
 														}
-														Else=CDelayAction
+														Else=CIfExpressionAction
 														{
-															Next Action=CTriggerRelayAction
+															If Expression=CIsLessThan
 															{
-																Relay Name=Fixt order epilogue relay
+																Operand1=CVariableDerivedCharacterAttribute
+																{
+																	Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																}
+																Operator=
+																Operand2=CConstant
+																{
+																	Constant Value=0
+																}
 															}
-															Delay=0.1
-															Plus or Minus=0
-															Forget Trigger=0
+															Character to get attributes from=Player1
+															Then=CMultipleActionsAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDeleteAction
+																	{
+																		Target Name=Fixt Stage Figure
+																	}
+																	Action=CActivateAction
+																	{
+																		Target Name=Fixt Stage Figure 3 generator
+																		Play Activate Sound=0
+																		Delay Between Activations=0
+																		Warp Behavior=
+																	}
+																	Action=CDelayAction
+																	{
+																		Next Action=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order knights freed ruin
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Delay=1.5
+																		Plus or Minus=0
+																		Forget Trigger=0
+																	}
+																}
+															}
+															Else=CMultipleActionsAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDeleteAction
+																	{
+																		Target Name=Fixt Stage Figure
+																	}
+																	Action=CActivateAction
+																	{
+																		Target Name=Fixt Stage Figure 3 generator
+																		Play Activate Sound=0
+																		Delay Between Activations=0
+																		Warp Behavior=
+																	}
+																	Action=CDelayAction
+																	{
+																		Next Action=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order knights freed still
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Delay=1.5
+																		Plus or Minus=0
+																		Forget Trigger=0
+																	}
+																}
+															}
 														}
 													}
+													Else=CIfExpressionAction
+													{
+														If Expression=CIsGreaterThan
+														{
+															Operand1=CVariableDerivedCharacterAttribute
+															{
+																Character Attribute=Derived Character Attributes/Game Scripting Variables/Fixt Sworn to the Bonecaller
+															}
+															Operator=
+															Operand2=CConstant
+															{
+																Constant Value=0
+															}
+														}
+														Character to get attributes from=Player1
+														Then=CMultipleActionsAction
+														{
+															Action=Array
+															{
+																Item Count=3
+																Action=CDeleteAction
+																{
+																	Target Name=Fixt Stage Figure
+																}
+																Action=CActivateAction
+																{
+																	Target Name=Fixt Stage Figure 3 generator
+																	Play Activate Sound=0
+																	Delay Between Activations=0
+																	Warp Behavior=
+																}
+																Action=CDelayAction
+																{
+																	Next Action=CDisplayDialogTreeAction
+																	{
+																		Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																		Node ID=900 order crypt sworn
+																		Speaker=Fake Talker for NIS
+																		Player Being Spoken To=Player1
+																	}
+																	Delay=1.5
+																	Plus or Minus=0
+																	Forget Trigger=0
+																}
+															}
+														}
+														Else=CIfExpressionAction
+														{
+															If Expression=CIsGreaterThan
+															{
+																Operand1=CVariableDerivedCharacterAttribute
+																{
+																	Character Attribute=Derived Character Attributes/Game Scripting Variables/Crypt War Tide
+																}
+																Operator=
+																Operand2=CConstant
+																{
+																	Constant Value=0
+																}
+															}
+															Character to get attributes from=Player1
+															Then=CMultipleActionsAction
+															{
+																Action=Array
+																{
+																	Item Count=3
+																	Action=CDeleteAction
+																	{
+																		Target Name=Fixt Stage Figure
+																	}
+																	Action=CActivateAction
+																	{
+																		Target Name=Fixt Stage Figure 3 generator
+																		Play Activate Sound=0
+																		Delay Between Activations=0
+																		Warp Behavior=
+																	}
+																	Action=CDelayAction
+																	{
+																		Next Action=CDisplayDialogTreeAction
+																		{
+																			Dialog Tree File=Levels/8 Alamut/Dialog/Fixt Ending Slides
+																			Node ID=900 order knights held
+																			Speaker=Fake Talker for NIS
+																			Player Being Spoken To=Player1
+																		}
+																		Delay=1.5
+																		Plus or Minus=0
+																		Forget Trigger=0
+																	}
+																}
+															}
+															Else=CDelayAction
+															{
+																Next Action=CTriggerRelayAction
+																{
+																	Relay Name=Fixt order epilogue relay
+																}
+																Delay=0.1
+																Plus or Minus=0
+																Forget Trigger=0
+															}
+														}
+													}
+													Return failure if the If failes=0
 												}
-												Return failure if the If failes=0
 											}
 										}
 									}
