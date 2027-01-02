@@ -20,7 +20,7 @@ documents that explain every decision in it. Releases are on the
 ## Installing
 
 **[Download the latest release](https://github.com/EricHype/LionheartFixt/releases/latest)**
--- currently [0.99.73](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.73).
+-- currently [0.99.74](https://github.com/EricHype/LionheartFixt/releases/tag/v0.99.74).
 
 Unzip it, then double-click **`Mod Manager.bat`**. The button names the mod; click it and
 wait a few seconds.
@@ -56,6 +56,7 @@ The most recent releases:
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.74** | who killed the Deadcaller | A blow during his ally reply makes him the struck ally instead of restarting the truce, and a Deadcaller the knights kill on their own is no longer credited to you: it has its own end slide. |
 | **0.99.73** | the crypt, reviewed | Freeing the Deadcaller is a series of checks with one high one, a settled Deadcaller stays settled, his ally cannot strike his dead for free, and the crypt's lines and end slides are true in every state. |
 | **0.99.72** | the Deadcaller takes the horde | Freed, the Deadcaller takes the horde and judges you by Raise Undead, every road through the crypt has an end slide, and every reply gated on a skill shows its check. |
 | **0.99.71** | the trials, reviewed | "Hear me out." shows only to a master who can talk the Sergeant down, beating the Bonewright binds it free, and the Bonewright names its price before you agree. |
@@ -151,7 +152,7 @@ arcs (they return with Act 8).
 
 ## Status
 
-**0.1.0 through 0.99.73 are published**, and every act of the game has been surveyed, built and
+**0.1.0 through 0.99.74 are published**, and every act of the game has been surveyed, built and
 released. The 0.21-0.25 line is the first work aimed at how the game *plays* rather than at what was
 cut from it, with 0.25.0 the first to change how enemies fight; every release before and since is one
 line in [`docs/changelog.md`](docs/changelog.md).

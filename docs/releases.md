@@ -142,7 +142,7 @@ Saladin member rather than an initiated one. The path is now corrected to
 intended. **Third instance of the same lesson**: search the mod's own files, not only vanilla,
 before concluding a resource does not exist.
 
-## Unreleased - who killed the Deadcaller
+## 0.99.74 - who killed the Deadcaller
 
 The last item of the 0.99.72 crypt review. `tools/build_crypt_deaths_074.py`, after build_crypt_review_073 and before
 build_epilogue_stage and build_deadcaller_name_068 (still last). Rows CY50 to CY53.

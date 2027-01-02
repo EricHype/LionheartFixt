@@ -17,6 +17,7 @@ history.
 
 | Release | Where | What |
 |---|---|---|
+| **0.99.74** | who killed the Deadcaller | A blow during his ally reply makes him the struck ally instead of restarting the truce, and a Deadcaller the knights kill on their own is no longer credited to you: it has its own end slide. |
 | **0.99.73** | the crypt, reviewed | Freeing the Deadcaller is a series of checks with one high one, a settled Deadcaller stays settled, his ally cannot strike his dead for free, and the crypt's lines and end slides are true in every state. |
 | **0.99.72** | the Deadcaller takes the horde | Freed, the Deadcaller takes the horde and judges you by Raise Undead, every road through the crypt has an end slide, and every reply gated on a skill shows its check. |
 | **0.99.71** | the trials, reviewed | "Hear me out." shows only to a master who can talk the Sergeant down, beating the Bonewright binds it free, and the Bonewright names its price before you agree. |
